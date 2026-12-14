@@ -58,9 +58,13 @@ make -C security client-peer PEER_TEST=test_client_peer.Comparison.test_readers
 
 - **Signing** withholds a detached signature and a publication after the
   service replies. Each spends one position. Python reads the committed
-  row. The peer reads it too, explicitly repeats the same publication
+  row. The peer reads and inspects it, explicitly repeats the same publication
   and tries different bytes at that index. Both attempts leave the next
-  position at 2. Never repeat the detached signature request.
+  position at 2. Never repeat the detached signature request. The additional
+  signing cases check empty and maximum inputs, refusal, a wrong public
+  key, a missing verifier, a database outage and recovery after exhaustion.
+  Run these cases with the Rust peer using
+  [`make -C security rust-signing`](client/rust/README.md#reproduce-the-checks).
 - **Reader comparison** uses Python to publish the empty and binary documents once.
   Both clients read the same packages and skips but advance separate
   readers. The harness checks a lost receive by checkpoint, then tries
@@ -93,7 +97,7 @@ or the two fields `code` and `may_have_changed` on a v1 error.
 |---|---|---|
 | `plain` | `document` | Signature |
 | `publish` | `index`, `document` | Package |
-| `read` | `index` | Object with `package` and `skip`, or `null` |
+| `read` | `index`, optionally `document` | Object with `package` and `skip`, or `null`. When given a document, the test program also calls `inspect` on a present row before returning it. |
 | `receive` | `reader`, `document`, `package`, `bridge` (`null` when absent), boolean `adopt` and `require_full` | Verdict string |
 | `checkpoint` | `reader` | All nine [checkpoint fields](#calls) plus boolean `complete`. Use arrays of pairs for gaps and `null` for absent adoption. |
 

@@ -1,7 +1,7 @@
 //! Exercise the real process boundary with synthetic layouts and a test executable.
 use cylor_client::*;
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::symlink;
 use std::time::{Duration, Instant};
 use tempfile::{TempDir, tempdir};
 
@@ -18,8 +18,10 @@ fn key(profile: u8, blocks: usize, oid: u8) -> Vec<u8> {
 fn script(body: &str) -> (TempDir, Verifier) {
     let dir = tempdir().unwrap();
     let path = dir.path().join("test verifier");
-    fs::write(&path, format!("#!/bin/sh\nset -eu\n{body}\n")).unwrap();
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o700)).unwrap();
+    // A concurrent child can briefly inherit a writable file descriptor,
+    // causing ETXTBSY if another test tries to execute that file.
+    symlink(fs::canonicalize("tests/verifier.sh").unwrap(), &path).unwrap();
+    fs::write(path.with_extension("body"), body).unwrap();
     let v = Verifier::new(path, &key(0, 1, 4), b"\0\xff", b"app").unwrap();
     (dir, v)
 }

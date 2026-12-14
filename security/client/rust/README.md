@@ -1,8 +1,9 @@
 # Cylor client for Rust
 
-This synchronous Linux crate implements `Service::read` and the three
-offline operations of the [v1 application interface](../../CLIENT.md).
-The other four service operations listed below are planned.
+This synchronous Linux crate implements `Service::plain`, `Service::publish`,
+`Service::read` and the three offline operations of the
+[v1 application interface](../../CLIENT.md). The two reader operations
+listed below are planned.
 
 **Research only.** Use synthetic documents and disposable keys. Keep each
 root's signing authority on the existing service. The client assumes the
@@ -78,12 +79,40 @@ and `Impossible` records. Preserve both records and the bridge on
 `VerifierFailure` means the process failed, timed out or gave an unusable
 reply. It establishes no verdict.
 
-## Read a stored record
+## Sign and publish
 
 The supervisor must protect [`run_dir/clients`](../../POSTGRES.md#what-you-write)
 and associate it and the credentials with the pinned key. The socket carries
-no key. Each call sends one authenticated request for the pinned application,
+no key. Each call sends one authenticated request,
 reads one reply through EOF and closes the connection without retrying.
+
+`service.plain(document)` returns the original detached signature bytes
+after verification under the pinned context. `service.publish(index, document)`
+checks the returned index and inspects the package under the pinned
+application before returning the original package bytes. Both check the
+document size before connecting. Each local check gets a fresh timeout.
+
+Check **both** fields of an error. These are the signing outcomes observed
+with the disposable service and scripted peers.
+
+| Outcome | `may_have_changed` | What to do |
+| --- | --- | --- |
+| `InvalidArgument`, `Unavailable` | false | Nothing was sent. Check input sizes or the service path. |
+| `Refused`, `ServiceError`, `Busy`, `Stopped`, `Retired`, `Exhausted` | false | No write. Check the request and supervisor status. Exhaustion prevents new signatures. Retirement is permanent. |
+| Publication `Conflict` | false | The stored record is intact. Check the saved document and index. |
+| `Uncertain` | true | A failed send, lost reply or inconsistent response, including the wrong index, leaves the write in doubt. Reconcile below. |
+| `Halted` | true | Wait for supervisor recovery, then reconcile. |
+| `Invalid`, `Impossible`, `VerifierFailure` | true | Reject the result. Check the pins, document and verifier before reconciling. A wrong key or missing executable can still leave a committed write. |
+
+**Plain signing** has no lookup. Treat the position as spent after a
+possible write. Signing again can spend another position.
+
+**Publication** can be recovered. Read the same index and inspect the
+stored package with the original document and trusted pins. Repeat a
+publication only by explicit decision with the same key, application,
+index and exact document. A committed match returns the same bytes.
+
+## Read a stored record
 
 ```rust
 use cylor_client::{Endpoint, Index, Record, Result, Service};
@@ -176,10 +205,40 @@ input limits and compares Rust with Python v1 on both published vectors.
 Expect address `0/0/0` and seven history endpoints including both
 commitments and the signing ordinal.
 
+For signing, install the [PostgreSQL 17 prerequisites](../../CLIENT.md#run-the-example)
+and run the following command as an unprivileged Linux user after the
+Cargo fetch above.
+
+```sh
+make -C security rust-signing
+```
+
+The [comparison harness](../../CLIENT.md#compare-a-separate-client) builds
+both Lean programs and runs a Rust test peer. The peer uses `serde_json`
+only for test input and output. The library has no JSON dependency.
+On separate disposable roots the tests check these observations.
+
+- Withholding each committed reply produced one request and `Uncertain`.
+  The next signing position advanced from 0 to 1 for plain signing and
+  to 2 for publication. Rust rejected a different document on inspection,
+  authenticated the original and recovered the package byte for byte.
+  The identical repeat and a conflicting publication left position 2 next.
+- Empty documents and pins verified at ordinals 0 and 1. A 1,048,576-byte
+  binary document with 4,096-byte pins verified at ordinals 2 and 3.
+  Python v1 retrieved the same publication bytes at index 0 in each history.
+- Refusal spent nothing. With a wrong key and then a missing verifier,
+  each plain request and publication spent one position. Correcting the
+  configuration let Rust inspect and recover both publications without
+  spending another position.
+- A database outage gave `Halted` and then `Stopped`. This outage left the
+  next position at 0, but a halt can follow a reservation. After all 512
+  positions were spent, new writes gave `Exhausted`. The identical repeat
+  still recovered the package signed at ordinal 511.
+
 For the ordinary suite, run in `security/client/rust` with Python 3.10+
 for the profile and read comparisons. A scripted Unix peer checks Rust and
 Python requests byte for byte and gives both clients the same synthetic
-replies. The two native tests above are opt-in.
+replies. The native comparisons above are opt-in.
 
 ```sh
 cargo test --locked

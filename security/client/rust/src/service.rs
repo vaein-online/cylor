@@ -1,5 +1,7 @@
 //! One connection and one reply per operation on the supervisor's clients socket.
-use crate::{Code, Error, Index, MAX_REPLY_BYTES, Result, Row, Service, wire};
+use crate::{
+    Code, Error, Index, MAX_REPLY_BYTES, Record, Result, Row, Service, validate_document, wire,
+};
 use rustix::event::{PollFd, PollFlags, Timespec, poll};
 use rustix::fd::OwnedFd;
 use rustix::io::Errno;
@@ -13,10 +15,7 @@ const UNAVAILABLE: Error = Error::new(Code::Unavailable);
 
 // Keep the verb, delivery risk and legal negative replies together.
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(
-    not(test),
-    allow(dead_code, reason = "write and checkpoint callers are pending")
-)]
+#[cfg_attr(not(test), allow(dead_code, reason = "reader operations are pending"))]
 pub(crate) enum Operation {
     Read,
     Plain,
@@ -169,6 +168,53 @@ impl Service {
             return Err(error);
         }
         parse(&reply).ok_or(uncertain)
+    }
+
+    /// Spend one position and verify the detached signature under the pinned context.
+    /// A lost reply has no lookup. Treat a possible write as a spent position.
+    pub fn plain(&self, document: &[u8]) -> Result<Vec<u8>> {
+        validate_document(document)?;
+        let signature = self.request(
+            Operation::Plain,
+            &[&wire::bytes(&self.verifier.context), &wire::bytes(document)],
+            |reply| match reply {
+                ["signature", raw] => wire::binary(raw, self.verifier.layout.signature_len()),
+                _ => None,
+            },
+        )?;
+        self.verifier
+            .verify(document, &signature)
+            .map_err(Error::after_write)?;
+        Ok(signature)
+    }
+
+    /// Publish at this index and inspect the package under the pinned application.
+    /// After a possible write, read and inspect the stored row with the original
+    /// document. Repeat only with the same pins, index and exact document.
+    pub fn publish(&self, index: Index, document: &[u8]) -> Result<Vec<u8>> {
+        validate_document(document)?;
+        let package = self.request(
+            Operation::Publish,
+            &[
+                &wire::bytes(&self.verifier.app),
+                &index.to_string(),
+                &wire::bytes(document),
+            ],
+            |reply| match reply {
+                ["package", raw] => {
+                    let bytes = wire::binary(raw, self.verifier.layout.package_len())?;
+                    (bytes[..48] == index.to_be_bytes()).then_some(bytes)
+                }
+                _ => None,
+            },
+        )?;
+        self.verifier
+            .inspect(Record {
+                document,
+                package: &package,
+            })
+            .map_err(Error::after_write)?;
+        Ok(package)
     }
 
     /// Retrieve a stored package and skip entry, or absence at this index.

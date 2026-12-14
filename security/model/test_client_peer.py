@@ -1,6 +1,6 @@
 """Run one external client call at a time against the disposable v1 service."""
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 import json
 import os
 from pathlib import Path
@@ -17,6 +17,7 @@ from unittest.mock import patch
 import cylor_v1 as api
 from test_client import ClientCase
 from test_crypto import SECURITY
+from test_postgres import FACTS
 
 
 LINE_LIMIT = 4194304
@@ -126,10 +127,11 @@ class Comparison(ClientCase):
                         [sys.executable, "-B", SECURITY / "model/client_peer.py"])
         self.service = self.start()
 
-    def check(self, op, expected, *, reader=None, requests=1, withhold=False, **args):
+    def check(self, op, expected, *, reader=None, requests=1, withhold=False, service=None, **args):
         if reader is not None:
             args["reader"] = dict(number=reader.number, token=reader.token.hex(), mode=reader.mode)
-        result, count, reply = run_peer(self.command, self.service, op, withhold=withhold, **args)
+        result, count, reply = run_peer(self.command, service or self.service, op,
+                                        withhold=withhold, **args)
         self.assertEqual(count, requests, op)
         # A failing peer might echo its input. Never print the output or a diff.
         self.assertTrue(json.dumps(result, sort_keys=True) == json.dumps(expected, sort_keys=True),
@@ -152,14 +154,97 @@ class Comparison(ClientCase):
         row = self.service.read(0)
         self.assertEqual(reply, b"package " + row.package.hex().encode() + b"\n")
         self.assertEqual(self.model.inspect(api.Record(b"", row.package)).skip, row.skip)
-        self.check_row(0, row)
+        self.check("read", dict(code="invalid", may_have_changed=False), index=0, document="00")
+        self.check_row(0, row, document="")
+        self.assertEqual(self.branch(), "2")
         self.check("publish", dict(ok=row.package.hex()), index=0, document="")
+        self.assertEqual(self.branch(), "2")
         self.check("publish", dict(code="conflict", may_have_changed=False), index=0, document="00")
         self.assertEqual(self.service.read(0), row)
         self.assertEqual(self.branch(), "2")
 
-    def check_row(self, index, row):
-        self.check("read", dict(ok=dict(package=row.package.hex(), skip=row.skip.hex())), index=index)
+    def check_row(self, index, row, **args):
+        self.check("read", dict(ok=dict(package=row.package.hex(), skip=row.skip.hex())),
+                   index=index, **args)
+
+    def test_signing_limits(self):
+        for ordinal, size in ((0, 0), (2, 1048576)):
+            doc = b"\x00\xff" * (size // 2)
+            context = bytes(4096) if size else b""
+            app = b"\xff" * 4096 if size else b""
+            v = replace(self.service.verifier, context=context, app=app)
+            service = replace(self.service, verifier=v)
+            for op, status, fields in (("plain", b"signature", {}),
+                                       ("publish", b"package", {"index": 0})):
+                result, count, reply = run_peer(self.command, service, op, document=doc.hex(), **fields)
+                self.assertEqual(count, 1)
+                self.assertTrue(reply.startswith(status + b" "))
+                raw = bytes.fromhex(reply.split()[1].decode())
+                self.assertTrue(result == dict(ok=raw.hex()), f"unexpected peer result for {op}")
+                if op == "plain":
+                    self.assertEqual(v.verify(doc, raw), (ordinal,))
+                    self.error("invalid", replace(v, context=b"wrong").verify, doc, raw)
+                else:
+                    record = api.Record(doc, raw)
+                    self.assertEqual(v.inspect(record).ordinal, ordinal + 1)
+                    self.error("invalid", replace(v, app=b"wrong").inspect, record)
+                    self.assertEqual(service.read(0).package, raw)
+                    self.assertEqual(service.publish(0, doc), raw)
+            self.assertEqual(self.branch(), str(ordinal + 2))
+
+    def test_signing_checks(self):
+        doc = b"saved\0document"
+        refused = replace(self.service, token=bytes(32))
+        for op, fields in (("plain", {}), ("publish", {"index": 0})):
+            self.check(op, dict(code="refused", may_have_changed=False), service=refused,
+                       document=doc.hex(), **fields)
+        self.assertEqual(self.branch(), "0")
+
+        v = self.service.verifier
+        wrong = replace(v, key=v.key[:-1] + bytes([v.key[-1] ^ 1]))
+        missing = replace(v, executable=self.base / "missing")
+        for index, (verifier, code) in enumerate(((wrong, "invalid"), (missing, "verifier-failure"))):
+            client = replace(self.service, verifier=verifier)
+            error = dict(code=code, may_have_changed=True)
+            reply = self.check("plain", error, service=client, document=doc.hex())
+            self.assertTrue(reply.startswith(b"signature "))
+            self.assertEqual(v.verify(doc, bytes.fromhex(reply[10:].decode())), (2 * index,))
+            self.assertEqual(self.branch(), str(2 * index + 1))
+
+            reply = self.check("publish", error, service=client, index=index, document=doc.hex())
+            self.assertEqual(self.branch(), str(2 * index + 2))
+            row = self.service.read(index)
+            self.assertEqual(reply, b"package " + row.package.hex().encode() + b"\n")
+            self.assertEqual(v.inspect(api.Record(doc, row.package)).ordinal, 2 * index + 1)
+            self.check_row(index, row, document=doc.hex())
+            self.check("publish", dict(ok=row.package.hex()), index=index, document=doc.hex())
+            self.assertEqual(self.branch(), str(2 * index + 2))
+
+    def test_signing_halt_and_exhaustion(self):
+        for op, fields in (("plain", {}), ("publish", {"index": 0})):
+            self.cluster.stop()
+            try:
+                self.check(op, dict(code="halted", may_have_changed=True), document="", **fields)
+                self.check(op, dict(code="stopped", may_have_changed=False), document="", **fields)
+            finally:
+                self.cluster.start()
+            self.assertEqual(self.branch(), "0")
+            principal, generation, token = self.owner(self.control("recover", *FACTS))
+            self.service = replace(self.service, principal=principal, generation=generation,
+                                   token=bytes.fromhex(token))
+
+        # Use the final position for a recoverable write on this 512-position root.
+        for i in range(511):
+            self.service.plain(i.to_bytes(2, "big"))
+        doc = b"last"
+        package = self.service.publish(0, doc)
+        self.assertEqual(self.service.verifier.inspect(api.Record(doc, package)).ordinal, 511)
+        self.assertEqual(self.branch(), "512")
+        exhausted = dict(code="exhausted", may_have_changed=False)
+        self.check("plain", exhausted, document="")
+        self.check("publish", exhausted, index=1, document="")
+        self.check("publish", dict(ok=package.hex()), index=0, document=doc.hex())
+        self.assertEqual(self.branch(), "512")
 
     def checkpoint(self, pair):
         peer, reference = pair

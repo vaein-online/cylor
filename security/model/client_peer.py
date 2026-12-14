@@ -18,7 +18,11 @@ def call(q):
         return service.publish(q["index"], bytes.fromhex(q["document"])).hex()
     if op == "read":
         row = service.read(q["index"])
-        return None if row is None else dict(package=row.package.hex(), skip=row.skip.hex())
+        if row is None:
+            return None
+        if "document" in q:
+            verifier.inspect(api.Record(bytes.fromhex(q["document"]), row.package))
+        return dict(package=row.package.hex(), skip=row.skip.hex())
 
     r = q["reader"]
     reader = api.Reader(r["number"], bytes.fromhex(r["token"]), r["mode"])
