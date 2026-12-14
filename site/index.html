@@ -356,11 +356,11 @@ nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proo
    </div>
    <div class="row">
     <span><b>Root record</b>: position 4 certifies slot (4). 9,488 bytes.</span>
-    <div class="bar"><i class="p"></i><i class="d"></i><i class="x"></i><i class="c"></i></div>
+    <div class="bar"><i class="p"></i><i class="d"></i><i class="c"></i><i class="x"></i></div>
    </div>
    <div class="row">
     <span><b>Slot (4) record</b>: position 17 certifies slot (4, 17). 9,488 bytes.</span>
-    <div class="bar"><i class="p"></i><i class="d"></i><i class="x"></i><i class="c"></i></div>
+    <div class="bar"><i class="p"></i><i class="d"></i><i class="c"></i><i class="x"></i></div>
    </div>
    <div class="row">
     <span><b>Slot (4, 17) record</b>: position 9 signs the message. 9,160 bytes.</span>
@@ -369,8 +369,8 @@ nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proo
    <div class="legend">
     <span style="--c:var(--ink)">position, 4 bytes</span>
     <span style="--c:var(--acc)">disclosure, 64 bytes</span>
-    <span style="--c:var(--mass)">one-time XMSS signature, 9,092 bytes</span>
     <span style="--c:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px)">child slot descriptor, 328 bytes</span>
+    <span style="--c:var(--mass)">one-time XMSS signature, 9,092 bytes</span>
    </div>
    <p class="mute" style="margin:0">With the one profile byte that opens it: 1 + 9,488 + 9,488 + 9,160 = 28,137 bytes, whatever the address.</p>
   </div>
@@ -626,7 +626,7 @@ function upd(){
   $('ordl').textContent=`Signature ${fmt(ord+1)} of ${fmt(TOT)}`;
   let n=`To check this address a verifier hashes the three disclosures ${L.map(fmt).join(', ')} times down to their endpoints, ${fmt(L[0]+L[1]+L[2])} hashes in all, and checks three XMSS signatures.`;
   if(ord===TOT-1)n+=' This is the last position. After it the key is exhausted.';
-  else if(ord>0&&a[2]===0)n+=a[1]===0?' A new middle slot and a new bottom slot open here; the root spends its next position to certify the middle one.':' A new bottom slot opens here, with its own certified endpoint; the levels above hold still.';
+  else if(ord>0&&a[2]===0)n+=a[1]===0?' The root advances one position to certify a new middle slot, which opens its first bottom slot.':' The middle slot advances one position to certify a new bottom slot. The root record stays the same.';
   $('treeNote').textContent=n;
   $('prev').disabled=ord===0;$('next').disabled=ord===TOT-1;
   drawTree();
