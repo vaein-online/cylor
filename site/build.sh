@@ -2,7 +2,7 @@
 # Assemble the GitHub Pages site from this repository.
 #
 #   site/build.sh            # writes _site/ at the repository root
-#   site/build.sh /tmp/out   # or anywhere else
+#   site/build.sh /tmp/out   # use an empty directory or a previous build
 #
 # Published: the website (site/index.html, served as the home page) with
 # its icon, preview image and 404 page, the guide, the PDF, and the
@@ -18,13 +18,26 @@ set -eu
 DOCS="docs/cylor-xmss-spec.md docs/cylor-xmss-history.md docs/cylor-xmss-history-review.md docs/cylor-xmss-256.md security/README.md security/ASSURANCE.md security/BOUNDS.md security/DEFAULTS.md"
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-out=${1:-$root/_site}
-repo=${GITHUB_REPOSITORY:-vaein-online/cylor}
+dest=${1:-$root/_site}
+repo=${GITHUB_REPOSITORY:-}
+if [ -z "$repo" ]; then
+  # Local previews should link to the checkout that supplied these documents.
+  repo=$(git -C "$root" remote get-url origin 2>/dev/null |
+    sed -nE 's#^.*github\.com[:/]([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)/?$#\1#p')
+  repo=${repo%.git}
+  repo=${repo:-vaein-online/cylor}
+fi
 rev=${GITHUB_SHA:-$(git -C "$root" rev-parse HEAD)}
 src="https://github.com/$repo/blob/$rev"
 
-rm -rf "$out"
-mkdir -p "$out"
+# Build and validate in isolation. Only the temporary directory is disposable.
+if [ -L "$dest" ]; then
+  echo "Refusing a symbolic link as the output directory: $dest" >&2
+  exit 1
+fi
+mkdir -p -- "$dest"
+out=$(mktemp -d -- "$dest/.cylor-build.XXXXXXXX")
+trap 'rm -rf -- "$out"' EXIT
 
 # Links to published Markdown documents point to their rendered pages.
 to_html='s#href="([^":]*)\.md(["#])#href="\1.html\2#g'
@@ -88,22 +101,59 @@ for md in $DOCS; do
 done
 rm -f "$out/.head" "$out/.nav"
 
-# Fail if any local link or asset in the published pages has no file.
-python3 - "$out" <<'EOF'
+# Check local pages and source links against the checkout at the built commit.
+python3 - "$out" "$root" "$src" <<'EOF'
 import pathlib, re, sys
 from urllib.parse import unquote
 out = pathlib.Path(sys.argv[1]).resolve()
+root, src = pathlib.Path(sys.argv[2]).resolve(), sys.argv[3] + "/"
 bad = []
 anchors = {p: set(re.findall(r'\bid="([^"]+)"', p.read_text())) for p in out.rglob("*.html")}
 for page in out.rglob("*.html"):
-    for ref in re.findall(r'(?:href|src)="([^"]*)"', page.read_text()):
+    original = html = page.read_text()
+    for ref in re.findall(r'(?:href|src)="([^"]*)"', original):
         path, _, fragment = ref.partition("#")
+        if path.startswith(src):
+            target = (root / unquote(path[len(src):])).resolve()
+            if not target.is_relative_to(root) or not target.exists():
+                bad.append(f"{page.relative_to(out)}: {ref}")
+            elif target.is_dir():
+                # GitHub uses tree URLs for directories and blob URLs for files.
+                html = html.replace('href="' + ref + '"', 'href="' + ref.replace("/blob/", "/tree/", 1) + '"')
+            continue
         if re.match(r"^[a-z][a-z0-9+.-]*:", path):
             continue
         target = (page.parent / unquote(path)).resolve() if path else page
-        if not target.exists() or (fragment and target in anchors and unquote(fragment) not in anchors[target]):
+        if (not target.is_relative_to(out) or not target.exists()
+                or (fragment and target in anchors and unquote(fragment) not in anchors[target])):
             bad.append(f"{page.relative_to(out)}: {ref}")
+    if html != original:
+        page.write_text(html)
 if bad:
     sys.exit("Broken local links:\n" + "\n".join(bad))
-print(f"Built {sum(1 for _ in out.rglob('*') if _.is_file())} files in {out}")
+
+# Refuse unrelated contents before replacing any file. Never follow a
+# destination symlink or empty the directory named by the caller.
+dest = out.parent
+files = [p.relative_to(out) for p in out.rglob("*") if p.is_file()]
+def check_destination(directory):
+    for entry in directory.iterdir():
+        if entry == out:
+            continue
+        source = out / entry.relative_to(dest)
+        if (entry.is_symlink() or not source.exists()
+                or entry.is_dir() != source.is_dir() or entry.is_file() != source.is_file()):
+            sys.exit(f"Refusing to overwrite unrelated output: {entry}")
+        if entry.is_dir():
+            check_destination(entry)
+
+check_destination(dest)
+if any(p != out for p in dest.iterdir()):
+    index = dest / "index.html"
+    if not index.is_file() or b"<title>Cylor</title>" not in index.read_bytes():
+        sys.exit(f"Use an empty directory or a previous Cylor build: {dest}")
+for name in files:
+    (dest / name).parent.mkdir(exist_ok=True, parents=True)
+    (out / name).replace(dest / name)
+print(f"Built {len(files)} files in {dest}")
 EOF
