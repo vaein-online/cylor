@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Build as the caller, then run with root only inside a disposable container.
+set -euo pipefail
+cd "$(dirname "$0")"
+lean=$(cd lean/postgres && lean --print-prefix)
+limits=()
+build=()
+if [[ ${1:-} == pilot ]]; then
+    "$lean/bin/lean" --version | grep -F 'version 4.15.0,'
+    build=(--build-arg DEBIAN=docker.io/library/debian@sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+           --build-arg SNAPSHOT=20261213T000000Z)
+    limits=(--cpus 4 --memory 4g --memory-swap 4g --ulimit core=0:0 -e PYTHONPATH=/security/client)
+    set -- python3 -B -u model/postgres_pilot.py "$(git rev-parse HEAD)"
+fi
+image=$(podman build --layers --quiet "${build[@]}" --build-context "toolchain=$lean" \
+    -f lean/postgres/Containerfile .)
+exec podman run --rm --network=none --user 0:0 "${limits[@]}" "$image" "$@"

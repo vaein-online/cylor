@@ -1,0 +1,121 @@
+./test-postgres-accounts pilot
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+revision cb54f3efaa6aa77fcd01ca529042f6abe714464d Python 3.13.5, serial 0x11, ('--archive-bytes', 33554432)
+cylorRef SHA3-512 2d80dc6cd1b6a3a1cdf8848be93db8aea328f8d30b7f94e5cc10a665951c3a0db9fc6303207d879909052de11bf9e9961d0f90cd8c024aaa8cf21ef5ff5f013b
+postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+test_emergency (__main__.Emergency.test_emergency) ...
+retired A -> B
+  checkService SHA3-512 e79abc3f43e730be5a46317a3cf66f61d6d46a30de4d640883ae151b45e2fa3f66cc6379eec8006b35d868065bbf8ed6df367cce1aceecdcf747de5edab4fab2
+  postgres SHA3-512 32ec4e7a2aead27e22f6dfa1a6d2b960e04e1f34d4521de57bee156b57a8d15197df74d656f04e3bd7271625c25f0ae6bb0a8d1e18082e582bb7217fced08395
+  commit
+  commit
+  commit reserved enter xmss(0) returned commit activated commit reserved enter xmss(0/0) returned
+  offline plain 0/0 verified
+  commit reserved enter xmss(0/1) returned commit deliver
+  commit
+  commit reserved enter xmss(0/2) returned commit deliver
+  commit
+  commit reserved enter xmss(0/3) returned commit deliver
+  drop publication 2 after durable END 13
+  commit
+  commit
+  commit
+  same count 3, head and next 4; versions/retained 3,2 prefixes 3,1 gap [1,2)
+  v1 uncertain, full bridge incomplete without advance, then bridged
+  archive charges [56463, 37738] bytes, zero reader conflicts
+  first accelerated batch including enrolment 13.595s
+  DBA physical backup at 0,16
+  original primary after WAL replay: 1111 RECOVER (closed END 22)
+  commit
+  same count 3, head and next 4; versions/retained 3,2 prefixes 3,1 gap [1,2)
+  previous owner refused, both checkpoints exact, retry identical, conflict, XMSS +0
+  replacement XMSS 0 through decision
+  commit reserved enter xmss(0/4) returned
+  offline plain 0/4 verified
+  primary crash and signer kill through next verified signature 12.191s
+  commit [held after-commit]
+  burn 0/5, no append, open BEGIN 31 publish, withheld latest, read stopped, no recovery or XMSS
+  commit
+  T veto, W mirror, reopened retired, SQL retirement confirmed
+  checkService SHA3-512 e79abc3f43e730be5a46317a3cf66f61d6d46a30de4d640883ae151b45e2fa3f66cc6379eec8006b35d868065bbf8ed6df367cce1aceecdcf747de5edab4fab2
+  postgres SHA3-512 32ec4e7a2aead27e22f6dfa1a6d2b960e04e1f34d4521de57bee156b57a8d15197df74d656f04e3bd7271625c25f0ae6bb0a8d1e18082e582bb7217fced08395
+  veto durable, unauthorized B refused, full B confirmed by publisher and readers
+  commit
+  commit
+  commit reserved enter xmss(0) returned commit activated commit reserved enter xmss(0/0) returned
+  offline plain 0/0 verified
+  commit reserved enter xmss(0/1) returned commit deliver
+  commit
+  commit
+  archive charges [18821, 18821] bytes, zero reader conflicts
+  B fresh genesis, publication 0 at 0/1, both count and prefix 1
+  interruption or planned veto through verified B and checkpoints 18.009s
+  commit
+  T veto, W mirror, reopened retired, SQL retirement confirmed
+  signers offline, A notes and packages verified, prefixes 3/1 gap [1,2) intact
+  authenticated both records 0, cross-root comparisons inconclusive under both pins
+  max request 5.729s, max individual service RSS 22304 KiB
+  44 samples (KiB) local 72588 including WAL 32768, evidence 900, backup 55540, min shared free 24669568
+ok
+postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)
+
+scheduled A -> B
+test_scheduled (__main__.Scheduled.test_scheduled) ...   checkService SHA3-512 e79abc3f43e730be5a46317a3cf66f61d6d46a30de4d640883ae151b45e2fa3f66cc6379eec8006b35d868065bbf8ed6df367cce1aceecdcf747de5edab4fab2
+  postgres SHA3-512 32ec4e7a2aead27e22f6dfa1a6d2b960e04e1f34d4521de57bee156b57a8d15197df74d656f04e3bd7271625c25f0ae6bb0a8d1e18082e582bb7217fced08395
+  commit
+  commit
+  commit reserved enter xmss(0) returned commit activated commit reserved enter xmss(0/0) returned
+  offline plain 0/0 verified
+  commit reserved enter xmss(0/1) returned commit deliver
+  commit
+  commit reserved enter xmss(0/2) returned commit deliver
+  commit
+  commit reserved enter xmss(0/3) returned commit deliver
+  drop publication 2 after durable END 13
+  commit
+  commit
+  commit
+  same count 3, head and next 4; versions/retained 3,2 prefixes 3,1 gap [1,2)
+  v1 uncertain, full bridge incomplete without advance, then bridged
+  archive charges [56463, 37738] bytes, zero reader conflicts
+  first accelerated batch including enrolment 13.533s
+  DBA physical backup at 0,16
+  original primary after WAL replay: 1111 RECOVER (closed END 22)
+  commit
+  same count 3, head and next 4; versions/retained 3,2 prefixes 3,1 gap [1,2)
+  previous owner refused, both checkpoints exact, retry identical, conflict, XMSS +0
+  replacement XMSS 0 through decision
+  commit reserved enter xmss(0/4) returned
+  offline plain 0/4 verified
+  primary crash and signer kill through next verified signature 12.201s
+  checkService SHA3-512 e79abc3f43e730be5a46317a3cf66f61d6d46a30de4d640883ae151b45e2fa3f66cc6379eec8006b35d868065bbf8ed6df367cce1aceecdcf747de5edab4fab2
+  postgres SHA3-512 32ec4e7a2aead27e22f6dfa1a6d2b960e04e1f34d4521de57bee156b57a8d15197df74d656f04e3bd7271625c25f0ae6bb0a8d1e18082e582bb7217fced08395
+  three days left simulated, B preview refused, A still selected
+  commit
+  T veto, W mirror, reopened retired, SQL retirement confirmed
+  veto durable, unauthorized B refused, full B confirmed by publisher and readers
+  commit
+  commit
+  commit reserved enter xmss(0) returned commit activated commit reserved enter xmss(0/0) returned
+  offline plain 0/0 verified
+  commit reserved enter xmss(0/1) returned commit deliver
+  commit
+  commit
+  archive charges [18821, 18821] bytes, zero reader conflicts
+  B fresh genesis, publication 0 at 0/1, both count and prefix 1
+  interruption or planned veto through verified B and checkpoints 6.675s
+  commit
+  T veto, W mirror, reopened retired, SQL retirement confirmed
+  signers offline, A notes and packages verified, prefixes 3/1 gap [1,2) intact
+  authenticated both records 0, cross-root comparisons inconclusive under both pins
+  max request 5.606s, max individual service RSS 22236 KiB
+  43 samples (KiB) local 72588 including WAL 32768, evidence 896, backup 55540, min shared free 24540380
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 84.383s
+
+OK
+combined cgroup CPU usage_usec 84306442 memory.peak bytes 240361472
+memory.pressure some avg10=0.00 avg60=0.00 avg300=0.00 total=0
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0

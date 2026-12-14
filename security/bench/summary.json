@@ -1,0 +1,4990 @@
+{
+ "about": {
+  "made_by": "security/model/bench_report.py from cases/, pauses.json, upper.json and tall/ in security/bench",
+  "tree_options": "separate wall-time comparisons. See bench/pauses.json, bench/upper.json and bench/tall/",
+  "cpu": "processor time of the reference process",
+  "elapsed": "request to reply, less the time the process or the driver was ready and had no processor",
+  "blocked": "the part of elapsed that is not cpu: the store's write and sync, the pipe, and the driver reading the reply",
+  "quantiles": "p95 from 100 samples, p99 from 500",
+  "source": "every block says measured, fixture or calculated",
+  "cache_state": "each process builds trees and stride-32 checkpoints on first use of a slot. The file cache is warm. Every path is real."
+ },
+ "machine": {
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "cpus": 20,
+  "performance_cpus": "0-7",
+  "efficiency_cpus": "8-19",
+  "governor": "powersave",
+  "memory_kib": 63769508,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-48-generic",
+  "machine": "x86_64",
+  "lean": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "lake": "Lake version 5.0.0-1165156 (Lean version 4.15.0)",
+  "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "python": "3.14.4",
+  "build": "lake build, release: leanc -O3 -DNDEBUG, digest.c and local_store.c with -std=c11",
+  "workers": "one: each request runs on one thread of one process, the driver waits for the reply",
+  "payload": {
+   "context_bytes": 5,
+   "document_bytes": 32
+  }
+ },
+ "runs": [{"case": "far-0x11", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:58:42+00:00", "seconds": 25.3, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "16.41"}, {"case": "far-0x12", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:59:07+00:00", "seconds": 49.0, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "14.36"}, {"case": "far-0x21", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:59:56+00:00", "seconds": 103.1, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "11.00"}, {"case": "far-0x22", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:01:39+00:00", "seconds": 241.9, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "7.05"}, {"case": "far-0x23", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:05:41+00:00", "seconds": 428.8, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "9.44"}, {"case": "far-0x30", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:12:50+00:00", "seconds": 210.0, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "8.37"}, {"case": "history-0x01", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:16:20+00:00", "seconds": 208.2, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "5.63"}, {"case": "history-0x01", "store": "tmpfs", "mount": "store tmpfs", "date": "2026-12-13T09:12:52+00:00", "seconds": 184.3, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 1, "load_average": "6.03"}, {"case": "history-0x22", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:19:48+00:00", "seconds": 200.3, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "5.27"}, {"case": "long-0x20", "store": "tmpfs", "mount": "store tmpfs", "date": "2026-12-13T09:11:57+00:00", "seconds": 4489.0, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 2, "load_average": "2.73"}, {"case": "payload", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T10:23:08+00:00", "seconds": 13.2, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "6.13"}, {"case": "sign-0x00", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:13:39+00:00", "seconds": 55.1, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "7.83"}, {"case": "sign-0x01", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:14:34+00:00", "seconds": 73.8, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "11.51"}, {"case": "sign-0x01", "store": "tmpfs", "mount": "store tmpfs", "date": "2026-12-13T09:11:58+00:00", "seconds": 53.9, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 1, "load_average": "2.73"}, {"case": "sign-0x11", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:15:48+00:00", "seconds": 169.5, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "15.43"}, {"case": "sign-0x12", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:18:38+00:00", "seconds": 366.8, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "16.41"}, {"case": "sign-0x21", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:24:44+00:00", "seconds": 230.2, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "21.79"}, {"case": "sign-0x22", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:28:35+00:00", "seconds": 736.9, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "26.08"}, {"case": "sign-0x23", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:40:52+00:00", "seconds": 837.4, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "15.77"}, {"case": "sign-0x30", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:54:49+00:00", "seconds": 232.7, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "10.18"}, {"case": "tall-0x07-early", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:11:50+00:00", "seconds": 720.5, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 4, "load_average": "2.18"}, {"case": "tall-0x07-late", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:11:50+00:00", "seconds": 1172.5, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 3, "load_average": "2.18"}, {"case": "tall-0x0b-early", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:11:49+00:00", "seconds": 12294.8, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 6, "load_average": "1.85"}, {"case": "tall-0x0b-late", "store": "ext4", "mount": "store ext4", "date": "2026-12-13T09:11:49+00:00", "seconds": 12599.1, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 5, "load_average": "1.85"}, {"case": "unit", "store": "none", "mount": "store ext4", "date": "2026-12-13T09:11:57+00:00", "seconds": 102.0, "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5", "uncommitted": false, "binary_sha256": {"cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e", "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"}, "pinned_cpu": 7, "load_average": "2.73"}],
+ "isolated": {
+  "source": "cylorBench: one process, no store, no session, no line protocol",
+  "sha512-160": {
+   "unit": "ns per operation",
+   "n": 20,
+   "min": 445.9,
+   "median": 447.2,
+   "max": 475.1
+  },
+  "sha512-192": {
+   "unit": "ns per operation",
+   "n": 20,
+   "min": 445.8,
+   "median": 446.8,
+   "max": 447.8
+  },
+  "sha512-256": {
+   "unit": "ns per operation",
+   "n": 20,
+   "min": 532.5,
+   "median": 533.6,
+   "max": 534.7
+  },
+  "sha3-512-210": {
+   "unit": "ns per operation",
+   "n": 20,
+   "min": 736.1,
+   "median": 739.7,
+   "max": 748.5
+  },
+  "link": {
+   "unit": "ns per operation",
+   "n": 20,
+   "min": 3470.2,
+   "median": 3484.4,
+   "max": 3499.6
+  },
+  "leaf": {
+   "unit": "ns per operation",
+   "n": 64,
+   "min": 5262181.0,
+   "median": 5310270.5,
+   "max": 5410687.0
+  },
+  "resident_kib": {
+   "tree-cached-h10": 16480,
+   "after-trees": 16480
+  },
+  "tree-root-h10": {
+   "unit": "ns per operation",
+   "n": 5,
+   "min": 5428733024.0,
+   "median": 5451134126.0,
+   "max": 5495928188.0
+  },
+  "tree-cached-h10": {
+   "unit": "ns per operation",
+   "n": 5,
+   "min": 5444577943.0,
+   "median": 5487131808.0,
+   "max": 5490679393.0
+  },
+  "xmss-sign-h10": {
+   "unit": "ns per operation",
+   "n": 256,
+   "min": 2264950.0,
+   "median": 2584120.5,
+   "max": 2991402.0,
+   "p95": 2809845.0
+  },
+  "xmss-verify-h10": {
+   "unit": "ns per operation",
+   "n": 256,
+   "min": 2606790.0,
+   "median": 3063192.0,
+   "max": 3470431.0,
+   "p95": 3291186.0
+  },
+  "hex-encode-9161": {
+   "unit": "ns per byte",
+   "n": 20,
+   "min": 31.9,
+   "median": 32.1,
+   "max": 35.2
+  },
+  "hex-decode-9161": {
+   "unit": "ns per byte",
+   "n": 20,
+   "min": 20.2,
+   "median": 20.4,
+   "max": 21.1
+  },
+  "hex-encode-28137": {
+   "unit": "ns per byte",
+   "n": 20,
+   "min": 31.9,
+   "median": 32.0,
+   "max": 34.7
+  },
+  "hex-decode-28137": {
+   "unit": "ns per byte",
+   "n": 20,
+   "min": 20.2,
+   "median": 20.4,
+   "max": 20.6
+  }
+ },
+ "units": {
+  "source": "medians measured here, for the calculations of the sizing guide",
+  "link_us": 3.484,
+  "leaf_ms": 5.31,
+  "xmss_sign_ms": 2.584,
+  "xmss_verify_ms": 3.063,
+  "tree_s": {
+   "10": 5.522,
+   "16": 353.131,
+   "20": 5666.928
+  },
+  "resident_started_kib": 16456,
+  "resident_fit": "started + per level * depth + per cached tree * trees, least squares over 17 processes of height-10 profiles, largest miss 121 KiB",
+  "resident_per_level_kib": 671,
+  "resident_per_cached_tree_kib": {
+   "10": 291,
+   "16": 18797,
+   "20": 300841
+  },
+  "blocked_ms": {
+   "what": "per signature, off the processor: the store's write and sync, the pipe, the driver's read",
+   "ext4": 12.523,
+   "tmpfs": 0.041
+  }
+ },
+ "profiles": {
+  "0x00": {
+   "layout": {
+    "depth": 1,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 9,
+    "key_bytes": 265,
+    "signature_bytes": 9161,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 131008,
+    "worst_links": 512
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 5.522,
+     "median": 5.522,
+     "max": 5.527
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 5.543,
+     "median": 5.549,
+     "max": 5.552
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 5.442,
+     "median": 5.45,
+     "max": 5.529
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 5.45,
+     "median": 5.459,
+     "max": 5.538
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": 1
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 511,
+      "min": 2.947,
+      "median": 3.44,
+      "max": 3.899,
+      "p95": 3.677,
+      "p99": 3.78
+     },
+     "elapsed": {
+      "n": 511,
+      "min": 7.927,
+      "median": 11.934,
+      "max": 20.245,
+      "p95": 13.438,
+      "p99": 17.016
+     },
+     "blocked": {
+      "n": 511,
+      "min": 4.538,
+      "median": 8.491,
+      "max": 16.951,
+      "p95": 10.078,
+      "p99": 13.614
+     },
+     "waiting_share": 0.038,
+     "left_out_in_doubt": 0,
+     "signatures": 512,
+     "every_steady_signature": {
+      "n": 511,
+      "in_doubt": 0,
+      "cpu_ms": 1750.959,
+      "max_cpu_ms": 3.899,
+      "elapsed_ms": 6156.458,
+      "max_elapsed_ms": 20.245
+     },
+     "early_cpu": {
+      "n": 31,
+      "min": 3.063,
+      "median": 3.431,
+      "max": 3.658
+     },
+     "late_cpu": {
+      "n": 32,
+      "min": 3.15,
+      "median": 3.458,
+      "max": 3.634
+     },
+     "cpu_fit": {
+      "base_ms": 3.391,
+      "per_link_us": 2.267,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [511, 17248],
+      "last": [511, 17248]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 511,
+      "min": 3.447,
+      "median": 4.611,
+      "max": 5.665,
+      "p95": 5.436,
+      "p99": 5.606
+     },
+     "elapsed": {
+      "n": 511,
+      "min": 3.477,
+      "median": 4.721,
+      "max": 5.902,
+      "p95": 5.583,
+      "p99": 5.777
+     },
+     "waiting_share": 0.001,
+     "left_out_in_doubt": 0,
+     "early_cpu": {
+      "n": 31,
+      "min": 3.447,
+      "median": 3.703,
+      "max": 4.075
+     },
+     "late_cpu": {
+      "n": 32,
+      "min": 5.171,
+      "median": 5.392,
+      "max": 5.665
+     },
+     "cpu_fit": {
+      "base_ms": 3.666,
+      "per_link_us": 3.574,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 3.131,
+      "511": 5.003
+     }
+    },
+    "last_address": {
+     "source": "measured",
+     "address": [511],
+     "links": 512,
+     "cpu": {
+      "n": 1,
+      "min": 5.594,
+      "median": 5.594,
+      "max": 5.594
+     }
+    }
+   },
+   "pauses": [],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16436,
+     "median": 16468,
+     "max": 16512
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16400,
+     "median": 16500,
+     "max": 16632
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 17244,
+     "median": 17408,
+     "max": 17476
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 17376,
+     "median": 17376,
+     "max": 17376
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 17204,
+     "median": 17208,
+     "max": 17212
+    },
+    "tree_cache_payload_calculated": 127
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 417,
+    "after_the_run": 417,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 5.46,
+     "median": 5.486,
+     "max": 5.512
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5.468,
+     "median": 5.494,
+     "max": 5.52
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 17400,
+     "median": 17404.0,
+     "max": 17408
+    }
+   },
+   "exhausted_reply_ms": 0.015,
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5552.405,
+    "first_ms": 5538.039,
+    "signer_kib": 17740
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 16,
+    "bytes_per_slot": 1024,
+    "full_path_bytes": 1024,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 1.712,
+     "median": 1.728,
+     "max": 1.74
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 5.522
+   }
+  },
+  "0x01": {
+   "layout": {
+    "depth": 1,
+    "width": 1024,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 10,
+    "key_bytes": 265,
+    "signature_bytes": 9161,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 131008,
+    "worst_links": 1024
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 6,
+     "min": 5.5,
+     "median": 5.517,
+     "max": 5.585
+    },
+    "elapsed": {
+     "n": 6,
+     "min": 5.501,
+     "median": 5.537,
+     "max": 5.614
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 6,
+     "min": 5.443,
+     "median": 5.462,
+     "max": 5.482
+    },
+    "elapsed": {
+     "n": 6,
+     "min": 5.452,
+     "median": 5.467,
+     "max": 5.482
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": 1
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 972,
+      "min": 2.861,
+      "median": 3.404,
+      "max": 3.99,
+      "p95": 3.704,
+      "p99": 3.818
+     },
+     "elapsed": {
+      "n": 972,
+      "min": 8.045,
+      "median": 15.024,
+      "max": 67.439,
+      "p95": 31.237,
+      "p99": 40.893
+     },
+     "blocked": {
+      "n": 972,
+      "min": 4.651,
+      "median": 11.658,
+      "max": 64.132,
+      "p95": 27.756,
+      "p99": 37.467
+     },
+     "waiting_share": 0.13,
+     "left_out_in_doubt": 51,
+     "signatures": 1024,
+     "every_steady_signature": {
+      "n": 1023,
+      "in_doubt": 51,
+      "cpu_ms": 3305.272,
+      "max_cpu_ms": 3.99,
+      "elapsed_ms": 16859.323,
+      "max_elapsed_ms": 67.439
+     },
+     "early_cpu": {
+      "n": 63,
+      "min": 3.013,
+      "median": 3.403,
+      "max": 3.699
+     },
+     "late_cpu": {
+      "n": 64,
+      "min": 2.861,
+      "median": 3.306,
+      "max": 3.764
+     },
+     "cpu_fit": {
+      "base_ms": 3.338,
+      "per_link_us": 4.009,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [1023, 17336],
+      "last": [1023, 17336]
+     }
+    },
+    "tmpfs": {
+     "cpu": {
+      "n": 1023,
+      "min": 2.716,
+      "median": 3.123,
+      "max": 3.545,
+      "p95": 3.328,
+      "p99": 3.42
+     },
+     "elapsed": {
+      "n": 1023,
+      "min": 2.763,
+      "median": 3.164,
+      "max": 3.663,
+      "p95": 3.372,
+      "p99": 3.517
+     },
+     "blocked": {
+      "n": 1023,
+      "min": 0.015,
+      "median": 0.029,
+      "max": 0.291,
+      "p95": 0.135,
+      "p99": 0.192
+     },
+     "waiting_share": 0.002,
+     "left_out_in_doubt": 0,
+     "signatures": 1024,
+     "every_steady_signature": {
+      "n": 1023,
+      "in_doubt": 0,
+      "cpu_ms": 3195.254,
+      "max_cpu_ms": 3.545,
+      "elapsed_ms": 3238.22,
+      "max_elapsed_ms": 3.663
+     },
+     "early_cpu": {
+      "n": 63,
+      "min": 2.834,
+      "median": 3.101,
+      "max": 3.464
+     },
+     "late_cpu": {
+      "n": 64,
+      "min": 2.833,
+      "median": 3.116,
+      "max": 3.327
+     },
+     "cpu_fit": {
+      "base_ms": 3.077,
+      "per_link_us": 2.982,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [1023, 17388],
+      "last": [1023, 17388]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 923,
+      "min": 3.479,
+      "median": 5.324,
+      "max": 7.68,
+      "p95": 7.125,
+      "p99": 7.38
+     },
+     "elapsed": {
+      "n": 923,
+      "min": 3.505,
+      "median": 5.378,
+      "max": 7.874,
+      "p95": 7.251,
+      "p99": 7.506
+     },
+     "waiting_share": 0.128,
+     "left_out_in_doubt": 100,
+     "early_cpu": {
+      "n": 63,
+      "min": 3.479,
+      "median": 3.75,
+      "max": 4.132
+     },
+     "late_cpu": {
+      "n": 64,
+      "min": 6.841,
+      "median": 7.201,
+      "max": 7.68
+     },
+     "cpu_fit": {
+      "base_ms": 3.697,
+      "per_link_us": 3.498,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 3.174,
+      "1023": 6.639
+     }
+    },
+    "tmpfs": {
+     "cpu": {
+      "n": 1023,
+      "min": 3.298,
+      "median": 5.441,
+      "max": 7.429,
+      "p95": 7.026,
+      "p99": 7.261
+     },
+     "elapsed": {
+      "n": 1023,
+      "min": 3.334,
+      "median": 5.515,
+      "max": 7.577,
+      "p95": 7.15,
+      "p99": 7.391
+     },
+     "waiting_share": 0.001,
+     "left_out_in_doubt": 0,
+     "early_cpu": {
+      "n": 63,
+      "min": 3.298,
+      "median": 3.751,
+      "max": 4.1
+     },
+     "late_cpu": {
+      "n": 64,
+      "min": 6.863,
+      "median": 7.107,
+      "max": 7.429
+     },
+     "cpu_fit": {
+      "base_ms": 3.708,
+      "per_link_us": 3.427,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 3.065,
+      "1023": 6.417
+     }
+    },
+    "last_address": {
+     "source": "measured",
+     "address": [1023],
+     "links": 1024,
+     "cpu": {
+      "n": 2,
+      "min": 6.927,
+      "median": 7.11,
+      "max": 7.293
+     }
+    }
+   },
+   "pauses": [],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 6,
+     "min": 16376,
+     "median": 16522.0,
+     "max": 16604
+    },
+    "signer_started": {
+     "n": 6,
+     "min": 16396,
+     "median": 16454.0,
+     "max": 16660
+    },
+    "signer_signing": {
+     "n": 6,
+     "min": 17240,
+     "median": 17362.0,
+     "max": 17572
+    },
+    "signer_peak_of_the_run": {
+     "n": 2,
+     "min": 17516,
+     "median": 17556.0,
+     "max": 17596
+    },
+    "verifier_peak": {
+     "n": 6,
+     "min": 17060,
+     "median": 17308.0,
+     "max": 17380
+    },
+    "tree_cache_payload_calculated": 127
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 417,
+    "after_the_run": 417,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 4,
+     "min": 5.449,
+     "median": 5.483,
+     "max": 5.521
+    },
+    "elapsed": {
+     "n": 4,
+     "min": 5.455,
+     "median": 5.489,
+     "max": 5.521
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 4,
+     "min": 17240,
+     "median": 17314.0,
+     "max": 17428
+    }
+   },
+   "exhausted_reply_ms": 0.007,
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5639.484,
+    "first_ms": 5482.419,
+    "signer_kib": 17832
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 32,
+    "bytes_per_slot": 2048,
+    "full_path_bytes": 2048,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 3.456,
+     "median": 3.471,
+     "max": 3.488
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 5.522
+   }
+  },
+  "0x11": {
+   "layout": {
+    "depth": 2,
+    "width": 1024,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 20,
+    "key_bytes": 265,
+    "signature_bytes": 18517,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 9774,
+    "tree_cache_payload_bytes": 262016,
+    "worst_links": 2048
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 5.542,
+     "median": 5.543,
+     "max": 5.55
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 5.577,
+     "median": 5.59,
+     "max": 5.593
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 10.896,
+     "median": 10.939,
+     "max": 11.085
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 10.938,
+     "median": 11.035,
+     "max": 11.138
+    },
+    "left_out_in_doubt": 0,
+    "trees": 2,
+    "signing_calls": 2
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 3079,
+      "min": 3.649,
+      "median": 4.296,
+      "max": 4.821,
+      "p95": 4.56,
+      "p99": 4.654
+     },
+     "elapsed": {
+      "n": 3079,
+      "min": 8.789,
+      "median": 16.917,
+      "max": 66.342,
+      "p95": 35.158,
+      "p99": 45.093
+     },
+     "blocked": {
+      "n": 3079,
+      "min": 4.642,
+      "median": 12.665,
+      "max": 62.025,
+      "p95": 30.743,
+      "p99": 40.484
+     },
+     "waiting_share": 0.047,
+     "left_out_in_doubt": 6,
+     "signatures": 3089,
+     "every_steady_signature": {
+      "n": 3085,
+      "in_doubt": 6,
+      "cpu_ms": 13204.859,
+      "max_cpu_ms": 4.821,
+      "elapsed_ms": 57246.649,
+      "max_elapsed_ms": 66.342
+     },
+     "early_cpu": {
+      "n": 205,
+      "min": 3.867,
+      "median": 4.274,
+      "max": 4.742,
+      "p95": 4.569
+     },
+     "late_cpu": {
+      "n": 192,
+      "min": 3.904,
+      "median": 4.324,
+      "max": 4.719,
+      "p95": 4.548
+     },
+     "cpu_fit": {
+      "base_ms": 4.235,
+      "per_link_us": 3.435,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [1024, 18264],
+      "last": [3088, 18264]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 2982,
+      "min": 6.971,
+      "median": 9.267,
+      "max": 11.305,
+      "p95": 10.82,
+      "p99": 11.041
+     },
+     "elapsed": {
+      "n": 2982,
+      "min": 7.016,
+      "median": 9.361,
+      "max": 11.488,
+      "p95": 10.93,
+      "p99": 11.149
+     },
+     "waiting_share": 0.019,
+     "left_out_in_doubt": 106,
+     "early_cpu": {
+      "n": 208,
+      "min": 6.971,
+      "median": 7.457,
+      "max": 8.141,
+      "p95": 7.838
+     },
+     "late_cpu": {
+      "n": 192,
+      "min": 10.455,
+      "median": 10.833,
+      "max": 11.305,
+      "p95": 11.131
+     },
+     "cpu_fit": {
+      "base_ms": 7.397,
+      "per_link_us": 3.497,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 6.001,
+      "3088": 6.205
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "1023/1023",
+     "links": 2048,
+     "cpu": {
+      "n": 29,
+      "min": 14.13,
+      "median": 14.312,
+      "max": 14.543
+     },
+     "isolated": 13.342
+    }
+   },
+   "pauses": [{"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 1, "ordinals": [1024, 2048, 3072], "unit": "s", "cpu": {"n": 3, "min": 5.455, "median": 5.463, "max": 5.525}, "elapsed": {"n": 3, "min": 5.491552, "median": 5.525271, "max": 5.560841}}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16444,
+     "median": 16464,
+     "max": 16620
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16384,
+     "median": 16388,
+     "max": 16516
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 18256,
+     "median": 18260,
+     "max": 18396
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 18904,
+     "median": 18904,
+     "max": 18904
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 17684,
+     "median": 17784,
+     "max": 17792
+    },
+    "tree_cache_payload_calculated": 255
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 9774,
+    "after_the_run": 9774,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 5.465,
+     "median": 5.51,
+     "max": 5.555
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5.474,
+     "median": 5.521,
+     "max": 5.568
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 18080,
+     "median": 18128.0,
+     "max": 18176
+    }
+   },
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1],
+    "trees_built": [1, 2],
+    "cpu": [5.539, 10.869]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5593.492,
+    "first_ms": 11138.495,
+    "signer_kib": 18904
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 32,
+    "bytes_per_slot": 2048,
+    "full_path_bytes": 4096,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 3.48,
+     "median": 3.503,
+     "max": 3.539
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 11.044,
+    "bottom_rollover_s": 5.522
+   }
+  },
+  "0x12": {
+   "layout": {
+    "depth": 2,
+    "width": 2048,
+    "height": 10,
+    "trees_per_slot": 2,
+    "capacity_log2": 22,
+    "key_bytes": 397,
+    "signature_bytes": 18649,
+    "certificate_bytes": 9488,
+    "signer_store_bytes": 10038,
+    "tree_cache_payload_bytes": 524032,
+    "worst_links": 4096
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 10.991,
+     "median": 11.001,
+     "max": 11.026
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 11.033,
+     "median": 11.033,
+     "max": 11.06
+    },
+    "left_out_in_doubt": 0,
+    "trees": 2
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 21.81,
+     "median": 21.913,
+     "max": 21.92
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 21.847,
+     "median": 21.96,
+     "max": 21.963
+    },
+    "left_out_in_doubt": 0,
+    "trees": 4,
+    "signing_calls": 2
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 5918,
+      "min": 3.661,
+      "median": 4.363,
+      "max": 5.38,
+      "p95": 4.66,
+      "p99": 4.764
+     },
+     "elapsed": {
+      "n": 5918,
+      "min": 8.499,
+      "median": 18.754,
+      "max": 64.3,
+      "p95": 30.608,
+      "p99": 40.013
+     },
+     "blocked": {
+      "n": 5918,
+      "min": 4.336,
+      "median": 14.407,
+      "max": 59.517,
+      "p95": 26.104,
+      "p99": 35.586
+     },
+     "waiting_share": 0.07,
+     "left_out_in_doubt": 236,
+     "signatures": 6161,
+     "every_steady_signature": {
+      "n": 6154,
+      "in_doubt": 236,
+      "cpu_ms": 25703.847,
+      "max_cpu_ms": 5.38,
+      "elapsed_ms": 116406.756,
+      "max_elapsed_ms": 64.3
+     },
+     "early_cpu": {
+      "n": 394,
+      "min": 3.841,
+      "median": 4.328,
+      "max": 4.854,
+      "p95": 4.623
+     },
+     "late_cpu": {
+      "n": 323,
+      "min": 3.784,
+      "median": 4.407,
+      "max": 4.97,
+      "p95": 4.68
+     },
+     "cpu_fit": {
+      "base_ms": 4.29,
+      "per_link_us": 3.43,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [2048, 19144],
+      "last": [6160, 19152]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 6125,
+      "min": 6.95,
+      "median": 11.014,
+      "max": 15.086,
+      "p95": 14.243,
+      "p99": 14.615
+     },
+     "elapsed": {
+      "n": 6125,
+      "min": 7.11,
+      "median": 11.136,
+      "max": 15.332,
+      "p95": 14.365,
+      "p99": 14.756
+     },
+     "waiting_share": 0.06,
+     "left_out_in_doubt": 35,
+     "early_cpu": {
+      "n": 400,
+      "min": 6.95,
+      "median": 7.68,
+      "max": 8.26,
+      "p95": 8.074
+     },
+     "late_cpu": {
+      "n": 381,
+      "min": 13.834,
+      "median": 14.378,
+      "max": 15.086,
+      "p95": 14.773
+     },
+     "cpu_fit": {
+      "base_ms": 7.485,
+      "per_link_us": 3.475,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 6.388,
+      "6160": 6.627
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "2047/2047",
+     "links": 4096,
+     "cpu": {
+      "n": 29,
+      "min": 21.062,
+      "median": 21.258,
+      "max": 21.858
+     },
+     "isolated": 20.388
+    }
+   },
+   "pauses": [{"event": "block-switch", "source": "measured", "store": "ext4", "trees_built": 0, "ordinals": [1024, 3072, 5120], "unit": "ms", "cpu": {"n": 3, "min": 3.927, "median": 4.134, "max": 4.708}, "elapsed": {"n": 3, "min": 17.843, "median": 20.46, "max": 22.388}}, {"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 2, "ordinals": [2048, 4096, 6144], "unit": "s", "cpu": {"n": 3, "min": 10.867, "median": 10.886, "max": 11.027}, "elapsed": {"n": 3, "min": 10.902812, "median": 10.942267, "max": 11.082401}}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16452,
+     "median": 16460,
+     "max": 16528
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16336,
+     "median": 16456,
+     "max": 16664
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 18920,
+     "median": 18928,
+     "max": 19128
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 19664,
+     "median": 19664,
+     "max": 19664
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 17796,
+     "median": 17800,
+     "max": 17836
+    },
+    "tree_cache_payload_calculated": 511
+   },
+   "signer_store_bytes": {
+    "new_root": 549,
+    "signing": 10038,
+    "after_the_run": 10038,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 10.916,
+     "median": 11.006,
+     "max": 11.097
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 10.943,
+     "median": 11.028,
+     "max": 11.112
+    },
+    "left_out_in_doubt": 0,
+    "trees": 2,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 18384,
+     "median": 18386.0,
+     "max": 18388
+    }
+   },
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1],
+    "trees_built": [2, 4],
+    "cpu": [10.923, 21.831]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 11075.785,
+    "first_ms": 21963.378,
+    "signer_kib": 19664
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 64,
+    "bytes_per_slot": 4096,
+    "full_path_bytes": 8192,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 6.968,
+     "median": 7.02,
+     "max": 7.057
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 11.044,
+    "first_signature_s": 22.088,
+    "bottom_rollover_s": 11.044
+   }
+  },
+  "0x20": {
+   "layout": {
+    "depth": 3,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 27,
+    "key_bytes": 265,
+    "signature_bytes": 27873,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 19131,
+    "tree_cache_payload_bytes": 393024,
+    "worst_links": 1536
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 1,
+     "min": 5.601,
+     "median": 5.601,
+     "max": 5.601
+    },
+    "elapsed": {
+     "n": 1,
+     "min": 5.602,
+     "median": 5.602,
+     "max": 5.602
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 1,
+     "min": 16.526,
+     "median": 16.526,
+     "max": 16.526
+    },
+    "elapsed": {
+     "n": 1,
+     "min": 16.527,
+     "median": 16.527,
+     "max": 16.527
+    },
+    "left_out_in_doubt": 0,
+    "trees": 3,
+    "signing_calls": 3
+   },
+   "steady_ms": {
+    "tmpfs": {
+     "cpu": {
+      "n": 1027,
+      "min": 4.236,
+      "median": 4.79,
+      "max": 8.235,
+      "p95": 5.086,
+      "p99": 5.536
+     },
+     "elapsed": {
+      "n": 1027,
+      "min": 4.307,
+      "median": 4.857,
+      "max": 8.397,
+      "p95": 5.174,
+      "p99": 5.651
+     },
+     "blocked": {
+      "n": 1027,
+      "min": 0.016,
+      "median": 0.053,
+      "max": 0.371,
+      "p95": 0.172,
+      "p99": 0.222
+     },
+     "waiting_share": 0.101,
+     "left_out_in_doubt": 16,
+     "signatures": 262161,
+     "every_steady_signature": {
+      "n": 261648,
+      "in_doubt": 4912,
+      "cpu_ms": 1234252.894,
+      "max_cpu_ms": 8.82,
+      "elapsed_ms": 1252587.766,
+      "max_elapsed_ms": 8.959
+     },
+     "early_cpu": {
+      "n": 63,
+      "min": 4.453,
+      "median": 4.795,
+      "max": 5.433
+     },
+     "late_cpu": {
+      "n": 66,
+      "min": 4.393,
+      "median": 4.787,
+      "max": 5.225
+     },
+     "cpu_fit": {
+      "base_ms": 4.751,
+      "per_link_us": 3.707,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [512, 19312],
+      "last": [262160, 19320]
+     }
+    }
+   },
+   "verify_ms": {
+    "tmpfs": {
+     "cpu": {
+      "n": 1044,
+      "min": 10.96,
+      "median": 12.839,
+      "max": 14.733,
+      "p95": 14.063,
+      "p99": 14.389
+     },
+     "elapsed": {
+      "n": 1044,
+      "min": 11.031,
+      "median": 13.006,
+      "max": 14.903,
+      "p95": 14.239,
+      "p99": 14.6
+     },
+     "waiting_share": 0.002,
+     "left_out_in_doubt": 0,
+     "early_cpu": {
+      "n": 64,
+      "min": 10.96,
+      "median": 12.159,
+      "max": 12.977
+     },
+     "late_cpu": {
+      "n": 67,
+      "min": 12.554,
+      "median": 13.687,
+      "max": 14.618
+     },
+     "cpu_fit": {
+      "base_ms": 11.053,
+      "per_link_us": 3.457,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 9.252,
+      "262160": 9.146
+     }
+    }
+   },
+   "pauses": [{"event": "bottom-rollover", "source": "measured", "store": "tmpfs", "trees_built": 1, "ordinals": "511 from 512 to 261,632", "unit": "s", "cpu": {"n": 511, "min": 5.428, "median": 5.526, "max": 5.747, "p95": 5.631, "p99": 5.713}, "elapsed": {"n": 511, "min": 5.427952, "median": 5.526241, "max": 5.746969, "p95": 5.631445, "p99": 5.713367}}, {"event": "upper-rollover", "source": "measured", "store": "tmpfs", "trees_built": 2, "ordinals": [262144], "unit": "s", "cpu": {"n": 1, "min": 10.918, "median": 10.918, "max": 10.918}, "elapsed": {"n": 1, "min": 10.91785, "median": 10.91785, "max": 10.91785}}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 1,
+     "min": 16432,
+     "median": 16432,
+     "max": 16432
+    },
+    "signer_started": {
+     "n": 1,
+     "min": 16452,
+     "median": 16452,
+     "max": 16452
+    },
+    "signer_signing": {
+     "n": 1,
+     "min": 19304,
+     "median": 19304,
+     "max": 19304
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 20092,
+     "median": 20092,
+     "max": 20092
+    },
+    "verifier_peak": {
+     "n": 1,
+     "min": 18412,
+     "median": 18412,
+     "max": 18412
+    },
+    "tree_cache_payload_calculated": 383
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 19131,
+    "after_the_run": 19131,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5602.233,
+    "first_ms": 16526.675,
+    "signer_kib": 20092
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 16,
+    "bytes_per_slot": 1024,
+    "full_path_bytes": 3072,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 1.774,
+     "median": 1.78,
+     "max": 1.79
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 16.566,
+    "bottom_rollover_s": 5.522
+   }
+  },
+  "0x21": {
+   "layout": {
+    "depth": 3,
+    "width": 1024,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 30,
+    "key_bytes": 265,
+    "signature_bytes": 27873,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 19131,
+    "tree_cache_payload_bytes": 393024,
+    "worst_links": 3072
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 5.52,
+     "median": 5.661,
+     "max": 5.683
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 5.569,
+     "median": 5.701,
+     "max": 5.729
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 16.44,
+     "median": 16.574,
+     "max": 16.774
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 16.509,
+     "median": 16.646,
+     "max": 16.903
+    },
+    "left_out_in_doubt": 0,
+    "trees": 3,
+    "signing_calls": 3
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 2835,
+      "min": 4.551,
+      "median": 5.39,
+      "max": 9.176,
+      "p95": 5.944,
+      "p99": 6.234
+     },
+     "elapsed": {
+      "n": 2835,
+      "min": 9.012,
+      "median": 18.815,
+      "max": 48.48,
+      "p95": 26.973,
+      "p99": 34.361
+     },
+     "blocked": {
+      "n": 2835,
+      "min": 4.166,
+      "median": 13.441,
+      "max": 43.05,
+      "p95": 21.428,
+      "p99": 29.002
+     },
+     "waiting_share": 0.143,
+     "left_out_in_doubt": 250,
+     "signatures": 3089,
+     "every_steady_signature": {
+      "n": 3085,
+      "in_doubt": 250,
+      "cpu_ms": 15301.167,
+      "max_cpu_ms": 9.176,
+      "elapsed_ms": 54144.059,
+      "max_elapsed_ms": 48.48
+     },
+     "early_cpu": {
+      "n": 196,
+      "min": 4.551,
+      "median": 5.163,
+      "max": 9.176,
+      "p95": 5.735
+     },
+     "late_cpu": {
+      "n": 175,
+      "min": 4.6,
+      "median": 5.366,
+      "max": 6.214,
+      "p95": 5.847
+     },
+     "cpu_fit": {
+      "base_ms": 5.34,
+      "per_link_us": 3.665,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [1024, 19340],
+      "last": [3088, 19340]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 2981,
+      "min": 11.316,
+      "median": 13.6,
+      "max": 16.133,
+      "p95": 15.23,
+      "p99": 15.585
+     },
+     "elapsed": {
+      "n": 2981,
+      "min": 11.434,
+      "median": 13.724,
+      "max": 16.252,
+      "p95": 15.362,
+      "p99": 15.7
+     },
+     "waiting_share": 0.082,
+     "left_out_in_doubt": 107,
+     "early_cpu": {
+      "n": 189,
+      "min": 11.316,
+      "median": 11.902,
+      "max": 13.256,
+      "p95": 12.321
+     },
+     "late_cpu": {
+      "n": 186,
+      "min": 14.571,
+      "median": 15.21,
+      "max": 16.133,
+      "p95": 15.7
+     },
+     "cpu_fit": {
+      "base_ms": 11.792,
+      "per_link_us": 3.534,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 9.738,
+      "3088": 10.256
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "1023/1023/1023",
+     "links": 3072,
+     "cpu": {
+      "n": 29,
+      "min": 21.139,
+      "median": 21.321,
+      "max": 21.653
+     },
+     "isolated": 19.703
+    }
+   },
+   "pauses": [{"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 1, "ordinals": [1024, 2048, 3072], "unit": "s", "cpu": {"n": 3, "min": 5.499, "median": 5.579, "max": 5.581}, "elapsed": {"n": 3, "min": 5.54521, "median": 5.611706, "max": 5.619844}}, {"event": "bottom-rollover as the first request of a process", "source": "fixture", "store": "ext4", "trees_built": 2, "ordinals": [1047552], "unit": "s", "cpu": {"n": 1, "min": 10.89, "median": 10.89, "max": 10.89}, "elapsed": {"n": 1, "min": 10.917198, "median": 10.917198, "max": 10.917198}, "signing_calls": 2}, {"event": "upper-rollover of 1 level, the process started inside the upper slot", "source": "fixture", "store": "ext4", "trees_built": 3, "ordinals": [1048576], "unit": "s", "cpu": {"n": 1, "min": 16.385, "median": 16.385, "max": 16.385}, "elapsed": {"n": 1, "min": 16.429889, "median": 16.429889, "max": 16.429889}, "signing_calls": 3}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16400,
+     "median": 16424,
+     "max": 16504
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16484,
+     "median": 16496,
+     "max": 16536
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 19332,
+     "median": 19356,
+     "max": 19360
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 20112,
+     "median": 20112,
+     "max": 20112
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 18252,
+     "median": 18468,
+     "max": 18524
+    },
+    "tree_cache_payload_calculated": 383
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 19131,
+    "after_the_run": 19131,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 5.472,
+     "median": 5.505,
+     "max": 5.539
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5.486,
+     "median": 5.519,
+     "max": 5.553
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 18660,
+     "median": 18678.0,
+     "max": 18696
+    }
+   },
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1, 2],
+    "trees_built": [1, 2, 3],
+    "cpu": [5.536, 11.072, 16.414]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5728.666,
+    "first_ms": 16902.912,
+    "signer_kib": 20304
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 32,
+    "bytes_per_slot": 2048,
+    "full_path_bytes": 6144,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 3.542,
+     "median": 3.554,
+     "max": 3.574
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 16.566,
+    "bottom_rollover_s": 5.522
+   }
+  },
+  "0x22": {
+   "layout": {
+    "depth": 3,
+    "width": 2048,
+    "height": 10,
+    "trees_per_slot": 2,
+    "capacity_log2": 33,
+    "key_bytes": 397,
+    "signature_bytes": 28137,
+    "certificate_bytes": 9488,
+    "signer_store_bytes": 19527,
+    "tree_cache_payload_bytes": 786048,
+    "worst_links": 6144
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 10.998,
+     "median": 11.142,
+     "max": 11.157
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 11.034,
+     "median": 11.187,
+     "max": 11.187
+    },
+    "left_out_in_doubt": 0,
+    "trees": 2
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 32.901,
+     "median": 32.92,
+     "max": 32.937
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 32.958,
+     "median": 32.961,
+     "max": 32.993
+    },
+    "left_out_in_doubt": 0,
+    "trees": 6,
+    "signing_calls": 3
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 5879,
+      "min": 4.418,
+      "median": 5.339,
+      "max": 7.307,
+      "p95": 5.776,
+      "p99": 5.972
+     },
+     "elapsed": {
+      "n": 5879,
+      "min": 8.623,
+      "median": 18.907,
+      "max": 64.618,
+      "p95": 30.878,
+      "p99": 44.073
+     },
+     "blocked": {
+      "n": 5879,
+      "min": 3.506,
+      "median": 13.56,
+      "max": 59.148,
+      "p95": 25.604,
+      "p99": 38.942
+     },
+     "waiting_share": 0.187,
+     "left_out_in_doubt": 275,
+     "signatures": 6161,
+     "every_steady_signature": {
+      "n": 6154,
+      "in_doubt": 275,
+      "cpu_ms": 31360.703,
+      "max_cpu_ms": 7.307,
+      "elapsed_ms": 117113.3,
+      "max_elapsed_ms": 64.618
+     },
+     "early_cpu": {
+      "n": 392,
+      "min": 4.578,
+      "median": 5.147,
+      "max": 5.995,
+      "p95": 5.538
+     },
+     "late_cpu": {
+      "n": 335,
+      "min": 4.659,
+      "median": 5.297,
+      "max": 6.171,
+      "p95": 5.644
+     },
+     "cpu_fit": {
+      "base_ms": 5.285,
+      "per_link_us": 3.2,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [2048, 20308],
+      "last": [6160, 20308]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 5925,
+      "min": 10.624,
+      "median": 14.66,
+      "max": 20.223,
+      "p95": 18.277,
+      "p99": 18.773
+     },
+     "elapsed": {
+      "n": 5925,
+      "min": 10.706,
+      "median": 14.774,
+      "max": 20.508,
+      "p95": 18.396,
+      "p99": 18.877
+     },
+     "waiting_share": 0.483,
+     "left_out_in_doubt": 235,
+     "early_cpu": {
+      "n": 389,
+      "min": 10.624,
+      "median": 11.391,
+      "max": 12.536,
+      "p95": 12.005
+     },
+     "late_cpu": {
+      "n": 368,
+      "min": 17.321,
+      "median": 18.331,
+      "max": 19.451,
+      "p95": 19.01
+     },
+     "cpu_fit": {
+      "base_ms": 11.192,
+      "per_link_us": 3.523,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 9.277,
+      "6160": 9.495
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "2047/2047/2047",
+     "links": 6144,
+     "cpu": {
+      "n": 29,
+      "min": 31.819,
+      "median": 32.125,
+      "max": 32.435
+     },
+     "isolated": 30.529
+    }
+   },
+   "pauses": [{"event": "block-switch", "source": "measured", "store": "ext4", "trees_built": 0, "ordinals": [1024, 3072, 5120], "unit": "ms", "cpu": {"n": 3, "min": 5.176, "median": 5.644, "max": 5.775}, "elapsed": {"n": 3, "min": 16.068, "median": 17.263, "max": 25.981}}, {"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 2, "ordinals": [2048, 4096, 6144], "unit": "s", "cpu": {"n": 3, "min": 10.961, "median": 10.972, "max": 11.109}, "elapsed": {"n": 3, "min": 10.999534, "median": 11.01839, "max": 11.127232}}, {"event": "bottom-rollover as the first request of a process", "source": "fixture", "store": "ext4", "trees_built": 4, "ordinals": [4192256], "unit": "s", "cpu": {"n": 1, "min": 21.95, "median": 21.95, "max": 21.95}, "elapsed": {"n": 1, "min": 21.981955, "median": 21.981955, "max": 21.981955}, "signing_calls": 2}, {"event": "upper-rollover of 1 level, the process started inside the upper slot", "source": "fixture", "store": "ext4", "trees_built": 6, "ordinals": [4194304], "unit": "s", "cpu": {"n": 1, "min": 32.994, "median": 32.994, "max": 32.994}, "elapsed": {"n": 1, "min": 33.035796, "median": 33.035796, "max": 33.035796}, "signing_calls": 3}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16432,
+     "median": 16436,
+     "max": 16508
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16428,
+     "median": 16440,
+     "max": 16524
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 20176,
+     "median": 20208,
+     "max": 20284
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 20944,
+     "median": 20944,
+     "max": 20944
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 18468,
+     "median": 18484,
+     "max": 18484
+    },
+    "tree_cache_payload_calculated": 767
+   },
+   "signer_store_bytes": {
+    "new_root": 549,
+    "signing": 19527,
+    "after_the_run": 19527,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 10.952,
+     "median": 10.978,
+     "max": 11.004
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 10.963,
+     "median": 10.989,
+     "max": 11.016
+    },
+    "left_out_in_doubt": 0,
+    "trees": 2,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 19052,
+     "median": 19152.0,
+     "max": 19252
+    }
+   },
+   "published_vector": "reproduced",
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1, 2],
+    "trees_built": [2, 4, 6],
+    "cpu": [10.979, 22.118, 32.995]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 11186.819,
+    "first_ms": 33061.094,
+    "signer_kib": 20944
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 64,
+    "bytes_per_slot": 4096,
+    "full_path_bytes": 12288,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 7.088,
+     "median": 7.109,
+     "max": 7.154
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 11.044,
+    "first_signature_s": 33.132,
+    "bottom_rollover_s": 11.044
+   }
+  },
+  "0x23": {
+   "layout": {
+    "depth": 3,
+    "width": 4096,
+    "height": 10,
+    "trees_per_slot": 4,
+    "capacity_log2": 36,
+    "key_bytes": 661,
+    "signature_bytes": 28665,
+    "certificate_bytes": 9752,
+    "signer_store_bytes": 20319,
+    "tree_cache_payload_bytes": 1572096,
+    "worst_links": 12288
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 22.037,
+     "median": 22.065,
+     "max": 22.132
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 22.076,
+     "median": 22.106,
+     "max": 22.155
+    },
+    "left_out_in_doubt": 0,
+    "trees": 4
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 65.689,
+     "median": 66.007,
+     "max": 66.127
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 65.738,
+     "median": 66.056,
+     "max": 66.197
+    },
+    "left_out_in_doubt": 0,
+    "trees": 12,
+    "signing_calls": 3
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 7520,
+      "min": 4.532,
+      "median": 5.218,
+      "max": 6.83,
+      "p95": 5.702,
+      "p99": 5.992
+     },
+     "elapsed": {
+      "n": 7520,
+      "min": 7.966,
+      "median": 17.596,
+      "max": 62.195,
+      "p95": 25.635,
+      "p99": 34.527
+     },
+     "blocked": {
+      "n": 7520,
+      "min": 3.255,
+      "median": 12.381,
+      "max": 56.461,
+      "p95": 20.328,
+      "p99": 29.227
+     },
+     "waiting_share": 0.181,
+     "left_out_in_doubt": 680,
+     "signatures": 8209,
+     "every_steady_signature": {
+      "n": 8200,
+      "in_doubt": 680,
+      "cpu_ms": 39421.184,
+      "max_cpu_ms": 6.83,
+      "elapsed_ms": 136619.863,
+      "max_elapsed_ms": 62.195
+     },
+     "early_cpu": {
+      "n": 421,
+      "min": 4.662,
+      "median": 5.124,
+      "max": 5.664,
+      "p95": 5.453
+     },
+     "late_cpu": {
+      "n": 507,
+      "min": 4.74,
+      "median": 5.248,
+      "max": 5.992,
+      "p95": 5.652,
+      "p99": 5.805
+     },
+     "cpu_fit": {
+      "base_ms": 5.185,
+      "per_link_us": 3.699,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [4096, 22020],
+      "last": [8208, 22020]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 8159,
+      "min": 10.672,
+      "median": 18.052,
+      "max": 26.395,
+      "p95": 24.543,
+      "p99": 25.143
+     },
+     "elapsed": {
+      "n": 8159,
+      "min": 10.768,
+      "median": 18.2,
+      "max": 26.612,
+      "p95": 24.708,
+      "p99": 25.308
+     },
+     "waiting_share": 0.059,
+     "left_out_in_doubt": 49,
+     "early_cpu": {
+      "n": 526,
+      "min": 10.672,
+      "median": 11.381,
+      "max": 12.421,
+      "p95": 11.875,
+      "p99": 12.01
+     },
+     "late_cpu": {
+      "n": 512,
+      "min": 23.918,
+      "median": 24.799,
+      "max": 26.395,
+      "p95": 25.353,
+      "p99": 25.551
+     },
+     "cpu_fit": {
+      "base_ms": 10.965,
+      "per_link_us": 3.486,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 9.271,
+      "8208": 9.488
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "4095/4095/4095",
+     "links": 12288,
+     "cpu": {
+      "n": 29,
+      "min": 52.106,
+      "median": 52.589,
+      "max": 53.284
+     },
+     "isolated": 51.485
+    }
+   },
+   "pauses": [{"event": "block-switch", "source": "measured", "store": "ext4", "trees_built": 0, "ordinals": [1024, 2048, 3072, 5120, 6144, 7168], "unit": "ms", "cpu": {"n": 6, "min": 5.173, "median": 5.398, "max": 5.597}, "elapsed": {"n": 6, "min": 13.402, "median": 19.28, "max": 27.353}}, {"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 4, "ordinals": [4096, 8192], "unit": "s", "cpu": {"n": 2, "min": 21.773, "median": 22.006, "max": 22.24}, "elapsed": {"n": 2, "min": 21.818418, "median": 22.046028, "max": 22.273638}}, {"event": "bottom-rollover as the first request of a process", "source": "fixture", "store": "ext4", "trees_built": 8, "ordinals": [16773120], "unit": "s", "cpu": {"n": 1, "min": 44.223, "median": 44.223, "max": 44.223}, "elapsed": {"n": 1, "min": 44.252492, "median": 44.252492, "max": 44.252492}, "signing_calls": 2}, {"event": "upper-rollover of 1 level, the process started inside the upper slot", "source": "fixture", "store": "ext4", "trees_built": 12, "ordinals": [16777216], "unit": "s", "cpu": {"n": 1, "min": 65.675, "median": 65.675, "max": 65.675}, "elapsed": {"n": 1, "min": 65.723927, "median": 65.723927, "max": 65.723927}, "signing_calls": 3}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16476,
+     "median": 16524,
+     "max": 16528
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16476,
+     "median": 16516,
+     "max": 16564
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 22012,
+     "median": 22060,
+     "max": 22112
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 22792,
+     "median": 22792,
+     "max": 22792
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 18392,
+     "median": 18400,
+     "max": 18536
+    },
+    "tree_cache_payload_calculated": 1535
+   },
+   "signer_store_bytes": {
+    "new_root": 813,
+    "signing": 20319,
+    "after_the_run": 20319,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 21.767,
+     "median": 21.834,
+     "max": 21.901
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 21.775,
+     "median": 21.842,
+     "max": 21.909
+    },
+    "left_out_in_doubt": 0,
+    "trees": 4,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 19704,
+     "median": 19724.0,
+     "max": 19744
+    }
+   },
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1, 2],
+    "trees_built": [4, 8, 12],
+    "cpu": [21.957, 43.639, 67.206]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 22262.671,
+    "first_ms": 66197.132,
+    "signer_kib": 22860
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 128,
+    "bytes_per_slot": 8192,
+    "full_path_bytes": 24576,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 14.079,
+     "median": 14.16,
+     "max": 14.208
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 22.088,
+    "first_signature_s": 66.264,
+    "bottom_rollover_s": 22.088
+   }
+  },
+  "0x30": {
+   "layout": {
+    "depth": 4,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 36,
+    "key_bytes": 265,
+    "signature_bytes": 37229,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 28488,
+    "tree_cache_payload_bytes": 524032,
+    "worst_links": 2048
+   },
+   "source": "measured on the normal paths",
+   "root_generation_s": {
+    "cpu": {
+     "n": 3,
+     "min": 5.493,
+     "median": 5.502,
+     "max": 5.529
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 5.518,
+     "median": 5.553,
+     "max": 5.559
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 3,
+     "min": 21.81,
+     "median": 21.953,
+     "max": 22.138
+    },
+    "elapsed": {
+     "n": 3,
+     "min": 21.872,
+     "median": 22.021,
+     "max": 22.2
+    },
+    "left_out_in_doubt": 0,
+    "trees": 4,
+    "signing_calls": 4
+   },
+   "steady_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 1549,
+      "min": 5.303,
+      "median": 5.947,
+      "max": 7.131,
+      "p95": 6.595,
+      "p99": 6.841
+     },
+     "elapsed": {
+      "n": 1549,
+      "min": 10.36,
+      "median": 14.138,
+      "max": 22.502,
+      "p95": 15.977,
+      "p99": 18.383
+     },
+     "blocked": {
+      "n": 1549,
+      "min": 4.704,
+      "median": 8.219,
+      "max": 16.492,
+      "p95": 9.949,
+      "p99": 12.041
+     },
+     "waiting_share": 0.052,
+     "left_out_in_doubt": 0,
+     "signatures": 1553,
+     "every_steady_signature": {
+      "n": 1549,
+      "in_doubt": 0,
+      "cpu_ms": 9299.213,
+      "max_cpu_ms": 7.131,
+      "elapsed_ms": 22254.936,
+      "max_elapsed_ms": 22.502
+     },
+     "early_cpu": {
+      "n": 109,
+      "min": 5.358,
+      "median": 5.892,
+      "max": 6.532,
+      "p95": 6.429
+     },
+     "late_cpu": {
+      "n": 96,
+      "min": 5.417,
+      "median": 6.165,
+      "max": 7.131
+     },
+     "cpu_fit": {
+      "base_ms": 5.949,
+      "per_link_us": 3.47,
+      "links": "(width - 1 - bottom position) % 32"
+     },
+     "resident_kib": {
+      "first": [512, 20356],
+      "last": [1552, 20356]
+     }
+    }
+   },
+   "verify_ms": {
+    "ext4": {
+     "cpu": {
+      "n": 1501,
+      "min": 14.445,
+      "median": 15.996,
+      "max": 21.877,
+      "p95": 17.048,
+      "p99": 17.965
+     },
+     "elapsed": {
+      "n": 1501,
+      "min": 14.612,
+      "median": 16.135,
+      "max": 22.093,
+      "p95": 17.211,
+      "p99": 18.094
+     },
+     "waiting_share": 0.139,
+     "left_out_in_doubt": 51,
+     "early_cpu": {
+      "n": 112,
+      "min": 14.445,
+      "median": 15.091,
+      "max": 15.724,
+      "p95": 15.426
+     },
+     "late_cpu": {
+      "n": 96,
+      "min": 16.487,
+      "median": 16.873,
+      "max": 17.541
+     },
+     "cpu_fit": {
+      "base_ms": 14.975,
+      "per_link_us": 4.151,
+      "links": "sum over the levels of digit + 1"
+     },
+     "isolated": {
+      "0": 12.65,
+      "1552": 12.742
+     }
+    },
+    "last_address": {
+     "source": "fixture",
+     "address": "511/511/511/511",
+     "links": 2048,
+     "cpu": {
+      "n": 29,
+      "min": 21.778,
+      "median": 21.993,
+      "max": 22.302
+     },
+     "isolated": 19.973
+    }
+   },
+   "pauses": [{"event": "bottom-rollover", "source": "measured", "store": "ext4", "trees_built": 1, "ordinals": [512, 1024, 1536], "unit": "s", "cpu": {"n": 3, "min": 5.476, "median": 5.513, "max": 5.589}, "elapsed": {"n": 3, "min": 5.506444, "median": 5.540501, "max": 5.613968}}, {"event": "bottom-rollover as the first request of a process", "source": "fixture", "store": "ext4", "trees_built": 2, "ordinals": [261632], "unit": "s", "cpu": {"n": 1, "min": 10.869, "median": 10.869, "max": 10.869}, "elapsed": {"n": 1, "min": 10.90101, "median": 10.90101, "max": 10.90101}, "signing_calls": 2}, {"event": "upper-rollover of 1 level, the process started inside the upper slot", "source": "fixture", "store": "ext4", "trees_built": 3, "ordinals": [262144], "unit": "s", "cpu": {"n": 1, "min": 16.49, "median": 16.49, "max": 16.49}, "elapsed": {"n": 1, "min": 16.538334, "median": 16.538334, "max": 16.538334}, "signing_calls": 3}, {"event": "bottom-rollover as the first request of a process", "source": "fixture", "store": "ext4", "trees_built": 2, "ordinals": [134217216], "unit": "s", "cpu": {"n": 1, "min": 10.962, "median": 10.962, "max": 10.962}, "elapsed": {"n": 1, "min": 10.991108, "median": 10.991108, "max": 10.991108}, "signing_calls": 2}, {"event": "upper-rollover of 2 levels, the process started inside the upper slot", "source": "fixture", "store": "ext4", "trees_built": 4, "ordinals": [134217728], "unit": "s", "cpu": {"n": 1, "min": 21.869, "median": 21.869, "max": 21.869}, "elapsed": {"n": 1, "min": 21.935182, "median": 21.935182, "max": 21.935182}, "signing_calls": 4}],
+   "memory_kib": {
+    "key_generation_peak": {
+     "n": 3,
+     "min": 16444,
+     "median": 16468,
+     "max": 16660
+    },
+    "signer_started": {
+     "n": 3,
+     "min": 16428,
+     "median": 16516,
+     "max": 16540
+    },
+    "signer_signing": {
+     "n": 3,
+     "min": 20264,
+     "median": 20308,
+     "max": 20348
+    },
+    "signer_peak_of_the_run": {
+     "n": 1,
+     "min": 21752,
+     "median": 21752,
+     "max": 21752
+    },
+    "verifier_peak": {
+     "n": 3,
+     "min": 19080,
+     "median": 19104,
+     "max": 19108
+    },
+    "tree_cache_payload_calculated": 511
+   },
+   "signer_store_bytes": {
+    "new_root": 417,
+    "signing": 28488,
+    "after_the_run": 28488,
+    "per_signature": 0
+   },
+   "threads": 1,
+   "restart_s": {
+    "source": "measured on the normal paths",
+    "what": "first signature of a later process on a root in use: no slot is new",
+    "cpu": {
+     "n": 2,
+     "min": 5.46,
+     "median": 5.471,
+     "max": 5.482
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5.492,
+     "median": 5.494,
+     "max": 5.495
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1,
+    "signing_calls": [1],
+    "signer_resident_kib": {
+     "n": 2,
+     "min": 19584,
+     "median": 19594.0,
+     "max": 19604
+    }
+   },
+   "restart_opening_slots_s": {
+    "source": "fixture",
+    "what": "first signature of a later process that has to open k slots first",
+    "slots_opened": [0, 1, 2, 3],
+    "trees_built": [1, 2, 3, 4],
+    "cpu": [5.555, 11.159, 16.406, 21.771]
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5589.402,
+    "first_ms": 22200.357,
+    "signer_kib": 21752
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 16,
+    "bytes_per_slot": 1024,
+    "full_path_bytes": 4096,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 1.83,
+     "median": 1.838,
+     "max": 1.856
+    }
+   },
+   "calculated": {
+    "source": "calculated: trees built times units.tree_s",
+    "root_generation_s": 5.522,
+    "first_signature_s": 22.088,
+    "bottom_rollover_s": 5.522
+   }
+  }
+ },
+ "tall": {
+  "0x07": {
+   "layout": {
+    "depth": 1,
+    "width": 65536,
+    "height": 16,
+    "trees_per_slot": 1,
+    "capacity_log2": 16,
+    "key_bytes": 265,
+    "signature_bytes": 9545,
+    "certificate_bytes": 9740,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 8388544,
+    "worst_links": 65536
+   },
+   "trees_built": 4,
+   "source": "measured on the normal paths; the last positions after one forward jump",
+   "early": {
+    "positions": [0, 255],
+    "sign_ms": {
+     "cpu": {
+      "n": 253,
+      "min": 2.835,
+      "median": 3.279,
+      "max": 3.869,
+      "p95": 3.668
+     },
+     "elapsed": {
+      "n": 253,
+      "min": 7.924,
+      "median": 21.703,
+      "max": 56.076,
+      "p95": 37.29
+     },
+     "blocked": {
+      "n": 253,
+      "min": 4.529,
+      "median": 18.481,
+      "max": 53.22,
+      "p95": 34.123
+     },
+     "waiting_share": 0.096,
+     "left_out_in_doubt": 2
+    },
+    "verify_ms": {
+     "cpu": {
+      "n": 254,
+      "min": 3.328,
+      "median": 4.159,
+      "max": 4.876,
+      "p95": 4.723
+     },
+     "elapsed": {
+      "n": 254,
+      "min": 3.356,
+      "median": 4.204,
+      "max": 4.962,
+      "p95": 4.795
+     },
+     "blocked": {
+      "n": 254,
+      "min": 0.021,
+      "median": 0.038,
+      "max": 0.255,
+      "p95": 0.189
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 1
+    },
+    "isolated_verify_ms": 3.955,
+    "memory_kib": {
+     "signer_started": 16396,
+     "signer_signing": 35864,
+     "signer_peak": 36128,
+     "key_generation_peak": 16392,
+     "verifier_peak": 17400
+    }
+   },
+   "late": {
+    "positions": [65280, 65535],
+    "sign_ms": {
+     "cpu": {
+      "n": 253,
+      "min": 3.028,
+      "median": 3.343,
+      "max": 3.773,
+      "p95": 3.57
+     },
+     "elapsed": {
+      "n": 253,
+      "min": 9.775,
+      "median": 14.768,
+      "max": 28.318,
+      "p95": 20.126
+     },
+     "blocked": {
+      "n": 253,
+      "min": 6.293,
+      "median": 11.454,
+      "max": 25.108,
+      "p95": 16.577
+     },
+     "waiting_share": 0.228,
+     "left_out_in_doubt": 2
+    },
+    "verify_ms": {
+     "cpu": {
+      "n": 255,
+      "min": 220.999,
+      "median": 224.412,
+      "max": 232.596,
+      "p95": 228.612
+     },
+     "elapsed": {
+      "n": 255,
+      "min": 221.072,
+      "median": 224.533,
+      "max": 232.67,
+      "p95": 228.814
+     },
+     "blocked": {
+      "n": 255,
+      "min": 0.016,
+      "median": 0.072,
+      "max": 0.261,
+      "p95": 0.207
+     },
+     "waiting_share": 0.315,
+     "left_out_in_doubt": 0
+    },
+    "isolated_verify_ms": 227.528,
+    "last_address_verify_ms": 225.606,
+    "memory_kib": {
+     "signer_started": 16472,
+     "signer_signing": 35956,
+     "signer_peak": 36076,
+     "key_generation_peak": 16600,
+     "verifier_peak": 17188
+    },
+    "fixture": {
+     "from": "0",
+     "to": "65280",
+     "skipped_positions": 65280,
+     "skipped_slot_setups": 0
+    },
+    "then": "exhausted"
+   },
+   "root_generation_s": {
+    "cpu": {
+     "n": 2,
+     "min": 351.267,
+     "median": 353.131,
+     "max": 354.995
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 351.298,
+     "median": 353.165,
+     "max": 355.031
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 2,
+     "min": 348.912,
+     "median": 350.149,
+     "max": 351.386
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 348.941,
+     "median": 350.168,
+     "max": 351.396
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 355031.403,
+    "first_ms": 348940.632,
+    "signer_kib": 36128
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 2048,
+    "bytes_per_slot": 131072,
+    "full_path_bytes": 131072,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 219.49,
+     "median": 219.711,
+     "max": 220.044
+    }
+   }
+  },
+  "0x0b": {
+   "layout": {
+    "depth": 1,
+    "width": 1048576,
+    "height": 20,
+    "trees_per_slot": 1,
+    "capacity_log2": 20,
+    "key_bytes": 265,
+    "signature_bytes": 9801,
+    "certificate_bytes": 9996,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 134217664,
+    "worst_links": 1048576
+   },
+   "trees_built": 4,
+   "source": "measured on the normal paths; the last positions after one forward jump",
+   "early": {
+    "positions": [0, 31],
+    "sign_ms": {
+     "cpu": {
+      "n": 31,
+      "min": 3.038,
+      "median": 3.314,
+      "max": 3.603
+     },
+     "elapsed": {
+      "n": 31,
+      "min": 11.054,
+      "median": 11.663,
+      "max": 14.148
+     },
+     "blocked": {
+      "n": 31,
+      "min": 7.838,
+      "median": 8.248,
+      "max": 10.661
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 0
+    },
+    "verify_ms": {
+     "cpu": {
+      "n": 31,
+      "min": 3.537,
+      "median": 3.827,
+      "max": 4.114
+     },
+     "elapsed": {
+      "n": 31,
+      "min": 3.578,
+      "median": 3.945,
+      "max": 4.186
+     },
+     "blocked": {
+      "n": 31,
+      "min": 0.031,
+      "median": 0.105,
+      "max": 0.264
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 0
+    },
+    "isolated_verify_ms": 3.255,
+    "memory_kib": {
+     "signer_started": 16400,
+     "signer_signing": 317912,
+     "signer_peak": 318016,
+     "key_generation_peak": 16516,
+     "verifier_peak": 17412
+    }
+   },
+   "late": {
+    "positions": [1048544, 1048575],
+    "sign_ms": {
+     "cpu": {
+      "n": 31,
+      "min": 3.037,
+      "median": 3.335,
+      "max": 3.503
+     },
+     "elapsed": {
+      "n": 31,
+      "min": 10.553,
+      "median": 10.996,
+      "max": 12.741
+     },
+     "blocked": {
+      "n": 31,
+      "min": 7.403,
+      "median": 7.602,
+      "max": 9.462
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 0
+    },
+    "verify_ms": {
+     "cpu": {
+      "n": 31,
+      "min": 3439.664,
+      "median": 3507.667,
+      "max": 3562.737
+     },
+     "elapsed": {
+      "n": 31,
+      "min": 3439.978,
+      "median": 3507.825,
+      "max": 3562.901
+     },
+     "blocked": {
+      "n": 31,
+      "min": 0.079,
+      "median": 0.167,
+      "max": 0.314
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 0
+    },
+    "isolated_verify_ms": 3463.928,
+    "last_address_verify_ms": 3439.664,
+    "memory_kib": {
+     "signer_started": 16384,
+     "signer_signing": 318024,
+     "signer_peak": 318196,
+     "key_generation_peak": 16520,
+     "verifier_peak": 17192
+    },
+    "fixture": {
+     "from": "0",
+     "to": "1048544",
+     "skipped_positions": 1048544,
+     "skipped_slot_setups": 0
+    },
+    "then": "exhausted"
+   },
+   "root_generation_s": {
+    "cpu": {
+     "n": 2,
+     "min": 5628.618,
+     "median": 5666.928,
+     "max": 5705.238
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5628.644,
+     "median": 5666.956,
+     "max": 5705.269
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "first_signature_s": {
+    "cpu": {
+     "n": 2,
+     "min": 5572.791,
+     "median": 5573.716,
+     "max": 5574.642
+    },
+    "elapsed": {
+     "n": 2,
+     "min": 5572.804,
+     "median": 5573.73,
+     "max": 5574.657
+    },
+    "left_out_in_doubt": 0,
+    "trees": 1
+   },
+   "sizing_peaks": {
+    "source": "measured, including signer RSS after restarts and fixture jumps",
+    "setup_ms": 5705268.882,
+    "first_ms": 5572803.65,
+    "signer_kib": 318196
+   },
+   "checkpoints": {
+    "source": "calculated from the profile, except for the isolated rebuild time",
+    "stride": 32,
+    "max_links_per_lookup": 31,
+    "points_per_slot": 32768,
+    "bytes_per_slot": 2097152,
+    "full_path_bytes": 2097152,
+    "rebuild_bottom_ms": {
+     "source": "measured in isolation, from tail derivation through the endpoint, excluding XMSS",
+     "n": 5,
+     "min": 3523.31,
+     "median": 3529.695,
+     "max": 3539.697
+    }
+   }
+  }
+ },
+ "history": {
+  "0x01": {
+   "ext4": {
+    "source": "measured on the normal paths",
+    "records": 512,
+    "document_bytes": 32,
+    "application_bytes": 13,
+    "signing_calls": 512,
+    "first_publication_s": 5.453,
+    "publish_ms": {
+     "by_committed_rows": {
+      "1": {
+       "cpu": 8.404,
+       "elapsed": 25.42
+      },
+      "128": {
+       "cpu": 93.218,
+       "elapsed": 112.19
+      },
+      "256": {
+       "cpu": 213.124,
+       "elapsed": 236.731
+      },
+      "511": {
+       "cpu": 455.386,
+       "elapsed": 478.545
+      }
+     },
+     "cpu_fit": {
+      "base_ms": -15.402,
+      "per_committed_row_us": 891.791
+     },
+     "elapsed_fit": {
+      "base_ms": 2.087,
+      "per_committed_row_us": 905.188
+     },
+     "waiting_share": 0.0,
+     "left_out_in_doubt": 0
+    },
+    "retry_ms": 0.456,
+    "recover_ms": {
+     "n": 512,
+     "min": 0.281,
+     "median": 0.289,
+     "max": 0.375,
+     "p95": 0.348,
+     "p99": 0.358
+    },
+    "inspect_ms": {
+     "n": 49,
+     "min": 3.706,
+     "median": 3.961,
+     "max": 4.266
+    },
+    "bytes": {
+     "package": 9273,
+     "skip_entry": 68,
+     "publisher_new": 417,
+     "publisher_fixed": 417,
+     "publisher_per_record": 9426,
+     "compact_reader": 9769,
+     "archive_reader_first_record": 9769,
+     "archive_reader_per_record": 9321
+    },
+    "memory_kib": {
+     "publisher_peak": 351724,
+     "publisher_by_records": [[1, 17784], [2, 18000], [4, 19000], [8, 21036], [16, 25236], [32, 33644], [64, 58064], [128, 107360], [256, 171660], [512, 286348]],
+     "publisher_per_record": 540,
+     "archive_reader_peak": 351748,
+     "compact_reader_peak": 18036
+    },
+    "audit_ms": {
+     "compact": {
+      "per_record": {
+       "cpu": {
+        "n": 512,
+        "min": 3.943,
+        "median": 5.073,
+        "max": 6.112,
+        "p95": 5.865,
+        "p99": 5.981
+       },
+       "elapsed": {
+        "n": 512,
+        "min": 11.182,
+        "median": 13.171,
+        "max": 19.098,
+        "p95": 15.016,
+        "p99": 17.534
+       },
+       "left_out_in_doubt": 0
+      },
+      "by_records": {
+       "1": {
+        "cpu": 4.212,
+        "elapsed": 12.318
+       },
+       "256": {
+        "cpu": 5.093,
+        "elapsed": 13.064
+       },
+       "511": {
+        "cpu": 5.78,
+        "elapsed": 14.569
+       }
+      },
+      "whole_history_s": {
+       "cpu": 2.583,
+       "elapsed": 6.836
+      },
+      "reopen": {
+       "cpu": 12.68,
+       "elapsed": 16.441
+      },
+      "records_kept": 1,
+      "reader_peak_kib": 18036
+     },
+     "archive": {
+      "per_record": {
+       "cpu": {
+        "n": 512,
+        "min": 4.444,
+        "median": 117.483,
+        "max": 249.978,
+        "p95": 238.786,
+        "p99": 246.933
+       },
+       "elapsed": {
+        "n": 512,
+        "min": 12.843,
+        "median": 128.484,
+        "max": 262.31,
+        "p95": 250.688,
+        "p99": 258.268
+       },
+       "left_out_in_doubt": 0
+      },
+      "by_records": {
+       "1": {
+        "cpu": 4.874,
+        "elapsed": 13.205
+       },
+       "256": {
+        "cpu": 117.866,
+        "elapsed": 128.726
+       },
+       "511": {
+        "cpu": 248.69,
+        "elapsed": 258.52
+       }
+      },
+      "whole_history_s": {
+       "cpu": 59.614,
+       "elapsed": 65.265
+      },
+      "reopen": {
+       "cpu": 2333.075,
+       "elapsed": 2337.082
+      },
+      "records_kept": 512,
+      "reader_peak_kib": 351748
+     }
+    },
+    "bridge": {
+     "0": {
+      "bytes": 0,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.267,
+       "median": 4.292,
+       "max": 4.376
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 7.756,
+       "median": 7.868,
+       "max": 8.712
+      }
+     },
+     "1": {
+      "bytes": 68,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.388,
+       "median": 4.444,
+       "max": 4.569
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 8.068,
+       "median": 8.144,
+       "max": 8.243
+      }
+     },
+     "4": {
+      "bytes": 272,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.181,
+       "median": 4.324,
+       "max": 4.383
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 8.121,
+       "median": 8.134,
+       "max": 8.231
+      }
+     },
+     "16": {
+      "bytes": 1088,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.184,
+       "median": 4.421,
+       "max": 4.537
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 8.14,
+       "median": 8.247,
+       "max": 8.348
+      }
+     },
+     "64": {
+      "bytes": 4352,
+      "reader_ms": {
+       "n": 5,
+       "min": 5.229,
+       "median": 5.283,
+       "max": 5.362
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 9.023,
+       "median": 9.083,
+       "max": 9.172
+      }
+     },
+     "256": {
+      "bytes": 17408,
+      "reader_ms": {
+       "n": 5,
+       "min": 8.78,
+       "median": 8.854,
+       "max": 8.921
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 12.554,
+       "median": 12.626,
+       "max": 12.674
+      }
+     },
+     "510": {
+      "bytes": 34680,
+      "reader_ms": {
+       "n": 5,
+       "min": 13.159,
+       "median": 13.579,
+       "max": 13.657
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 17.219,
+       "median": 17.295,
+       "max": 17.47
+      }
+     }
+    },
+    "bridge_cpu_fit": {
+     "base_ms": 4.242,
+     "per_skipped_record_us": 18.221
+    }
+   },
+   "tmpfs": {
+    "source": "measured on the normal paths",
+    "records": 512,
+    "document_bytes": 32,
+    "application_bytes": 13,
+    "signing_calls": 512,
+    "first_publication_s": 5.459,
+    "publish_ms": {
+     "by_committed_rows": {
+      "1": {
+       "cpu": 7.896,
+       "elapsed": 7.958
+      },
+      "128": {
+       "cpu": 94.712,
+       "elapsed": 94.977
+      },
+      "256": {
+       "cpu": 207.691,
+       "elapsed": 207.841
+      },
+      "511": {
+       "cpu": 446.818,
+       "elapsed": 446.907
+      }
+     },
+     "cpu_fit": {
+      "base_ms": -9.964,
+      "per_committed_row_us": 841.665
+     },
+     "elapsed_fit": {
+      "base_ms": -9.813,
+      "per_committed_row_us": 841.604
+     },
+     "waiting_share": 0.028,
+     "left_out_in_doubt": 0
+    },
+    "retry_ms": 0.388,
+    "recover_ms": {
+     "n": 512,
+     "min": 0.283,
+     "median": 0.292,
+     "max": 0.403,
+     "p95": 0.32,
+     "p99": 0.35
+    },
+    "inspect_ms": {
+     "n": 49,
+     "min": 3.645,
+     "median": 3.894,
+     "max": 4.28
+    },
+    "bytes": {
+     "package": 9273,
+     "skip_entry": 68,
+     "publisher_new": 417,
+     "publisher_fixed": 417,
+     "publisher_per_record": 9426,
+     "compact_reader": 9769,
+     "archive_reader_first_record": 9769,
+     "archive_reader_per_record": 9321
+    },
+    "memory_kib": {
+     "publisher_peak": 351828,
+     "publisher_by_records": [[1, 17824], [2, 18040], [4, 19040], [8, 21076], [16, 25276], [32, 33684], [64, 58104], [128, 107400], [256, 171700], [512, 286388]],
+     "publisher_per_record": 540,
+     "archive_reader_peak": 351580,
+     "compact_reader_peak": 17992
+    },
+    "audit_ms": {
+     "compact": {
+      "per_record": {
+       "cpu": {
+        "n": 510,
+        "min": 3.742,
+        "median": 4.816,
+        "max": 5.888,
+        "p95": 5.618,
+        "p99": 5.721
+       },
+       "elapsed": {
+        "n": 510,
+        "min": 3.77,
+        "median": 4.889,
+        "max": 5.918,
+        "p95": 5.665,
+        "p99": 5.772
+       },
+       "left_out_in_doubt": 2
+      },
+      "by_records": {
+       "1": {
+        "cpu": 3.898,
+        "elapsed": 3.928
+       },
+       "256": {
+        "cpu": 4.862,
+        "elapsed": 4.998
+       },
+       "511": {
+        "cpu": 5.631,
+        "elapsed": 5.656
+       }
+      },
+      "whole_history_s": null,
+      "reopen": {
+       "cpu": 10.241,
+       "elapsed": 11.283
+      },
+      "records_kept": 1,
+      "reader_peak_kib": 17992
+     },
+     "archive": {
+      "per_record": {
+       "cpu": {
+        "n": 505,
+        "min": 4.199,
+        "median": 104.317,
+        "max": 244.171,
+        "p95": 233.32,
+        "p99": 242.931
+       },
+       "elapsed": {
+        "n": 505,
+        "min": 4.24,
+        "median": 104.397,
+        "max": 244.263,
+        "p95": 233.408,
+        "p99": 243.023
+       },
+       "left_out_in_doubt": 7
+      },
+      "by_records": {
+       "1": {
+        "cpu": 4.449,
+        "elapsed": 4.477
+       },
+       "256": {
+        "cpu": 114.996,
+        "elapsed": 115.073
+       },
+       "511": {
+        "cpu": 243.503,
+        "elapsed": 243.65
+       }
+      },
+      "whole_history_s": null,
+      "reopen": {
+       "cpu": 2317.163,
+       "elapsed": 2318.226
+      },
+      "records_kept": 512,
+      "reader_peak_kib": 351580
+     }
+    },
+    "bridge": {
+     "0": {
+      "bytes": 0,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.016,
+       "median": 4.052,
+       "max": 4.079
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 7.886,
+       "median": 7.95,
+       "max": 8.834
+      }
+     },
+     "1": {
+      "bytes": 68,
+      "reader_ms": {
+       "n": 5,
+       "min": 3.93,
+       "median": 3.991,
+       "max": 4.022
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 7.957,
+       "median": 8.023,
+       "max": 8.047
+      }
+     },
+     "4": {
+      "bytes": 272,
+      "reader_ms": {
+       "n": 5,
+       "min": 3.966,
+       "median": 4.093,
+       "max": 4.188
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 8.036,
+       "median": 8.096,
+       "max": 8.192
+      }
+     },
+     "16": {
+      "bytes": 1088,
+      "reader_ms": {
+       "n": 5,
+       "min": 4.31,
+       "median": 4.414,
+       "max": 4.447
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 8.36,
+       "median": 8.39,
+       "max": 8.463
+      }
+     },
+     "64": {
+      "bytes": 4352,
+      "reader_ms": {
+       "n": 5,
+       "min": 5.089,
+       "median": 5.158,
+       "max": 5.203
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 9.145,
+       "median": 9.192,
+       "max": 9.203
+      }
+     },
+     "256": {
+      "bytes": 17408,
+      "reader_ms": {
+       "n": 5,
+       "min": 8.468,
+       "median": 8.53,
+       "max": 8.632
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 12.477,
+       "median": 12.593,
+       "max": 12.72
+      }
+     },
+     "510": {
+      "bytes": 34680,
+      "reader_ms": {
+       "n": 5,
+       "min": 13.196,
+       "median": 13.624,
+       "max": 13.639
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 17.605,
+       "median": 17.697,
+       "max": 17.756
+      }
+     }
+    },
+    "bridge_cpu_fit": {
+     "base_ms": 4.001,
+     "per_skipped_record_us": 18.63
+    }
+   }
+  },
+  "0x22": {
+   "ext4": {
+    "source": "measured on the normal paths",
+    "records": 256,
+    "document_bytes": 32,
+    "application_bytes": 13,
+    "signing_calls": 258,
+    "first_publication_s": 33.203,
+    "publish_ms": {
+     "by_committed_rows": {
+      "1": {
+       "cpu": 20.05,
+       "elapsed": 38.653
+      },
+      "64": {
+       "cpu": 152.855,
+       "elapsed": 175.07
+      },
+      "128": {
+       "cpu": 319.054,
+       "elapsed": 343.422
+      },
+      "255": {
+       "cpu": 667.014,
+       "elapsed": 693.047
+      }
+     },
+     "cpu_fit": {
+      "base_ms": -3.317,
+      "per_committed_row_us": 2673.431
+     },
+     "elapsed_fit": {
+      "base_ms": 13.9,
+      "per_committed_row_us": 2712.482
+     },
+     "waiting_share": 0.001,
+     "left_out_in_doubt": 0
+    },
+    "retry_ms": 0.902,
+    "recover_ms": {
+     "n": 256,
+     "min": 0.779,
+     "median": 0.795,
+     "max": 0.91,
+     "p95": 0.855
+    },
+    "inspect_ms": {
+     "n": 49,
+     "min": 10.964,
+     "median": 11.383,
+     "max": 11.567
+    },
+    "bytes": {
+     "package": 28249,
+     "skip_entry": 76,
+     "publisher_new": 549,
+     "publisher_fixed": 19527,
+     "publisher_per_record": 28410,
+     "compact_reader": 28877,
+     "archive_reader_first_record": 28877,
+     "archive_reader_per_record": 28297
+    },
+    "memory_kib": {
+     "publisher_peak": 466376,
+     "publisher_by_records": [[1, 21300], [2, 22880], [4, 25560], [8, 32132], [16, 44852], [32, 77416], [64, 144952], [128, 229048], [256, 401080]],
+     "publisher_per_record": 1510,
+     "archive_reader_peak": 466384,
+     "compact_reader_peak": 20336
+    },
+    "audit_ms": {
+     "compact": {
+      "per_record": {
+       "cpu": {
+        "n": 256,
+        "min": 11.612,
+        "median": 12.579,
+        "max": 13.575,
+        "p95": 13.24
+       },
+       "elapsed": {
+        "n": 256,
+        "min": 17.468,
+        "median": 21.516,
+        "max": 27.203,
+        "p95": 23.717
+       },
+       "left_out_in_doubt": 0
+      },
+      "by_records": {
+       "1": {
+        "cpu": 11.657,
+        "elapsed": 21.821
+       },
+       "128": {
+        "cpu": 12.437,
+        "elapsed": 21.875
+       },
+       "255": {
+        "cpu": 12.969,
+        "elapsed": 20.776
+       }
+      },
+      "whole_history_s": {
+       "cpu": 3.216,
+       "elapsed": 5.518
+      },
+      "reopen": {
+       "cpu": 18.9,
+       "elapsed": 22.695
+      },
+      "records_kept": 1,
+      "reader_peak_kib": 20336
+     },
+     "archive": {
+      "per_record": {
+       "cpu": {
+        "n": 256,
+        "min": 12.575,
+        "median": 181.394,
+        "max": 372.213,
+        "p95": 354.923
+       },
+       "elapsed": {
+        "n": 256,
+        "min": 20.495,
+        "median": 192.473,
+        "max": 385.063,
+        "p95": 368.443
+       },
+       "left_out_in_doubt": 0
+      },
+      "by_records": {
+       "1": {
+        "cpu": 13.904,
+        "elapsed": 21.781
+       },
+       "128": {
+        "cpu": 181.626,
+        "elapsed": 193.659
+       },
+       "255": {
+        "cpu": 369.978,
+        "elapsed": 384.04
+       }
+      },
+      "whole_history_s": {
+       "cpu": 48.342,
+       "elapsed": 51.075
+      },
+      "reopen": {
+       "cpu": 2899.188,
+       "elapsed": 2903.17
+      },
+      "records_kept": 256,
+      "reader_peak_kib": 466384
+     }
+    },
+    "bridge": {
+     "0": {
+      "bytes": 0,
+      "reader_ms": {
+       "n": 5,
+       "min": 12.07,
+       "median": 12.253,
+       "max": 12.465
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 22.942,
+       "median": 22.996,
+       "max": 24.271
+      }
+     },
+     "1": {
+      "bytes": 76,
+      "reader_ms": {
+       "n": 5,
+       "min": 11.663,
+       "median": 11.921,
+       "max": 12.26
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 22.891,
+       "median": 22.996,
+       "max": 23.035
+      }
+     },
+     "4": {
+      "bytes": 304,
+      "reader_ms": {
+       "n": 5,
+       "min": 11.469,
+       "median": 11.916,
+       "max": 12.135
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 22.936,
+       "median": 23.152,
+       "max": 23.274
+      }
+     },
+     "16": {
+      "bytes": 1216,
+      "reader_ms": {
+       "n": 5,
+       "min": 12.15,
+       "median": 12.527,
+       "max": 12.609
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 23.659,
+       "median": 23.728,
+       "max": 23.979
+      }
+     },
+     "64": {
+      "bytes": 4864,
+      "reader_ms": {
+       "n": 5,
+       "min": 12.784,
+       "median": 13.07,
+       "max": 13.183
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 24.376,
+       "median": 24.415,
+       "max": 24.46
+      }
+     },
+     "254": {
+      "bytes": 19304,
+      "reader_ms": {
+       "n": 5,
+       "min": 16.333,
+       "median": 16.551,
+       "max": 16.743
+      },
+      "offline_compare_ms": {
+       "n": 5,
+       "min": 27.833,
+       "median": 28.096,
+       "max": 28.194
+      }
+     }
+    },
+    "bridge_cpu_fit": {
+     "base_ms": 12.04,
+     "per_skipped_record_us": 17.695
+    }
+   }
+  }
+ },
+ "payload": {
+  "source": "measured on the normal paths",
+  "profile": "0x01",
+  "context_bytes": 5,
+  "sizes": {
+   "0": {
+    "sign": {
+     "n": 5,
+     "min": 3.368,
+     "median": 3.451,
+     "max": 3.513
+    },
+    "verify": {
+     "n": 4,
+     "min": 3.595,
+     "median": 3.671,
+     "max": 3.739
+    },
+    "signer_resident_kib": 17412
+   },
+   "32": {
+    "sign": {
+     "n": 5,
+     "min": 3.148,
+     "median": 3.377,
+     "max": 3.721
+    },
+    "verify": {
+     "n": 4,
+     "min": 3.457,
+     "median": 3.783,
+     "max": 3.933
+    },
+    "signer_resident_kib": 17412
+   },
+   "1024": {
+    "sign": {
+     "n": 5,
+     "min": 3.322,
+     "median": 3.421,
+     "max": 3.504
+    },
+    "verify": {
+     "n": 4,
+     "min": 3.566,
+     "median": 3.722,
+     "max": 3.917
+    },
+    "signer_resident_kib": 17436
+   },
+   "16384": {
+    "sign": {
+     "n": 5,
+     "min": 3.934,
+     "median": 4.229,
+     "max": 4.609
+    },
+    "verify": {
+     "n": 4,
+     "min": 4.473,
+     "median": 4.577,
+     "max": 4.812
+    },
+    "signer_resident_kib": 18428
+   },
+   "65536": {
+    "sign": {
+     "n": 5,
+     "min": 6.93,
+     "median": 7.312,
+     "max": 9.246
+    },
+    "verify": {
+     "n": 4,
+     "min": 6.979,
+     "median": 7.103,
+     "max": 7.186
+    },
+    "signer_resident_kib": 23048
+   },
+   "262144": {
+    "sign": {
+     "n": 5,
+     "min": 25.503,
+     "median": 26.855,
+     "max": 33.192
+    },
+    "verify": {
+     "n": 4,
+     "min": 19.374,
+     "median": 20.264,
+     "max": 20.769
+    },
+    "signer_resident_kib": 41580
+   },
+   "1048576": {
+    "sign": {
+     "n": 5,
+     "min": 122.426,
+     "median": 124.983,
+     "max": 150.491
+    },
+    "verify": {
+     "n": 4,
+     "min": 92.527,
+     "median": 95.184,
+     "max": 97.338
+    },
+    "signer_resident_kib": 115716
+   }
+  },
+  "sign_fit": {
+   "base_ms": 1.659,
+   "per_kibibyte_us": 119.037
+  },
+  "verify_fit": {
+   "base_ms": 2.384,
+   "per_kibibyte_us": 89.358
+  }
+ },
+ "tree_options": {
+  "source": "bench/pauses.json, one run per profile and mode",
+  "commit": "79e53ad1b2d991c8c36f8001fca122755a9e782e",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "store": "store ext4",
+  "reference_modes": ["serial", "parallel"],
+  "profiles": {
+   "0x00": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16324,
+     "signer_peak_kib": 17600,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6848.969,
+      "first": 6525.259,
+      "restart": 6369.543
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29064,
+     "signer_peak_kib": 30056,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1822.596,
+      "first": 1776.424,
+      "restart": 1825.492
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16088,
+     "signer_peak_kib": 17528,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6820.868,
+      "first": 6767.896,
+      "restart": 6377.218
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16488,
+     "signer_peak_kib": 17436,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 7005.583,
+      "first": 26.656,
+      "restart": 50.054
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29092,
+     "signer_peak_kib": 30088,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1778.932,
+      "first": 1774.055,
+      "restart": 1746.533
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29288,
+     "signer_peak_kib": 17592,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 1982.702,
+      "first": 27.503,
+      "restart": 35.853
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16868,
+     "signer_peak_kib": 17436,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 6840.799,
+      "first": 30.938,
+      "restart": 37.028
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29288,
+     "signer_peak_kib": 17520,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 1962.583,
+      "first": 23.103,
+      "restart": 19.275
+     }
+    }
+   },
+   "0x01": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16604,
+     "signer_peak_kib": 17736,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6475.016,
+      "first": 6437.879,
+      "restart": 7029.146
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29260,
+     "signer_peak_kib": 30084,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 2081.929,
+      "first": 1808.676,
+      "restart": 1753.341
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16560,
+     "signer_peak_kib": 17544,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6427.162,
+      "first": 6436.561,
+      "restart": 6663.263
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16892,
+     "signer_peak_kib": 17408,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 6417.491,
+      "first": 27.782,
+      "restart": 24.263
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29188,
+     "signer_peak_kib": 30016,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1794.111,
+      "first": 1913.91,
+      "restart": 1755.023
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29308,
+     "signer_peak_kib": 17388,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 1996.117,
+      "first": 39.531,
+      "restart": 35.507
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16804,
+     "signer_peak_kib": 17360,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 6416.008,
+      "first": 26.745,
+      "restart": 24.032
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29460,
+     "signer_peak_kib": 17540,
+     "cache_bytes": 131072,
+     "wall_ms": {
+      "create": 1925.192,
+      "first": 26.085,
+      "restart": 24.751
+     }
+    }
+   },
+   "0x11": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16592,
+     "signer_peak_kib": 19000,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6477.064,
+      "first": 12811.071,
+      "bottom": 6449.277,
+      "restart": 6455.416
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29280,
+     "signer_peak_kib": 31504,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1765.203,
+      "first": 3852.269,
+      "bottom": 1774.857,
+      "restart": 1823.942
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16440,
+     "signer_peak_kib": 19260,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6395.805,
+      "first": 12936.96,
+      "prepare_bottom": 6453.556,
+      "bottom": 59.658,
+      "restart": 6379.797
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16884,
+     "signer_peak_kib": 18828,
+     "cache_bytes": 262144,
+     "wall_ms": {
+      "create": 6442.321,
+      "first": 6507.268,
+      "bottom": 6474.935,
+      "restart": 32.745
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29160,
+     "signer_peak_kib": 31568,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1780.362,
+      "first": 3566.832,
+      "prepare_bottom": 1715.15,
+      "bottom": 54.766,
+      "restart": 1855.608
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29264,
+     "signer_peak_kib": 31280,
+     "cache_bytes": 262144,
+     "wall_ms": {
+      "create": 2165.655,
+      "first": 1806.539,
+      "bottom": 1814.301,
+      "restart": 32.062
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16700,
+     "signer_peak_kib": 19184,
+     "cache_bytes": 262144,
+     "wall_ms": {
+      "create": 6394.064,
+      "first": 6532.116,
+      "prepare_bottom": 6439.768,
+      "bottom": 64.2,
+      "restart": 28.396
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29376,
+     "signer_peak_kib": 31576,
+     "cache_bytes": 262144,
+     "wall_ms": {
+      "create": 1931.682,
+      "first": 2637.717,
+      "prepare_bottom": 1937.679,
+      "bottom": 51.889,
+      "restart": 29.017
+     }
+    }
+   },
+   "0x12": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16608,
+     "signer_peak_kib": 19716,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 12835.571,
+      "first": 26681.856,
+      "bottom": 16336.742,
+      "restart": 12879.053
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29148,
+     "signer_peak_kib": 36212,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 3449.923,
+      "first": 6936.446,
+      "bottom": 3514.951,
+      "restart": 3429.934
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16588,
+     "signer_peak_kib": 20152,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 12683.781,
+      "first": 26907.04,
+      "prepare_bottom": 12706.812,
+      "bottom": 56.221,
+      "restart": 12867.578
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 17344,
+     "signer_peak_kib": 19484,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 12776.858,
+      "first": 12845.747,
+      "bottom": 12794.52,
+      "restart": 39.458
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29144,
+     "signer_peak_kib": 32596,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 3484.833,
+      "first": 7044.366,
+      "prepare_bottom": 3477.196,
+      "bottom": 76.788,
+      "restart": 4146.268
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29868,
+     "signer_peak_kib": 32244,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 4119.224,
+      "first": 4970.489,
+      "bottom": 3566.75,
+      "restart": 32.739
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 17404,
+     "signer_peak_kib": 19900,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 12759.806,
+      "first": 12774.682,
+      "prepare_bottom": 12710.219,
+      "bottom": 71.025,
+      "restart": 35.515
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29948,
+     "signer_peak_kib": 32664,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 3794.159,
+      "first": 3798.871,
+      "prepare_bottom": 3656.501,
+      "bottom": 79.044,
+      "restart": 36.234
+     }
+    }
+   },
+   "0x20": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16500,
+     "signer_peak_kib": 20064,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6393.868,
+      "first": 19177.743,
+      "bottom": 6426.031,
+      "restart": 6395.522
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 14945.685,
+       "upper": 19975.308
+      },
+      "peak_kib": 20016
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29312,
+     "signer_peak_kib": 32448,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1877.875,
+      "first": 5725.278,
+      "bottom": 1990.232,
+      "restart": 1910.936
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 3776.258,
+       "upper": 5754.005
+      },
+      "peak_kib": 32308
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16508,
+     "signer_peak_kib": 20304,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6413.263,
+      "first": 19633.798,
+      "prepare_bottom": 6452.728,
+      "bottom": 55.654,
+      "restart": 6354.222
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 14940.979,
+       "prepare_upper": 21693.837,
+       "upper": 99.182
+      },
+      "peak_kib": 20580
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16892,
+     "signer_peak_kib": 19868,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 7547.699,
+      "first": 12838.347,
+      "bottom": 6414.755,
+      "restart": 35.022
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 6471.577,
+       "upper": 12809.661
+      },
+      "peak_kib": 19956
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29104,
+     "signer_peak_kib": 32828,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1770.964,
+      "first": 5406.58,
+      "prepare_bottom": 1769.881,
+      "bottom": 65.452,
+      "restart": 1759.623
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 3509.064,
+       "prepare_upper": 5187.867,
+       "upper": 78.038
+      },
+      "peak_kib": 33060
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29344,
+     "signer_peak_kib": 32240,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 1783.477,
+      "first": 3628.452,
+      "bottom": 1792.532,
+      "restart": 24.12
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 1816.687,
+       "upper": 3617.228
+      },
+      "peak_kib": 32296
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16888,
+     "signer_peak_kib": 20296,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 6482.384,
+      "first": 12959.668,
+      "prepare_bottom": 6416.538,
+      "bottom": 48.203,
+      "restart": 20.695
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 6428.178,
+       "prepare_upper": 12714.346,
+       "upper": 130.693
+      },
+      "peak_kib": 20680
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29368,
+     "signer_peak_kib": 32740,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 1859.665,
+      "first": 3622.175,
+      "prepare_bottom": 1742.504,
+      "bottom": 64.861,
+      "restart": 29.085
+     },
+     "fixture": {
+      "source": "fixture",
+      "wall_ms": {
+       "restart_rollover": 1797.143,
+       "prepare_upper": 3457.056,
+       "upper": 69.399
+      },
+      "peak_kib": 33028
+     }
+    }
+   },
+   "0x21": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16604,
+     "signer_peak_kib": 20028,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6491.277,
+      "first": 19424.645,
+      "bottom": 6494.993,
+      "restart": 6541.919
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29220,
+     "signer_peak_kib": 32368,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1757.579,
+      "first": 5221.955,
+      "bottom": 1766.71,
+      "restart": 1752.174
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16504,
+     "signer_peak_kib": 20292,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6362.104,
+      "first": 19422.324,
+      "prepare_bottom": 6459.446,
+      "bottom": 74.707,
+      "restart": 6540.813
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16772,
+     "signer_peak_kib": 20004,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 6453.998,
+      "first": 12822.662,
+      "bottom": 8090.663,
+      "restart": 32.227
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29228,
+     "signer_peak_kib": 32824,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 2356.1,
+      "first": 8847.974,
+      "prepare_bottom": 1793.195,
+      "bottom": 135.905,
+      "restart": 1792.034
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29288,
+     "signer_peak_kib": 32188,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 1777.039,
+      "first": 3522.543,
+      "bottom": 1812.149,
+      "restart": 26.498
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16916,
+     "signer_peak_kib": 20424,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 6502.682,
+      "first": 13004.784,
+      "prepare_bottom": 6470.916,
+      "bottom": 79.176,
+      "restart": 30.103
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29320,
+     "signer_peak_kib": 32996,
+     "cache_bytes": 393216,
+     "wall_ms": {
+      "create": 2006.894,
+      "first": 4420.703,
+      "prepare_bottom": 4427.454,
+      "bottom": 69.339,
+      "restart": 23.791
+     }
+    }
+   },
+   "0x22": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16676,
+     "signer_peak_kib": 20964,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 12793.205,
+      "first": 38662.129,
+      "bottom": 12713.928,
+      "restart": 12777.384
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29236,
+     "signer_peak_kib": 33312,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 3460.581,
+      "first": 10468.624,
+      "bottom": 3532.099,
+      "restart": 3456.195
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16564,
+     "signer_peak_kib": 21556,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 12707.168,
+      "first": 39200.546,
+      "prepare_bottom": 12876.419,
+      "bottom": 65.45,
+      "restart": 12769.808
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 17408,
+     "signer_peak_kib": 20984,
+     "cache_bytes": 786432,
+     "wall_ms": {
+      "create": 13759.412,
+      "first": 25457.94,
+      "bottom": 12796.774,
+      "restart": 35.564
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29176,
+     "signer_peak_kib": 37968,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 3587.034,
+      "first": 13676.587,
+      "prepare_bottom": 4085.71,
+      "bottom": 95.678,
+      "restart": 3607.177
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29872,
+     "signer_peak_kib": 33100,
+     "cache_bytes": 786432,
+     "wall_ms": {
+      "create": 3670.512,
+      "first": 7252.792,
+      "bottom": 5713.391,
+      "restart": 61.361
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 17392,
+     "signer_peak_kib": 21360,
+     "cache_bytes": 786432,
+     "wall_ms": {
+      "create": 12911.778,
+      "first": 25767.551,
+      "prepare_bottom": 12855.493,
+      "bottom": 68.171,
+      "restart": 35.72
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29820,
+     "signer_peak_kib": 33828,
+     "cache_bytes": 786432,
+     "wall_ms": {
+      "create": 3832.08,
+      "first": 7730.341,
+      "prepare_bottom": 3750.263,
+      "bottom": 62.529,
+      "restart": 38.761
+     }
+    }
+   },
+   "0x23": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16484,
+     "signer_peak_kib": 22800,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 25920.568,
+      "first": 78455.841,
+      "bottom": 26288.634,
+      "restart": 25711.541
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29372,
+     "signer_peak_kib": 35256,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6979.419,
+      "first": 20723.612,
+      "bottom": 7448.466,
+      "restart": 7807.988
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16644,
+     "signer_peak_kib": 23896,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 25714.209,
+      "first": 78807.879,
+      "prepare_bottom": 26438.054,
+      "bottom": 92.377,
+      "restart": 25606.754
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 18036,
+     "signer_peak_kib": 22480,
+     "cache_bytes": 1572864,
+     "wall_ms": {
+      "create": 26001.208,
+      "first": 51078.997,
+      "bottom": 25903.268,
+      "restart": 64.309
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29276,
+     "signer_peak_kib": 36320,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 7029.5,
+      "first": 21114.478,
+      "prepare_bottom": 6900.586,
+      "bottom": 88.125,
+      "restart": 9839.537
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 30532,
+     "signer_peak_kib": 34784,
+     "cache_bytes": 1572864,
+     "wall_ms": {
+      "create": 8827.775,
+      "first": 14035.655,
+      "bottom": 8852.792,
+      "restart": 55.317
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 17984,
+     "signer_peak_kib": 23872,
+     "cache_bytes": 1572864,
+     "wall_ms": {
+      "create": 25367.98,
+      "first": 51615.211,
+      "prepare_bottom": 25693.067,
+      "bottom": 103.393,
+      "restart": 56.051
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 30588,
+     "signer_peak_kib": 36032,
+     "cache_bytes": 1572864,
+     "wall_ms": {
+      "create": 7029.25,
+      "first": 14078.985,
+      "prepare_bottom": 7029.966,
+      "bottom": 90.193,
+      "restart": 58.967
+     }
+    }
+   },
+   "0x30": {
+    "serial": {
+     "source": "measured",
+     "create_peak_kib": 16572,
+     "signer_peak_kib": 21828,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6481.802,
+      "first": 25802.009,
+      "bottom": 6686.341,
+      "restart": 6708.722
+     }
+    },
+    "parallel": {
+     "source": "measured",
+     "create_peak_kib": 29160,
+     "signer_peak_kib": 34184,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 1901.226,
+      "first": 7649.076,
+      "bottom": 2529.487,
+      "restart": 2056.688
+     }
+    },
+    "ahead": {
+     "source": "measured",
+     "create_peak_kib": 16604,
+     "signer_peak_kib": 21928,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 6563.743,
+      "first": 25806.906,
+      "prepare_bottom": 6432.674,
+      "bottom": 69.02,
+      "restart": 6821.347
+     }
+    },
+    "disk": {
+     "source": "measured",
+     "create_peak_kib": 16892,
+     "signer_peak_kib": 21548,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 6799.888,
+      "first": 19603.994,
+      "bottom": 8392.154,
+      "restart": 24.682
+     }
+    },
+    "parallel+ahead": {
+     "source": "measured",
+     "create_peak_kib": 29096,
+     "signer_peak_kib": 34260,
+     "cache_bytes": 0,
+     "wall_ms": {
+      "create": 2391.161,
+      "first": 8758.774,
+      "prepare_bottom": 2137.547,
+      "bottom": 67.917,
+      "restart": 1755.155
+     }
+    },
+    "parallel+disk": {
+     "source": "measured",
+     "create_peak_kib": 29404,
+     "signer_peak_kib": 34208,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 1795.145,
+      "first": 5374.395,
+      "bottom": 1796.409,
+      "restart": 28.336
+     }
+    },
+    "ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 16896,
+     "signer_peak_kib": 21796,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 6593.358,
+      "first": 20947.467,
+      "prepare_bottom": 8696.874,
+      "bottom": 59.923,
+      "restart": 27.119
+     }
+    },
+    "parallel+ahead+disk": {
+     "source": "measured",
+     "create_peak_kib": 29400,
+     "signer_peak_kib": 34164,
+     "cache_bytes": 524288,
+     "wall_ms": {
+      "create": 1794.353,
+      "first": 5780.9,
+      "prepare_bottom": 1905.861,
+      "bottom": 105.538,
+      "restart": 37.945
+     }
+    }
+   }
+  },
+  "tall": {
+   "source": "measured",
+   "commit": "8aa2467df74b89916a47ca3e543788c247bda1ba",
+   "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+   "store": "store ext4",
+   "profiles": {
+    "0x07": {
+     "serial": {
+      "pinned_cpu": [5],
+      "create": {
+       "wall_ms": 356917.696,
+       "cpu_ms": 356804.534,
+       "peak_kib": 16956
+      },
+      "first": {
+       "wall_ms": 352778.25,
+       "cpu_ms": 352691.162,
+       "peak_kib": 36668
+      },
+      "restart": {
+       "wall_ms": 350312.244,
+       "cpu_ms": 350276.599,
+       "peak_kib": 36792
+      }
+     },
+     "parallel": {
+      "pinned_cpu": [0, 1, 2, 3],
+      "create": {
+       "wall_ms": 115264.289,
+       "cpu_ms": 449061.684,
+       "peak_kib": 29360
+      },
+      "first": {
+       "wall_ms": 109483.44,
+       "cpu_ms": 429866.507,
+       "peak_kib": 49132
+      },
+      "restart": {
+       "wall_ms": 109714.541,
+       "cpu_ms": 431249.915,
+       "peak_kib": 48936
+      }
+     }
+    },
+    "0x0b": {
+     "serial": {
+      "pinned_cpu": [5],
+      "create": {
+       "wall_ms": 5722296.058,
+       "cpu_ms": 5722234.005,
+       "peak_kib": 17064
+      },
+      "first": {
+       "wall_ms": 5602687.438,
+       "cpu_ms": 5600901.083,
+       "peak_kib": 321404
+      },
+      "restart": {
+       "wall_ms": 5497010.318,
+       "cpu_ms": 5495410.302,
+       "peak_kib": 321360
+      }
+     },
+     "parallel": {
+      "pinned_cpu": [0, 1, 2, 3],
+      "create": {
+       "wall_ms": 1810064.772,
+       "cpu_ms": 7057209.098,
+       "peak_kib": 29524
+      },
+      "first": {
+       "wall_ms": 1725191.601,
+       "cpu_ms": 6867155.171,
+       "peak_kib": 333680
+      },
+      "restart": {
+       "wall_ms": 1711407.377,
+       "cpu_ms": 6724147.528,
+       "peak_kib": 333748
+      }
+     }
+    }
+   }
+  },
+  "upper_rollovers": {
+   "source": "fixture",
+   "file": "bench/upper.json",
+   "commit": "016a4117a3a26b2348e8b64dbf27d6cd57d77c1b",
+   "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+   "store": "store ext4",
+   "cases": [{"profile": "0x21", "upper_levels": 1, "ordinal": 1048576, "source": "fixture", "modes": {"serial": {"wall_ms": {"restart_rollover": 12780.227, "upper": 19278.806}, "peak_kib": 20020}, "parallel": {"wall_ms": {"restart_rollover": 3539.823, "upper": 5321.489}, "peak_kib": 32052}, "ahead": {"wall_ms": {"restart_rollover": 12950.96, "prepare_upper": 19395.234, "upper": 83.731}, "peak_kib": 20688}, "disk": {"wall_ms": {"restart_rollover": 6482.601, "upper": 12966.513}, "peak_kib": 19836}, "parallel+ahead": {"wall_ms": {"restart_rollover": 3462.041, "prepare_upper": 5112.93, "upper": 86.056}, "peak_kib": 32972}, "parallel+disk": {"wall_ms": {"restart_rollover": 1750.086, "upper": 3478.661}, "peak_kib": 32000}, "ahead+disk": {"wall_ms": {"restart_rollover": 6491.687, "prepare_upper": 12884.169, "upper": 89.628}, "peak_kib": 20548}, "parallel+ahead+disk": {"wall_ms": {"restart_rollover": 1786.644, "prepare_upper": 3447.579, "upper": 100.672}, "peak_kib": 32856}}}, {"profile": "0x22", "upper_levels": 1, "ordinal": 4194304, "source": "fixture", "modes": {"serial": {"wall_ms": {"restart_rollover": 25738.435, "upper": 38662.058}, "peak_kib": 20980}, "parallel": {"wall_ms": {"restart_rollover": 6952.709, "upper": 10907.021}, "peak_kib": 33304}, "ahead": {"wall_ms": {"restart_rollover": 25725.601, "prepare_upper": 38558.004, "upper": 107.416}, "peak_kib": 22244}, "disk": {"wall_ms": {"restart_rollover": 12868.861, "upper": 25671.495}, "peak_kib": 20748}, "parallel+ahead": {"wall_ms": {"restart_rollover": 6880.326, "prepare_upper": 10196.526, "upper": 107.051}, "peak_kib": 34620}, "parallel+disk": {"wall_ms": {"restart_rollover": 3499.647, "upper": 7436.029}, "peak_kib": 33392}, "ahead+disk": {"wall_ms": {"restart_rollover": 12920.484, "prepare_upper": 25771.823, "upper": 113.93}, "peak_kib": 21808}, "parallel+ahead+disk": {"wall_ms": {"restart_rollover": 3437.124, "prepare_upper": 6770.688, "upper": 158.149}, "peak_kib": 34380}}}, {"profile": "0x23", "upper_levels": 1, "ordinal": 16777216, "source": "fixture", "modes": {"serial": {"wall_ms": {"restart_rollover": 50932.864, "upper": 76253.876}, "peak_kib": 22772}, "parallel": {"wall_ms": {"restart_rollover": 13964.38, "upper": 21128.834}, "peak_kib": 35144}, "ahead": {"wall_ms": {"restart_rollover": 51329.015, "prepare_upper": 77112.875, "upper": 121.868}, "peak_kib": 25100}, "disk": {"wall_ms": {"restart_rollover": 25455.449, "upper": 51365.601}, "peak_kib": 22584}, "parallel+ahead": {"wall_ms": {"restart_rollover": 13979.039, "prepare_upper": 20880.911, "upper": 127.886}, "peak_kib": 37420}, "parallel+disk": {"wall_ms": {"restart_rollover": 7116.893, "upper": 13900.584}, "peak_kib": 35532}, "ahead+disk": {"wall_ms": {"restart_rollover": 25433.787, "prepare_upper": 50757.556, "upper": 126.043}, "peak_kib": 24544}, "parallel+ahead+disk": {"wall_ms": {"restart_rollover": 6891.642, "prepare_upper": 13620.014, "upper": 113.827}, "peak_kib": 36900}}}, {"profile": "0x30", "upper_levels": 1, "ordinal": 262144, "source": "fixture", "modes": {"serial": {"wall_ms": {"restart_rollover": 12828.78, "upper": 19271.225}, "peak_kib": 21332}, "parallel": {"wall_ms": {"restart_rollover": 3465.009, "upper": 5261.177}, "peak_kib": 33800}, "ahead": {"wall_ms": {"restart_rollover": 14776.003, "prepare_upper": 19111.925, "upper": 74.729}, "peak_kib": 21904}, "disk": {"wall_ms": {"restart_rollover": 6436.828, "upper": 12837.492}, "peak_kib": 21088}, "parallel+ahead": {"wall_ms": {"restart_rollover": 3522.059, "prepare_upper": 6387.526, "upper": 61.595}, "peak_kib": 34388}, "parallel+disk": {"wall_ms": {"restart_rollover": 1757.774, "upper": 3487.26}, "peak_kib": 33712}, "ahead+disk": {"wall_ms": {"restart_rollover": 6394.921, "prepare_upper": 12765.085, "upper": 73.432}, "peak_kib": 21796}, "parallel+ahead+disk": {"wall_ms": {"restart_rollover": 1799.544, "prepare_upper": 4617.982, "upper": 58.735}, "peak_kib": 33964}}}, {"profile": "0x30", "upper_levels": 2, "ordinal": 134217728, "source": "fixture", "modes": {"serial": {"wall_ms": {"restart_rollover": 12754.197, "upper": 25454.214}, "peak_kib": 21560}, "parallel": {"wall_ms": {"restart_rollover": 3447.768, "upper": 7144.898}, "peak_kib": 33808}, "ahead": {"wall_ms": {"restart_rollover": 12750.269, "prepare_upper": 25409.296, "upper": 84.099}, "peak_kib": 22340}, "disk": {"wall_ms": {"restart_rollover": 6402.209, "upper": 19227.595}, "peak_kib": 21584}, "parallel+ahead": {"wall_ms": {"restart_rollover": 3446.868, "prepare_upper": 6747.813, "upper": 82.629}, "peak_kib": 34440}, "parallel+disk": {"wall_ms": {"restart_rollover": 1766.037, "upper": 5325.924}, "peak_kib": 33936}, "ahead+disk": {"wall_ms": {"restart_rollover": 6463.136, "prepare_upper": 19251.68, "upper": 108.089}, "peak_kib": 22112}, "parallel+ahead+disk": {"wall_ms": {"restart_rollover": 1740.86, "prepare_upper": 5107.188, "upper": 103.453}, "peak_kib": 34472}}}]
+  }
+ },
+ "trees_built": {
+  "height_10": 910,
+  "height_16": 4,
+  "height_20": 4
+ },
+ "skipped": [{"run": "a gapless run to the end of any root above 2^10 signatures", "why": "`0x11` alone needs 2^20 signatures and 1,023 rollovers, about three hours of processor time", "instead": "`far-*` reaches the last address with the fixture; `long-0x20` signs 262,160 in a row"}, {"run": "the upper rollover of `0x21`, `0x22`, `0x23` and `0x30` on the normal path", "why": "`0x22` reaches ordinal 4,194,304 after 2,047 bottom rollovers, over ten hours of processor time", "instead": "`far-*` with the fixture; `long-0x20` reaches its own at ordinal 262,144 with no fixture"}, {"run": "any other profile with trees of height 16 or 20: several to a slot (`0x08`, `0x0c`, ...) or below a root (`0x17`, `0x1b`, ...)", "why": "every slot costs each of its trees, about six minutes or over an hour apiece", "instead": "`tall-0x07` and `tall-0x0b` build one whole tree each; `units` has the cost per tree"}, {"run": "positions in the middle of a height-16 or height-20 tree", "why": "verification grows by a link per position and the signer repeats every 32 positions", "instead": "`tall-*` signs the first and the last positions of the tree"}, {"run": "histories above 512 records", "why": "the test store writes its whole image on every commit, so a run's time grows with the square", "instead": "`history-*` fits the growth per committed row"}],
+ "limits": [{"limit": "One machine, with other work on it while the cases ran.", "why": "`cpu` and `elapsed` leave out the time other work held the processor, and `waiting_share` says how much that was. What the other work did to caches and clock frequency stays in the numbers. The quick check shows how another machine compares."}, {"limit": "One drive: ext4 on LVM on dm-crypt on NVMe.", "why": "`blocked` on ext4 is mostly this drive's sync, and no other drive was at hand. The tmpfs cases show the same requests with no drive."}, {"limit": "The Linux test store, not the [service on PostgreSQL](POSTGRES.md) and not a protected signer.", "why": "[LOCAL.md](LOCAL.md) keeps it to small tests. Its whole-image writes say nothing about another store, so the cost of a long history here is the test store's. Making it faster would tell a user nothing about the store they run."}, {"limit": "No timing is checked in CI.", "why": "Times depend on the machine and the cases take from minutes to hours. `make -C security check` builds the benchmark, tests the fixture and checks these tables against the recorded cases."}],
+ "unmeasured": [{"cost": "any other processor", "use": "scale by the ratios `make -C security bench-quick` prints"}, {"cost": "the [signing service on PostgreSQL 17](POSTGRES.md), a protected signer, or any store other than the test store", "use": "nothing here: the store's share of every time, and all history times and memory, are the test store's"}, {"cost": "profiles with trees of height 16 or 20 other than `0x07` and `0x0b`", "use": "calculated: slots built x trees per slot x `units.tree_s` of that height"}, {"cost": "histories above 512 records and the readers that hold them", "use": "calculated from the fits, for this test store only"}, {"cost": "several signers or verifiers at once", "use": "nothing here"}, {"cost": "documents above 1 MiB", "use": "the fit per kibibyte in `payload`"}, {"cost": "moving a signature or a package", "use": "the byte counts in `layout` and `history`"}, {"cost": "a cold file cache, and energy", "use": "nothing here"}]
+}

@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylor</title>
+<meta name="description" content="Cylor is a hash-based signature system. One small public key stands behind a number of signatures the signer chooses when the key is made, up to 2^384, and any of them verifies offline from that key alone.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cylor">
+<meta property="og:title" content="Cylor: a signature key whose lifespan you set">
+<meta property="og:description" content="Cylor is a hash-based signature system. One small public key stands behind a number of signatures the signer chooses when the key is made, up to 2^384, and any of them verifies offline from that key alone.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Code+Pro:wght@400&family=Source+Sans+3:ital,wght@0,300..700;1,400..600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7ebe5,#0d1312);--ink:light-dark(#16201e,#dbe3de);--mute:light-dark(#4f5e59,#94a49e);
+--line:light-dark(#a5b2ad,#2f3c39);--mass:light-dark(#121b19,#9aa8a2);--on:light-dark(#e7ebe5,#0d1312);
+--acc:light-dark(#9a2641,#f095a8);--acc2:light-dark(#f095a8,#8a1f38);--soft:light-dark(#dce2db,#151d1b);
+--disp:"Marcellus",Georgia,"Times New Roman",serif;--text:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;
+--mono:"Source Code Pro",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.06;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}
+h2{font-size:clamp(30px,3.6vw,44px);max-width:20ch}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 1em;max-width:66ch}
+a{color:var(--acc);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/44% 1px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/52% 1px no-repeat;padding-bottom:2px;transition:background-size .5s}
+a:hover,a:focus-visible{background-size:50% 1px,50.5% 1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+code{font-family:var(--mono);font-size:.86em;overflow-wrap:anywhere}
+.num,output,dd{font-variant-numeric:tabular-nums lining-nums}
+.band{padding-block:clamp(56px,9vw,140px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+button{font:500 16px/1 var(--text);color:var(--ink);background:transparent;border:1px solid currentColor;min-height:44px;padding:0 18px;cursor:pointer;border-radius:0}
+button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+.mute{color:var(--mute)}
+
+/* top */
+header{background:var(--mass);color:var(--on)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;max-width:1240px;margin-inline:auto;padding:14px 0 12px}
+header .in{padding-inline:max(5vw,16px);position:relative}
+header :focus-visible{outline-color:var(--on)}
+.mark{font:400 26px/1 var(--disp);color:var(--on);background:none;padding:0;letter-spacing:.04em}
+nav ul{display:flex;gap:4px 24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--on);font-size:16px;background-size:0 1px,0 1px;display:inline-block;padding-block:10px}
+nav ul a:hover,nav ul a:focus-visible{background-size:44% 1px,52% 1px}
+.rule{display:flex;gap:7px;max-width:1240px;margin-inline:auto;opacity:.32}
+.rule i{height:1px;background:var(--on)}
+
+/* hero */
+#hero{display:block;width:100%;height:clamp(240px,58vh,46vw);background:var(--bg)}
+#mass{fill:var(--mass)}
+#wTop{fill:var(--bg)}
+#wLow{fill:var(--bg);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.word{font-family:var(--disp);text-anchor:middle}
+#loLines{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
+#loEdge{fill:none;stroke:var(--acc);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.cap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-block:18px 0}
+.cap p{margin:0;font-size:15px;color:var(--mute);max-width:78ch}
+.cap code{color:var(--ink)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,5vw,80px);padding-block:clamp(36px,5vw,64px) clamp(56px,8vw,120px)}
+.intro .lead{font-size:clamp(18px,1.6vw,20px)}
+.acts{display:flex;gap:10px 28px;flex-wrap:wrap}
+.status{font-size:15px;color:var(--mute);border-left:1px solid var(--acc);padding-left:14px;margin-top:28px}
+
+/* mechanism */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:28px}
+#tree{display:block;width:100%;height:340px;margin-top:40px;overflow:visible}
+#tree text{font:14px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+#tree .cord{stroke:var(--line);stroke-width:1}
+#tree .spent{stroke:var(--mass);stroke-width:5}
+#tree .tk{stroke:var(--mute);stroke-width:1}
+#tree .pl{fill:var(--ink);fill-opacity:.045;stroke:var(--ink);stroke-opacity:.38;stroke-width:1}
+#tree .knot{fill:var(--acc)}
+#tree .stem{stroke:var(--acc);stroke-width:1.2}
+#tree .doc{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+.addr{font:400 clamp(30px,4vw,44px)/1 var(--disp)}
+.addr small{display:block;font:15px/1.4 var(--text);color:var(--mute);margin-top:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pre button{flex:none;font-size:15px;border-color:var(--line)}
+#treeNote{margin-top:18px;max-width:78ch}
+
+/* chain */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(28px,5vw,80px);align-items:start}
+.two>div:first-child p{margin-top:24px}
+#links{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 4px;margin-top:6px}
+.lk.end{grid-row:span 2;align-self:center}
+.lk.on span{text-decoration:underline;text-underline-offset:4px}
+.lk{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:0;border:0;min-height:0;background:none;text-align:left;font:14px/1.2 var(--text);color:var(--mute)}
+.lk:hover:not(:disabled){background:none;color:var(--ink)}
+.lk svg{display:block;width:100%;height:44px;overflow:visible}
+.lk .m{fill:var(--mass)}
+.lk.on .m{fill:var(--acc)}
+.lk.on{color:var(--acc)}
+.lk .sc{stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 4;fill:none}
+.lk.end .m{fill:none;stroke:var(--mass);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.dir{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:18px}
+.dir i{flex:1;height:1px;background:var(--line);position:relative}
+.dir i::before{content:"";position:absolute;left:0;top:-4px;border:4.5px solid transparent;border-right:7px solid var(--line);border-left:0}
+#linkCap{margin-top:26px}
+#linkHex{display:block;color:var(--mute);line-height:1.7}
+
+/* verify */
+.verify{background:var(--soft)}
+.anat{margin-top:44px;display:grid;gap:0}
+.anat>*{padding-bottom:28px}
+.anat>.legend{border-left:1px solid var(--line);padding:0 0 14px 18px;margin:0}
+.row{display:grid;gap:8px}
+.row b{font-weight:600}
+.bar{display:flex;height:30px;gap:2px}
+.bar i{display:block;height:100%}
+.bar .p{flex:4 0 2px;background:var(--ink)}
+.bar .d{flex:64 0 4px;background:var(--acc)}
+.bar .x{flex:9092 1 0;background:var(--mass)}
+.bar .c{flex:328 0 6px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px)}
+.bar.k{width:4.18%;min-width:18px;box-shadow:inset 0 0 0 1px var(--ink)}
+.anat .row,.anat>p{border-left:1px solid var(--line);padding-left:18px}
+.anat .row:first-child{border-left-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+.holds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,80px);margin-top:48px;border-top:1px solid var(--line);padding-top:28px}
+.holds ul{margin:10px 0 0;padding:0;list-style:none}
+.holds li{padding:7px 0;border-bottom:1px solid var(--line)}
+.holds li:last-child{border:0}
+
+/* lifespan */
+.inst{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px clamp(28px,5vw,80px);margin-top:44px;align-items:start}
+.inst label{display:block;font-weight:600;margin-bottom:2px}
+.inst .f{margin-bottom:26px}
+.inst .v{font:400 28px/1.1 var(--disp);display:block;margin-top:2px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+@media(forced-colors:none){
+input[type=range]{-webkit-appearance:none;appearance:none;background:linear-gradient(var(--mute),var(--mute)) center/100% 1px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:26px;background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:10px;height:26px;background:var(--acc);border:0;border-radius:0}
+input[type=range]::-moz-range-track{background:transparent}
+input[type=range]::-moz-range-thumb{width:10px;height:26px;background:var(--acc);border:0;border-radius:0}
+}
+select{font:16px var(--text);color:var(--ink);background:var(--bg);border:1px solid var(--ink);min-height:44px;padding:0 12px;width:100%;border-radius:0}
+.stick{display:flex;justify-content:flex-end;border-right:clamp(10px,1.6vw,22px) solid var(--mass);padding:6px clamp(12px,2vw,24px) 6px 0;min-height:88px;align-items:center}
+#capN{font:300 clamp(30px,5vw,64px)/1.08 var(--text);text-align:right;letter-spacing:-.01em;overflow-wrap:anywhere}
+#capN.long{font-size:clamp(18px,2.1vw,26px);line-height:1.35;letter-spacing:0}
+.pow{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:flex-end;color:var(--mute);margin-top:10px;font-size:15px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px;margin:36px 0 0}
+.figs div{border-top:1px solid var(--line);padding-top:12px}
+.figs dt{font-size:15px;color:var(--mute)}
+.figs dd{margin:4px 0 0;font:400 clamp(22px,2.3vw,30px)/1.15 var(--disp)}
+.figs dd small{display:block;font:14px/1.4 var(--text);color:var(--mute);margin-top:4px}
+.life{margin-top:40px}
+.life h3{margin-bottom:16px}
+.lr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 18px;align-items:center;padding:7px 0}
+.lr .t{font-size:15px}
+.lr .t b{display:block;font-weight:600}
+.lr .g{height:12px;position:relative}
+.lr .g i{position:absolute;left:0;top:0;bottom:0;background:var(--line);min-width:2px}
+.lr.me .g i{background:var(--acc)}
+.lr.me .t b{color:var(--acc)}
+.ex{margin-top:20px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+
+/* limits */
+.dark{--ink:var(--on);--bg:var(--mass);--acc:var(--acc2);--mute:light-dark(#a3b1ab,#2e3a37);--line:light-dark(#34423e,#7a8983);background:var(--mass);color:var(--ink)}
+.holes{display:grid;grid-template-columns:repeat(48,1fr);height:clamp(32px,4vw,60px);margin-bottom:14px}
+.holes i{border-left:1px solid var(--ink);opacity:.5;height:45%}
+.holes i.gone{border:0;background:var(--on);opacity:1;height:100%}
+.hcap{font-size:15px;color:var(--mute);margin-bottom:clamp(40px,6vw,72px)}
+.lims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:40px}
+.lims div{border-left:1px solid var(--line);padding:4px 0 4px 20px;margin-bottom:34px}
+.lims h3{font-size:22px;margin-bottom:8px}
+.lims p{margin:0}
+
+/* lineage */
+.tl{position:relative;height:170px;margin:56px 0 12px}
+.tl .ax{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink)}
+.tl .sp{position:absolute;top:calc(50% - 3px);height:7px;background:var(--mass);min-width:3px}
+.tl .sp.now{background:var(--acc)}
+.tl .lb{position:absolute;font-size:14px;line-height:1.25;white-space:nowrap}
+.tl .lb::after{content:"";position:absolute;width:1px;background:var(--line)}
+.tl .up{bottom:calc(50% + 10px)}
+.tl .dn{top:calc(50% + 10px)}
+.tl .up::after{top:100%;height:var(--h,10px)}
+.tl .dn::after{bottom:100%;height:var(--h,10px)}
+.tl .r{transform:translateX(-100%);text-align:right}
+.tl .r::after{right:0}
+.tl .l::after{left:0}
+.tl .lb.up.t2{bottom:calc(50% + 46px);--h:46px}
+.tl .lb.dn.t2{top:calc(50% + 46px);--h:46px}
+.tlcap{font-size:15px;color:var(--mute)}
+.lin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:44px}
+.lin h3{font-family:var(--text);font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:6px;line-height:1.4}
+.ent{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.ent .y{color:var(--mute);font-size:15px;padding-top:4px}
+.ent h4{font:400 22px/1.2 var(--disp);margin:0 0 6px}
+.ent p{margin:0 0 6px;font-size:16px}
+.ent .rh{color:var(--mute)}
+
+/* proofs */
+#eng{display:block;width:100%;fill:var(--ink);font:16px var(--text)}
+#eng:not(:empty){margin-top:clamp(24px,4vw,48px)}
+#eng[viewBox]{height:auto}
+@media print{#eng[viewBox]{max-height:8in;break-inside:avoid}}
+#eng .title{font:1.3em var(--disp)}
+#eng .red{fill:var(--acc)}
+#eng .paper{fill:var(--bg)}
+#eng .thread{fill:none;stroke:var(--ink);stroke-width:1.5}
+#eng .trace{stroke-dasharray:1 1}
+#eng .result{font-size:1.08em}
+#eng tspan{font-weight:600}
+#engBtn{border-color:var(--line);padding:0 14px}
+.figs.pv{grid-template-columns:repeat(3,minmax(0,1fr))}
+#proved .status{margin-top:36px;max-width:78ch}
+
+/* documents */
+.docs{list-style:none;margin:36px 0 0;padding:0}
+.docs li{display:grid;grid-template-columns:auto minmax(24px,1fr) auto;align-items:baseline;gap:14px;padding:14px 0}
+.docs li::before{content:"";grid-column:2;grid-row:1;border-bottom:1px dotted var(--mute);transform:translateY(-5px)}
+.docs a{grid-column:1;grid-row:1;font:400 clamp(20px,2.2vw,26px)/1.25 var(--disp)}
+.docs .k{grid-column:3;grid-row:1;color:var(--mute);font-size:15px;text-align:right}
+.docs .s{grid-column:1/-1;font-size:15px;color:var(--mute);margin-top:-6px}
+
+/* footer */
+footer{padding-bottom:40px}
+#foot{display:block;width:100%;height:clamp(70px,9vw,120px)}
+.fo{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:baseline;margin-top:28px;font-size:15px;color:var(--mute)}
+.fo .mark{color:var(--ink);font-size:30px}
+.colo{font-size:14px;color:var(--mute);margin-top:18px;max-width:none}
+
+@media(max-width:900px){
+.intro,.two,.inst,.cols,.lims,.lin,.holds{grid-template-columns:minmax(0,1fr)}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lims div{margin-bottom:26px}
+}
+@media(max-width:600px){
+body{font-size:16px}
+nav{flex-direction:column;align-items:stretch;gap:0;padding-bottom:2px}
+nav .mark{align-self:flex-start}
+nav .src{position:absolute;top:8px;right:max(5vw,16px)}
+nav ul{width:100%;flex-wrap:wrap;justify-content:space-between;column-gap:8px}
+nav ul a{font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding-block:0}
+nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proofs sits just above Documents */
+.ctl{grid-template-columns:minmax(0,1fr)}
+#tree{height:300px}
+#hero{height:clamp(250px,36vh,80vw)}
+#tree text{font-size:13px}
+.figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
+.lr{grid-template-columns:minmax(0,1fr)}
+.figs.pv{grid-template-columns:minmax(0,1fr)}
+.ent{grid-template-columns:minmax(0,1fr)}
+.docs li{grid-template-columns:minmax(0,1fr)}
+.docs li::before{display:none}
+.docs .k{grid-column:1;grid-row:auto;text-align:left;margin-top:-8px}
+.docs .s{margin-top:0}
+.tl{height:15rem}
+.tl .lb{font-size:13px;white-space:normal;width:9em}
+.tl .lb.up.t2{width:min(18em,95%)}
+#links{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lk.end{grid-row:span 4}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="in">
+  <nav aria-label="Main">
+   <a class="mark" href="#top" id="top">Cylor</a>
+   <ul>
+    <li><a href="#mechanism">Mechanism</a></li>
+    <li><a href="#lifespan">Lifespan</a></li>
+    <li><a href="#limits">Limits</a></li>
+    <li><a href="#lineage">Lineage</a></li>
+    <li class="pf"><a href="#proved">Proofs</a></li>
+    <li><a href="#documents">Documents</a></li>
+    <li class="src"><a href="https://github.com/vaein-online/cylor">Source</a></li>
+   </ul>
+  </nav>
+  <div class="rule" aria-hidden="true" title="397 bytes: 5, 64 and 328"><i style="flex:5"></i><i style="flex:64"></i><i style="flex:328"></i></div>
+ </div>
+</header>
+
+<main>
+<section aria-labelledby="h1">
+ <svg id="hero" role="img" aria-label="The word Cylor cut through by a toothed edge. Its upper half is held in a heavy dark mass; its lower half is engraved on a light piece hanging just below, separated by a thin channel of air." viewBox="0 0 1600 640">
+  <defs><clipPath id="loClip" clipPathUnits="userSpaceOnUse"><path id="loClipP" d=""/></clipPath></defs>
+  <path id="mass" d=""/>
+  <text id="wTop" class="word" lengthAdjust="spacing">CYLOR</text>
+  <g id="lo">
+   <path id="loLines" d=""/>
+   <text id="wLow" class="word" lengthAdjust="spacing" clip-path="url(#loClip)">CYLOR</text>
+   <path id="loEdge" d=""/>
+  </g>
+ </svg>
+ <div class="band" style="padding-block:0"><div class="wrap cap">
+  <p id="heroCap" aria-live="polite">The upper edge is drawn from the 64 bytes disclosed with signature 8 in slot (4, 17) of the specification’s example key, <code>148094ec…</code>. The lower edge is signature 9, <code>69dc6631…</code>.</p>
+  <button id="hashBtn" type="button" aria-pressed="false">Hash the lower edge once</button>
+ </div></div>
+ <div class="band" style="padding-block:0"><div class="wrap intro">
+  <h1 id="h1">Before the first signature, the signer sets the last.</h1>
+  <div>
+   <p class="lead">Cylor is a hash-based digital signature system. One small public key stands behind a number of signatures the signer chooses when the key is made: billions in the specification’s example, up to 2<sup>384</sup> at the largest size. Any one of them, the last included, verifies offline against that key alone.</p>
+   <p class="acts"><a href="#mechanism">See how it works</a><a href="#lifespan">Size a key</a></p>
+   <p class="status">A research design, version 3, December 2026. Its concrete security level, classical or quantum, is not yet established.</p>
+  </div>
+ </div></div>
+</section>
+
+<section class="band" id="mechanism" style="padding-top:0">
+ <div class="wrap">
+  <h2>One key, and a tree that is only ever built along one branch</h2>
+  <div class="cols">
+   <p>A <em>slot</em> is a node of the key tree. It holds standard XMSS keys, whose leaves are one-time keys, and its own chain of disclosures. In an upper slot, each position certifies at most one child slot. In a bottom slot, each position signs at most one message.</p>
+   <p>The signer builds only the slots on the active branch. What it stores grows with the <em>sum</em> of the levels; the number of signatures grows with their <em>product</em>. When a bottom slot is full, its parent certifies the next one; the levels above move only when that parent is full too.</p>
+  </div>
+  <svg id="tree" role="img" aria-label="Three horizontal cords, one per level of the key tree. On each, the spent positions are a heavy line and the active position is a red knot; from each knot a faint plane hangs down to the whole of the slot it certifies."></svg>
+  <div class="ctl">
+   <div class="addr"><span id="addr">(4, 17, 9)</span><small id="ordl">Ordinal</small></div>
+   <div class="btns"><button id="prev" type="button">Previous signature</button><button id="next" type="button">Next signature</button></div>
+  </div>
+  <div class="pre" id="pre" role="group" aria-label="Jump to an address"></div>
+  <p id="treeNote" aria-live="polite"></p>
+ </div>
+</section>
+
+<section class="band" id="chain" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>Every disclosure gives up the ones before it, never the next</h2>
+   <p>Each slot owns a hash chain, computed from a secret tail down to a public endpoint in the slot’s descriptor. Signatures disclose it in the opposite order: position 0 reveals the value one step above the endpoint, position 1 the value above that.</p>
+   <p>Hash a later disclosure and you get every earlier one in the same slot, so two documents signed in one slot are publicly linked. The next value stays secret, as long as the hash cannot be run backwards. What authorizes each document is still its own one-time XMSS signature; a disclosure alone authorizes nothing.</p>
+  </div>
+  <div>
+   <div class="dir" aria-hidden="true"><i></i><span>each hash steps one place left</span></div>
+   <div id="links" role="group" aria-label="Disclosures of slot (4, 17) in the example key"></div>
+   <p id="linkCap" aria-live="polite"></p>
+   <code id="linkHex"></code>
+  </div>
+ </div>
+</section>
+
+<section class="band verify" id="verify">
+ <div class="wrap">
+  <h2>The last signature can be the first one you verify</h2>
+  <div class="anat" aria-label="Anatomy of a detached signature in the example profile">
+   <div class="row">
+    <span><b>Root public key</b>, 397 bytes. Everything below answers to it.</span>
+    <div class="bar k"><i></i></div>
+   </div>
+   <div class="row">
+    <span><b>Root record</b>: position 4 certifies slot (4). 9,488 bytes.</span>
+    <div class="bar"><i class="p"></i><i class="d"></i><i class="x"></i><i class="c"></i></div>
+   </div>
+   <div class="row">
+    <span><b>Slot (4) record</b>: position 17 certifies slot (4, 17). 9,488 bytes.</span>
+    <div class="bar"><i class="p"></i><i class="d"></i><i class="x"></i><i class="c"></i></div>
+   </div>
+   <div class="row">
+    <span><b>Slot (4, 17) record</b>: position 9 signs the message. 9,160 bytes.</span>
+    <div class="bar" style="width:96.54%"><i class="p"></i><i class="d"></i><i class="x"></i></div>
+   </div>
+   <div class="legend">
+    <span style="--c:var(--ink)">position, 4 bytes</span>
+    <span style="--c:var(--acc)">disclosure, 64 bytes</span>
+    <span style="--c:var(--mass)">one-time XMSS signature, 9,092 bytes</span>
+    <span style="--c:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 4px)">child slot descriptor, 328 bytes</span>
+   </div>
+   <p class="mute" style="margin:0">With the one profile byte that opens it: 1 + 9,488 + 9,488 + 9,160 = 28,137 bytes, whatever the address.</p>
+  </div>
+  <div class="holds">
+   <div>
+    <h3>What the verifier holds</h3>
+    <ul>
+     <li>The root public key, pinned or obtained through an identity it already trusts</li>
+     <li>The application context it expects</li>
+     <li>The message bytes</li>
+     <li>This one detached signature</li>
+    </ul>
+   </div>
+   <div>
+    <h3>What it never needs</h3>
+    <ul>
+     <li>Any earlier signature, or a record of what was signed before</li>
+     <li>A connection to the signer or to anyone else</li>
+     <li>A clock: position gives order of allocation, not time</li>
+    </ul>
+    <p style="margin-top:18px">It checks three XMSS signatures and hashes each disclosure down to its slot’s endpoint. Within a slot, later positions take more hashing, never more bytes.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lifespan">
+ <div class="wrap">
+  <h2>Size the lifespan before the first signature</h2>
+  <p style="margin-top:24px">Depth and width are fixed when the key is made: 1 to 16 levels, 512 to 16,777,216 positions per slot. Capacity is the width raised to the depth. Signature size depends only on that choice, never on how many signatures came before.</p>
+  <div class="inst">
+   <form id="sz" onsubmit="return false">
+    <div class="f"><label for="depth">Levels</label><output class="v" id="depthV" for="depth">3</output><input id="depth" type="range" min="1" max="16" step="1" value="3"></div>
+    <div class="f"><label for="width">Positions per slot</label><output class="v" id="widthV" for="width">2,048</output><input id="width" type="range" min="0" max="15" step="1" value="2"></div>
+    <div class="f"><label for="rate">Signing rate</label><select id="rate"><option value="1">One signature a second</option><option value="1000">A thousand a second</option><option value="1000000">A million a second</option><option value="yr">One a year</option></select></div>
+   </form>
+   <div>
+    <div class="stick"><output id="capN" aria-live="polite">8,589,934,592</output></div>
+    <div class="pow"><span id="pow">2<sup>33</sup> signatures under one key</span><span id="pbyte">profile byte 0x22</span></div>
+    <dl class="figs" id="figs"></dl>
+    <div class="life">
+     <h3 id="lifeH">At one signature a second, this key lasts 272 years</h3>
+     <div id="lifeRows"></div>
+     <p class="mute" style="font-size:14px;margin-top:10px">Bars on a logarithmic scale. Capacity is nominal: a position reserved just before a crash is spent without a signature, and a crash after a new slot’s position is reserved but before the slot is activated skips its whole subtree.</p>
+    </div>
+    <div class="ex" id="ex"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark" id="limits" style="padding-top:0">
+ <div class="wrap">
+  <div class="holes" id="holes" aria-hidden="true"></div>
+  <p class="hcap">An illustration: a position reserved just before a crash is never used again. Its place stays empty.</p>
+  <h2>A research design, with its limits stated plainly</h2>
+  <div class="lims">
+   <div><h3>Its security level is not yet established</h3><p>Cylor uses only hash functions, at 512 bits throughout: SHA-512, including inside standard XMSS, and SHA3-512. But no concrete level, classical or quantum, has been established for this recursive protocol, and hash width alone does not set the work needed to forge. A bound on forging exists only on paper, with SHA-512 replaced by an ideal random function. The project’s own review says: research only, use disposable seeds.</p></div>
+   <div><h3>It is not a standard</h3><p>NIST SP 800-208 approves LMS, HSS and XMSS, but not the SHA-512 parameter sets that Cylor’s XMSS keys use. Cylor’s envelope, slot descriptors and signed records form a separate research protocol, with no endorsement implied.</p></div>
+   <div><h3>Each position is used at most once</h3><p>The signer must keep one durable, rollback-protected state per key and reserve each position before signing. A crash after the reservation consumes the position; a crash after a new slot’s position is reserved but before the slot is activated skips its whole subtree. Restoring an old backup could reuse a position, so it is not allowed. If the current state cannot be established, the key is retired.</p></div>
+   <div><h3>The seed is everything</h3><p>Whoever holds the master seed can sign at any address, past or future. There is no forward security.</p></div>
+   <div><h3>Order, not time</h3><p>A position shows the order in which it was allocated. It is not a timestamp, and it does not prove that every earlier position was used or delivered.</p></div>
+   <div><h3>The end is real</h3><p>Once the root has no unused position and its last branch is full, every signing request returns <em>exhausted</em>. A successor key has a new public key and needs its own trusted distribution.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="lineage">
+ <div class="wrap">
+  <h2>Every part of it has a precedent, some of them very old</h2>
+  <div class="tl" id="tl" role="img" aria-label="A timeline from 3500 BCE to 2026. Cylinder seals sit at the far left; chirographs and Mughal genealogical seals near the right; the whole history of hash-based signatures fits in the last sliver at the right edge."></div>
+  <p class="tlcap">Drawn to scale, from 3500 BCE to today.</p>
+  <div class="lin">
+   <div>
+    <h3>Material precedents: they rhyme, they are not ancestors</h3>
+    <div class="ent"><span class="y">From the fourth millennium BCE</span><div><h4>Cylinder seals</h4><p>In Mesopotamia a small carved cylinder, rolled across wet clay, left a continuous impression identifying its owner on containers and records.</p><p class="rh">One small object answers for many marks. Unlike the seal, Cylor never makes the same mark twice.</p></div></div>
+    <div class="ent"><span class="y">Medieval England</span><div><h4>The chirograph</h4><p>An agreement was written twice on one sheet with a word between the copies, then cut through that word, often along a wavy or toothed line. Each party kept a part; the parts were matched to prove they belonged together.</p><p class="rh">Authenticity as correspondence of edges: the cut at the top of this page.</p></div></div>
+    <div class="ent"><span class="y">Mughal India</span><div><h4>Genealogical seals</h4><p>Imperial seals set the ruler’s name at the centre and his ancestors’ names in smaller circles around it, reaching back to Timur.</p><p class="rh">One impression carries its ancestry, as every Cylor signature carries the certificates of the slots above it.</p></div></div>
+   </div>
+   <div>
+    <h3>Technical ancestors</h3>
+    <div class="ent"><span class="y">1979</span><div><h4>Merkle’s tree signatures</h4><p>Many one-time keys authenticated under a single root value. <a href="https://doi.org/10.1007/0-387-34805-0_21">A Certified Digital Signature</a></p></div></div>
+    <div class="ent"><span class="y">1981</span><div><h4>Lamport’s hash chain</h4><p>Values revealed in reverse order of computation; hashing the new one gives the one accepted before. <a href="https://doi.org/10.1145/358790.358797">Password authentication with insecure communication</a></p></div></div>
+    <div class="ent"><span class="y">1995</span><div><h4>S/KEY one-time passwords</h4><p>A hash chain counting down to its end, one password per login. <a href="https://www.rfc-editor.org/rfc/rfc1760.html">RFC 1760</a></p></div></div>
+    <div class="ent"><span class="y">2018</span><div><h4>XMSS</h4><p>WOTS+ one-time keys under a Merkle tree. Every Cylor slot key is a standard XMSS key on SHA-512. <a href="https://www.rfc-editor.org/rfc/rfc8391.html">RFC 8391</a></p></div></div>
+    <div class="ent"><span class="y">2019</span><div><h4>Hierarchical signatures</h4><p>A parent signs a child’s public key and the bottom signs the message: the closest precedent for Cylor’s recursion. <a href="https://www.rfc-editor.org/rfc/rfc8554.html">RFC 8554</a></p></div></div>
+    <div class="ent"><span class="y">2026</span><div><h4>Cylor, version 3</h4><p>What it adds is a publicly checkable chain of disclosures at every level of the tree, with the lifespan sized at key generation.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="proved" style="padding-top:0">
+ <div class="wrap">
+  <div class="two">
+   <div><h2>Proved by machine, checked again on every change</h2></div>
+   <div>
+    <p>Cylor’s reference implementation is written in Lean 4 and signs and verifies real version 3 signatures. Its proofs are checked by Lean itself.</p>
+    <p>Lean proves that when the offline verifier accepts a key and a signature, given as bytes, they are records the proved verifier accepts, at the address it returns. If that key is pinned and its honest signer never started signing that message at that address, even in a request that was interrupted, one of those records is a forged XMSS signature under one of the signer’s own keys. Lean also proves the other direction: every signature an honest signer releases verifies at the address reserved for it, for every version 3 profile. How hard XMSS is to forge lies outside the proof.</p>
+   </div>
+  </div>
+  <svg id="eng" height="0" role="img"
+   aria-label="A key and a signature arrive as bytes. If the offline verifier accepts those bytes, Lean proves they are records the proved verifier accepts at the address the offline verifier returns. Either the signer signed this message at that address, or one record is a forged XMSS signature under one of the signer’s own keys. How hard XMSS is to forge lies outside the proof."></svg>
+  <div class="cap">
+   <p>On every push to <code>main</code> and every pull request, the audit checks for the required theorems by name and allows only Lean’s standard axioms.</p>
+   <button id="engBtn" type="button" hidden>Replay the diagram</button>
+  </div>
+  <dl class="figs pv">
+   <div><dt>Theorems required by name</dt><dd><span data-fact="required">667</span><small>the audit checks every theorem in <span data-fact="modules">75</span> Lean modules, about <span data-fact="lines">17,000</span> lines</small></dd></div>
+   <div><dt>Axioms allowed</dt><dd>3<small>propext, Classical.choice and Quot.sound, Lean’s standard ones</small></dd></div>
+   <div><dt>Cases where Lean and the Python model agree</dt><dd><span data-fact="corpus">29,727</span><small>on real signature bytes, including one flipped bit in each of the 28,137 bytes of the published test signature</small></dd></div>
+  </dl>
+  <p class="status">Trusted, not proved: the OpenSSL SHA-512 and SHA3-512 digests, the C binding, the Lean compiler and runtime, the drivers and storage that keep the signer’s state, and the host’s randomness. There is no side-channel, secure-erasure or physical-fault guarantee. <a href="../security/ASSURANCE.md">What the reference establishes</a></p>
+ </div>
+</section>
+
+<section class="band" id="documents" style="padding-top:0">
+ <div class="wrap">
+  <h2>Documents</h2>
+  <ul class="docs">
+   <li><a href="../cylor-xmss-spec.md">Functional specification</a><span class="k">Version 3 · 11 December 2026</span><span class="s">Recursive slot signatures with hash-chain disclosure: encodings, signing, verification, state and test vectors.</span></li>
+   <li><a href="../cylor-xmss-guide.html">Illustrated guide and calculator</a><span class="k">HTML</span><span class="s">The same design explained step by step, with a size calculator.</span></li>
+   <li><a href="../cylor-xmss-two-documents.pdf">How one root authorizes two documents</a><span class="k">PDF</span><span class="s">Every one-time key and byte in a two-layer signature, traced.</span></li>
+   <li><a href="../security/README.md">Is Cylor v3 quantum resistant?</a><span class="k">Proofs and model</span><span class="s">Lean proofs, an executable model and the estimates behind the limits above.</span></li>
+   <li><a href="../security/ASSURANCE.md">What the reference establishes</a><span class="k">Research only</span><span class="s">Requirement by requirement: what Lean proves, what is only tested, and what a deployment would still have to establish.</span></li>
+   <li><a href="../security/BOUNDS.md">What probability a reader can rely on</a><span class="k">Security estimates</span><span class="s">Why no useful bound follows with the real hash functions, and what an ideal random function in place of SHA-512 gives.</span></li>
+   <li><a href="../security/DEFAULTS.md">Choosing a profile</a><span class="k">Sizing</span><span class="s">Which profile to start with for a signing rate and lifetime, with margins for growth and crashes, and what it costs to run.</span></li>
+   <li><a href="../cylor-xmss-history.md">Linking signed documents</a><span class="k">History revision 2</span><span class="s">A forward chain over completed documents: a research protocol on top of unchanged version 3 signatures.</span></li>
+   <li><a href="../cylor-xmss-256.md">A 256-bit profile for chain transactions</a><span class="k">Candidate, not adopted</span><span class="s">Signatures 3.6 times smaller, and why the evidence does not support adopting it yet.</span></li>
+  </ul>
+ </div>
+</section>
+</main>
+
+<footer class="band" style="padding-top:0">
+ <div class="wrap">
+  <svg id="foot" viewBox="0 0 1600 150" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div class="fo"><a class="mark" href="#top">Cylor</a><span>Version 3 · a research design · December 2026</span><a href="https://github.com/vaein-online/cylor">Source code</a><a href="#top">Back to the top</a></div>
+  <p class="colo">The toothed edges on this page are real disclosures from slot (4, 17) of the specification’s example key, made with the public test seed 00 01 02 … 3f under profile 0x22. Root identifier <code>cd9ceb68e2a839f9…0e1764a4</code>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const Z=["FNjZTSY13U1vtTsCUFiQaDWTSh3OpSezFOCLfCQI6KDfmcZm7RrJjGfRILVp+OJ8IX6t8p2PKcmXMWNdxR946g==","+0gWshjS/t2WZDeY6LnHuWk9of3gqGdis1P+tXFJMobFdeMZ98GbUkb9YmWRjzb3yAMUhQ+RoyqLZPVWiX8kBA==","i83ZW71pog6TL7iokFqDPWa5F3MVqTYlUA8Ye0tn/9tneT51/QM01trG4VNuhdSkcQBs+ZWmjfacRn+sXyBJ1w==","Kubwk8HVwPzPfPlbWIrhZjtwHDD21lLwGX7bEjtsxzv2viZAxG7GrVbUK3VC36r1KlW4jwWXgNcsz9s7/JHpZQ==","m72ifettJYDyRYwkrjgDXMbYGHx8CvJWtPke8GZl6gsJikTBurUojFRDcaqGdJ/3oxZMcfzIrEGY1AzBOsGntg==","oeG/3xKpi2I7MMj4BLCEXgMdD4Jx0YqmPaVbiOqRzoEBQ+2dEDVR1ihbNpEETgNoFfSBS/FNgzy1rqmfGFESsA==","7cZyob5J1Vc2WxJEHO0vGdjfULrZX8gMorIJrIVtvKBOAXJf/yR2T9dxqumtEMDqGD9z5fyZEx2rTaCzv0L1dg==","sJD58VYlRTIDXsqFlK9wYYGpACKR8knYD+pGoXmIEQfNhF2WW52pd5efFIy+ZVeVAEHrPw4K9kn/m6wTpn5L1Q==","l4Yr7u8VZQRFKBguCnfK1zdqLQxK9mt6Q8TAaR+DXQAggTS3JitrT/v1IleQyXGjlhdNb33UKAqQXISLSaU7rA==","FICU7OFx8enaztMCIJlZsUeve8WrSmb2UMuiiUUyCLbqcMgGFH0t9VgLDrSfGZluIStBN0bUtxNShnLZwKdvBg==","adxmMYF5Dvedfdz0y9XkQNolkswDQin+hSi2HxyaJL09aJuVOzunMbc3F6urwjfJAbHz2lE29OkW8xyc4INiJg==","Ed68Xge8k8ZJkd9uujUkwEDq77GP8+bw02ny8mFEAYQnYubZiRkHRFo2iA3BNgN3WQ/hHwKX97gM/WnIOBM/uA==","7XylGEJBFv4PnLv5aZKJ/Ni9gAWgJKJtisAUdjBPOxJrOOrY9+TL0WtLo3udqBfijXNlR/FDk1oH8hW9QOyHUA=="];
+/* Z[0] is the endpoint of slot (4,17); Z[i+1] is the disclosure at position i. */
+const zb=Z.map(s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const R8=zb[9],R9=zb[10];
+
+/* ---------- hero: the suspended indenture ---------- */
+const W=1600,AMP=22,TILT=56,DROP=48;
+const svg=$('hero'),mass=$('mass'),wTop=$('wTop'),wLow=$('wLow'),lo=$('lo'),loEdge=$('loEdge'),loLines=$('loLines'),loClipP=$('loClipP');
+let cap=.7,adv=3.4,g=null,st={m:0,d:DROP},busy=false,hashed=false;
+const ex=i=>(W*i/63).toFixed(1);
+const yv=(v,i)=>g.Ec+TILT*(.5-i/63)+AMP*(2*v/255-1);
+const out=i=>{const u=i/63;return g.base+30+TILT*(.5-u)+4*u*(1-u)*g.room};
+function measure(){
+  try{const c=document.createElement('canvas').getContext('2d');c.font='400 100px Marcellus, Georgia, serif';const m=c.measureText('CYLOR');if(m.actualBoundingBoxAscent)cap=m.actualBoundingBoxAscent/100;if(m.width)adv=m.width/100}catch(e){}
+}
+function layout(){
+  const r=svg.getBoundingClientRect();if(!r.width||!r.height)return;
+  const H=Math.round(W*r.height/r.width);
+  let fs=Math.min(340,H*.5);const tr=1.07;
+  if(fs*adv*tr>W*.84)fs=W*.84/(adv*tr);
+  const capH=cap*fs,Ec=Math.max(H*.44,capH/2+40),base=Ec+capH/2;
+  g={H,fs,Ec,base,room:Math.max(30,H-(base+30)-DROP-12),k:r.width/W};
+  g.gap=Math.max(5,Math.min(9,10*g.k))/g.k;
+  g.N=Math.max(7,Math.min(28,Math.floor(W*g.k/30),Math.floor((out(31)-g.Ec-g.gap)*g.k/5)));
+  g.lin=r.width<600;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  for(const t of [wTop,wLow]){t.setAttribute('x',W/2);t.setAttribute('y',base.toFixed(1));t.setAttribute('font-size',fs.toFixed(1));t.setAttribute('textLength',(fs*adv*tr).toFixed(1))}
+  wLow.setAttribute('y',(base+g.gap).toFixed(1));
+  draw();
+}
+function draw(){
+  if(!g)return;
+  const up=[],lw=[];
+  for(let i=0;i<64;i++){up.push(yv(R8[i],i));lw.push(yv(R9[i]+(R8[i]-R9[i])*st.m,i)+g.gap)}
+  const pu=up.map((y,i)=>ex(i)+' '+y.toFixed(1)).reverse();
+  mass.setAttribute('d',`M0 -4H${W}V${up[63].toFixed(1)}L${pu.join('L')}Z`);
+  const pl=lw.map((y,i)=>ex(i)+' '+y.toFixed(1)).join('L');
+  loEdge.setAttribute('d','M'+pl);
+  loClipP.setAttribute('d',`M${pl}L${W} ${g.H+300}L0 ${g.H+300}Z`);
+  const N=g.N;
+  let d='';
+  for(let k=1;k<=N;k++){const t=g.lin?k/N:Math.pow(k/N,1.2);d+='M'+lw.map((y,i)=>ex(i)+' '+((1-t)*y+t*out(i)).toFixed(1)).join('L')}
+  loLines.setAttribute('d',d);
+  lo.setAttribute('transform',`translate(0 ${st.d.toFixed(2)})`);
+}
+const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eo=t=>t*t*(3-2*t);
+function animate(segs,done,o=st,paint=draw){
+  const t0=performance.now();
+  const step=now=>{
+    let fin=true;
+    const seen={};
+    for(const s of segs){const p=Math.min(1,Math.max(0,(now-t0-s.a)/(s.b-s.a)));if(p<1)fin=false;if(p<=0&&seen[s.k])continue;seen[s.k]=1;o[s.k]=s.f+(s.to-s.f)*s.e(p)}
+    paint();
+    if(fin)done();else requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const CAP0=$('heroCap').innerHTML;
+const CAP1='Hashed once, disclosure 9 becomes disclosure 8, <code>148094ec…</code>, and the cuts correspond. That shows the two signatures come from one slot. Each document is still authenticated by its own one-time XMSS signature.';
+const hb=$('hashBtn');
+hb.addEventListener('click',()=>{
+  if(busy)return;busy=true;hashed=!hashed;hb.setAttribute('aria-pressed',String(hashed));
+  const fin=()=>{busy=false;hb.textContent=hashed?'Show the original pair':'Hash the lower edge once';$('heroCap').innerHTML=hashed?CAP1:CAP0};
+  if(RM.matches){st=hashed?{m:1,d:0}:{m:0,d:DROP};draw();fin();return}
+  animate(hashed?[{k:'m',f:0,to:1,a:250,b:950,e:eio},{k:'d',f:DROP,to:0,a:1250,b:2850,e:eo}]
+               :[{k:'d',f:0,to:DROP,a:0,b:900,e:eio},{k:'m',f:1,to:0,a:1100,b:1800,e:eio}],fin);
+});
+measure();
+let heroQ=0;
+const heroRO=new ResizeObserver(()=>{cancelAnimationFrame(heroQ);heroQ=requestAnimationFrame(layout)});
+heroRO.observe(svg);
+if(document.fonts&&document.fonts.load)document.fonts.load('400 100px Marcellus').then(()=>{measure();layout()}).catch(()=>{});
+
+/* ---------- the tree, drawn as hanging cords ---------- */
+const B=2048,TOT=B**3;
+let ord=4*B*B+17*B+9;
+const dig=o=>[Math.floor(o/(B*B)),Math.floor(o/B)%B,o%B];
+const tree=$('tree');
+function drawTree(){
+  const w=tree.clientWidth,h=tree.clientHeight;if(!w)return;
+  const a=dig(ord),x0=4,x1=w-4,ys=[42,Math.round(h*.5)+4,h-58];
+  const X=p=>x0+(x1-x0)*(p+.5)/B;
+  const names=['Root slot',`Slot (${a[0]})`,`Slot (${a[0]}, ${a[1]})`];
+  const roles=w<520?['certifies the next slot','certifies the next slot','signs the message']:['certifies the slot below','certifies the slot below','signs the message'];
+  let s='';
+  for(let k=0;k<3;k++){
+    const y=ys[k],x=X(a[k]).toFixed(1);
+    if(k<2)s+=`<path class="pl" d="M${x} ${y}L${x0} ${ys[k+1]}L${x1} ${ys[k+1]}Z"/>`;
+  }
+  for(let k=0;k<3;k++){
+    const y=ys[k],x=X(a[k]).toFixed(1);
+    s+=`<line class="cord" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;
+    for(let t=0;t<=B;t+=256){const xt=(x0+(x1-x0)*t/B).toFixed(1),e=t%1024?3:8;s+=`<line class="tk" x1="${xt}" x2="${xt}" y1="${y-e}" y2="${y+e}"/>`}
+    s+=`<line class="spent" x1="${x0}" x2="${x}" y1="${y}" y2="${y}"/><circle class="knot" cx="${x}" cy="${y}" r="5.5"/>`;
+    s+=`<text x="${x0}" y="${y-16}">${names[k]} · position ${fmt(a[k])} ${roles[k]}</text>`;
+  }
+  const xm=X(a[2]).toFixed(1),yb=ys[2];
+  s+=`<line class="stem" x1="${xm}" x2="${xm}" y1="${yb+6}" y2="${yb+30}"/><rect class="doc" x="${(+xm-8).toFixed(1)}" y="${yb+30}" width="16" height="20"/>`;
+  tree.innerHTML=s;
+}
+function upd(){
+  const a=dig(ord),L=a.map(x=>x+1);
+  $('addr').textContent=`(${a.join(', ')})`;
+  $('ordl').textContent=`Signature ${fmt(ord+1)} of ${fmt(TOT)}`;
+  let n=`To check this address a verifier hashes the three disclosures ${L.map(fmt).join(', ')} times down to their endpoints, ${fmt(L[0]+L[1]+L[2])} hashes in all, and checks three XMSS signatures.`;
+  if(ord===TOT-1)n+=' This is the last position. After it the key is exhausted.';
+  else if(ord>0&&a[2]===0)n+=a[1]===0?' A new middle slot and a new bottom slot open here; the root spends its next position to certify the middle one.':' A new bottom slot opens here, with its own certified endpoint; the levels above hold still.';
+  $('treeNote').textContent=n;
+  $('prev').disabled=ord===0;$('next').disabled=ord===TOT-1;
+  drawTree();
+}
+$('prev').addEventListener('click',()=>{if(ord>0){ord--;upd()}});
+$('next').addEventListener('click',()=>{if(ord<TOT-1){ord++;upd()}});
+const PRE=[['First, (0, 0, 0)',0],['End of a bottom slot, (0, 0, 2047)',2047],['End of a middle slot, (0, 2047, 2047)',B*B-1],['The edges above, (4, 17, 9)',4*B*B+17*B+9],['Last, (2047, 2047, 2047)',TOT-1]];
+$('pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ord=PRE[+b.dataset.i][1];upd()}});
+let treeQ=0;
+const treeRO=new ResizeObserver(()=>{cancelAnimationFrame(treeQ);treeQ=requestAnimationFrame(drawTree)});
+treeRO.observe(tree);
+upd();
+
+/* ---------- the chain ---------- */
+let sel=9;
+const yy=(b,i)=>(22+6*(2*b[i]/255-1)).toFixed(1);
+const piece=b=>{let d='M0 0H63V'+yy(b,63);for(let i=62;i>=0;i--)d+='L'+i+' '+yy(b,i);return d+'Z'};
+function drawLinks(){
+  $('links').innerHTML=zb.map((b,j)=>{
+    if(j===0)return `<div class="lk end"><svg viewBox="0 0 63 44" preserveAspectRatio="none" aria-hidden="true"><path class="m" d="${piece(b)}"/></svg><span>Endpoint, public</span></div>`;
+    const p=j-1,on=p===sel,secret=p>sel;
+    const body=secret?'<path class="sc" d="M0 22H63"/>':`<path class="m" d="${piece(b)}"/>`;
+    return `<button type="button" class="lk${on?' on':''}${secret?' sec':''}" data-p="${p}" aria-pressed="${on}"><svg viewBox="0 0 63 44" preserveAspectRatio="none" aria-hidden="true">${body}</svg><span>Position ${p}${secret?', not yet disclosed':''}</span></button>`;
+  }).join('');
+  const p=sel;
+  $('linkCap').textContent=`Position ${p} is disclosed. Hashing it once gives ${p?'position '+(p-1):'the endpoint'}${p?`; ${p+1} times gives the endpoint published in the slot’s descriptor`:''}. Position ${p+1} cannot be computed from it. Choose another position to disclose.`;
+  $('linkHex').textContent=hex(zb[p+1]).replace(/(.{16})/g,'$1 ').trim();
+}
+$('links').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;sel=+b.dataset.p;drawLinks();const n=$('links').querySelector(`[data-p="${sel}"]`);if(n)n.focus()});
+drawLinks();
+
+/* ---------- lifespan instrument (cylor-xmss-spec.md §3 and §7) ---------- */
+function prof(d,k){
+  const b=2**(9+k),h=b>=2**20?20:b>=2**16?16:10,gq=Math.ceil(b/2**h);
+  const L=4+64+131*64+64*h,D=64+132*gq;
+  return{b,byte:((d-1)<<4)|k,cap:BigInt(b)**BigInt(d),pk:5+64+D,sig:1+d*(68+L)+(d-1)*D,full:d*b*64,stride:d*Math.ceil(b/32)*64,steps:gq*2**h*131*15,first:d,last:d*b};
+}
+const size=n=>{const u=['bytes','KiB','MiB','GiB'];let i=0;while(n>=1024&&i<3){n/=1024;i++}return i?`${+n.toFixed(n<10?1:0)} ${u[i]}`:`${fmt(n)} bytes`};
+const big=n=>{if(n<1e6)return fmt(n);const e=Math.floor(Math.log10(n));return `${(n/10**e).toFixed(1)} × 10<sup>${e}</sup>`};
+function lg10(c){const s=c.toString(),n=s.length,h=Number(s.slice(0,15));return Math.log10(h)+(n-Math.min(n,15))}
+const YR=31557600;
+function dur(ly){
+  const ls=ly+Math.log10(YR),s=10**ls,one=(v,u)=>`${v<10?+v.toFixed(1):fmt(Math.round(v))} ${u}${Math.round(v*10)===10?'':'s'}`;
+  if(ls<0)return one(s*1000,'millisecond');
+  if(ls<Math.log10(120))return one(s,'second');
+  if(ls<Math.log10(7200))return one(s/60,'minute');
+  if(ls<Math.log10(172800))return one(s/3600,'hour');
+  if(ly<1)return one(s/86400,'day');
+  if(ly<6)return one(10**ly,'year');
+  if(ly<9)return `${+(10**ly/1e6).toFixed(1)} million years`;
+  if(ly<12)return `${+(10**ly/1e9).toFixed(1)} billion years`;
+  const e=Math.floor(ly);return `${(10**(ly-e)).toFixed(1)} × 10<sup>${e}</sup> years`;
+}
+const RATES={'1':'At one signature a second','1000':'At a thousand signatures a second','1000000':'At a million signatures a second','yr':'At one signature a year'};
+const RV={'1':1,'1000':1e3,'1000000':1e6,'yr':1/YR};
+const REFS=[['A long human life','80 years',80],['Since the first cylinder seals','about 5,500 years',5500],['The age of the universe','about 13.8 billion years',1.38e10]];
+const dI=$('depth'),kI=$('width'),rI=$('rate');
+try{const sv=JSON.parse(localStorage.getItem('cylor-lifespan')||'null');if(sv){dI.value=sv.d;kI.value=sv.k;if(RATES[sv.r])rI.value=sv.r}}catch(e){}
+function calc(){
+  const d=+dI.value,k=+kI.value,r=RV[rI.value]||1,p=prof(d,k);
+  try{localStorage.setItem('cylor-lifespan',JSON.stringify({d,k,r:rI.value}))}catch(e){}
+  $('depthV').textContent=d;$('widthV').textContent=fmt(p.b);kI.setAttribute('aria-valuetext',`${fmt(p.b)} positions`);dI.setAttribute('aria-valuetext',`${d} level${d>1?'s':''}`);
+  const digits=p.cap.toLocaleString('en-US');
+  const cn=$('capN');cn.innerHTML=digits.replace(/,/g,',<wbr>');cn.classList.toggle('long',digits.length>40);
+  $('pow').innerHTML=`2<sup>${d*(9+k)}</sup> signatures under one key`;
+  $('pbyte').textContent=`profile byte 0x${p.byte.toString(16).padStart(2,'0').toUpperCase()}`;
+  const F=[
+    ['Public key',size(p.pk),p.pk>=1024?`${fmt(p.pk)} bytes`:''],
+    ['Every signature',`${fmt(p.sig)} bytes`,'the same at every address'],
+    ['Disclosures held, all cached',size(p.full),'one active chain per level'],
+    ['With checkpoints every 32',size(p.stride),'at most 31 hashes to rebuild a value'],
+    ['Work to open one slot',big(p.steps),'WOTS+ chain steps, plus key and tree hashing'],
+    ['Hashes to check disclosures',`${fmt(p.first)} to ${fmt(p.last)}`,'from the first signature to the last']
+  ];
+  $('figs').innerHTML=F.map(f=>`<div><dt>${f[0]}</dt><dd>${f[1]}${f[2]?`<small>${f[2]}</small>`:''}</dd></div>`).join('');
+  const ly=lg10(p.cap)-Math.log10(r)-Math.log10(YR);
+  $('lifeH').innerHTML=`${RATES[rI.value]}, this key lasts ${dur(ly)}`;
+  const top=Math.max(ly,10.2)+1.2,wd=y=>Math.max(0,(Math.log10(1+10**Math.min(y,300))))/top*100;
+  const rows=REFS.map(f=>[f[0],f[1],Math.log10(f[2]),false]).concat([['This key, at this rate',dur(ly),ly,true]]);
+  $('lifeRows').innerHTML=rows.map(f=>`<div class="lr${f[3]?' me':''}"><div class="t"><b>${f[0]}</b>${f[1]}</div><div class="g"><i style="width:${Math.min(100,f[2]>300?f[2]/top*100:wd(f[2])).toFixed(2)}%"></i></div></div>`).join('');
+  const isEx=d===3&&k===2;
+  $('ex').innerHTML=isEx?'<span>This is the specification’s worked example: three levels of 2,048 positions.</span>':'<span>The specification’s worked example uses three levels of 2,048 positions.</span><button type="button" id="toEx">Return to the example</button>';
+}
+$('ex').addEventListener('click',e=>{if(e.target.id==='toEx'){dI.value=3;kI.value=2;calc();dI.focus()}});
+for(const el of [dI,kI,rI])el.addEventListener('input',calc);
+calc();
+
+/* ---------- limits: one position that stays empty ---------- */
+$('holes').innerHTML=Array.from({length:48},(_,i)=>`<i class="${i===29?'gone':''}"></i>`).join('');
+
+/* ---------- proofs: the cut and the seal ---------- */
+{
+const eng=$('eng'),replay=$('engBtn');
+const start=()=>({feed:0,fit:0,press:0,fork:0}),still={feed:1,fit:1,press:1,fork:1};
+let state=still,width=0,paint=()=>{};
+function engrave(){
+  const w=eng.clientWidth;if(!w||w===width)return;width=w;
+  const v=w<880,h=v?Math.min(230,w/2-2):96,r=v?42:Math.min(56,w*.05);
+  const x=v?w/2:w*.41,y=v?232:128,a=v?120:w*.22,b=v?142:w*.26;
+  const L=v?y-a:x-a,R=v?y+b:x+b,X=v?x-h+62:w*.747,Y=v?R+103:y;
+  eng.style.fontSize=(v?16:Math.min(17,w/60))+'px';
+  let seed=37;
+  const rand=()=>(seed=seed*16807%2147483647)/2147483647;
+  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+  const label=(u,t,lines,cls='',anchor='middle')=>lines.map((s,i)=>
+    `<text x="${u}" y="${t+i*(cls==='result'?26:24)}" text-anchor="${anchor}" class="${cls} ${!i&&cls!=='result'?'title':''}">${s}</text>`).join('');
+  const strip=(u,t,d,s,dy,z)=>{
+    const edge=seq(33,i=>`L${i*d/32} ${15+z[i]/255*12}`);
+    return `<g transform="translate(${u} ${t})"><path class="slip" d="M0 0${edge}V0Z"/>
+      <text x="${d/2}" y="${dy}" text-anchor="middle">${s}</text></g>`;
+  };
+  function arrow(d,u,t,angle=0){
+    return `<path class="thread trace" pathLength="1" d="${d}"/>
+      <path class="tip" transform="translate(${u} ${t}) rotate(${angle})" d="M1 0L-12 -4L-9 0L-13 4Z"/>`;
+  }
+  let slips='',feed='',fork='';
+  for(const i of [-1,1]){
+    const s=i<0?'Key bytes':'Signature bytes',d=v?h*.76:w*.13;
+    const u=v?x+i*h/2:d,t=y+i*46;
+    slips+=strip(v?u-d/2:0,v?32:t-11,d,s,v||i<0?-10:49,zb[i<0?11:12]);
+    feed+=v?arrow(`M${u} 50C${u} 80 ${x+i*7} 66 ${x+i*7} ${L-6}`,x+i*7,L-6,90)
+      :arrow(`M${u} ${t}C${L-37} ${t} ${L-35} ${y+i*7} ${L-6} ${y+i*7}`,L-6,y+i*7);
+    const f=Y+i*56;
+    fork+=v?arrow(`M${X-45} ${R}V${f-30}Q${X-45} ${f} ${X-12} ${f}`,X-12,f)
+      :arrow(`M${R} ${y}C${R+32} ${y} ${X-62} ${f} ${X-12} ${f}`,X-12,f);
+  }
+
+  /* Both edges and every hatch come from the same cut: disclosure 8, the hero's upper edge.
+     The strips are cut from disclosures 10 and 11; only the seal's rim is drawn at random. */
+  const teeth=Array.from({length:Math.ceil(h/4)+1},(_,i)=>18*R8[i]/255-9);
+  const cut=k=>teeth.map((t,i)=>`${k+t*(1-k/44)} ${-h+2*h*i/(teeth.length-1)}`).join('L');
+  const ring=seq(96,i=>{
+    const t=i*Math.PI/48,d=r+rand()*3-1.5;
+    return `${i?'L':'M'}${d*Math.cos(t)} ${d*Math.sin(t)}`;
+  });
+  const seal=`<path class="red" d="${ring}Z"/>
+    <g fill="none" stroke="var(--bg)"><circle r="${r-5}"/><circle r="${r-9}" stroke-width="4" stroke-dasharray="1 3"/></g>
+    <text text-anchor="middle" class="title paper" y="-1">Lean</text>
+    <text text-anchor="middle" class="paper" y="17">proves</text>
+    <path class="paper" d="M-4 -23l4 -2 4 2 -4 2Z"/>`;
+
+  /* On phones swap the plate axes, keeping the type upright. */
+  const m=`translate(${x} ${y})`+(v?' matrix(0 1 1 0 0 0)':'');
+  /* The viewBox lets the drawing scale to another width, as when printed, before it is redrawn. */
+  const H=v?R+224:256;eng.setAttribute('height',H);eng.setAttribute('viewBox',`0 0 ${w} ${H}`);
+  eng.innerHTML=`${slips}<g id="feeds">${feed}</g><g id="fork">${fork}</g>
+    <path transform="${m}" d="M${-a} ${-h}L${cut(0)}L${-a} ${h}Z"/>
+    <g id="leaf">
+     <g transform="${m}" class="thread">
+      <path fill="var(--bg)" d="M${b} ${-h}L${cut(6)}L${b} ${h}Z"/>
+      <path id="hatch" class="trace" pathLength="1" stroke-width=".8" d="${seq(7,i=>'M'+cut(10+i*4))}"/>
+      <path stroke="var(--acc)" stroke-width="2" d="M${cut(6)}"/>
+     </g>
+     ${label(v?x:x+(b+r)/2,v?R-63:y-19,['Proved verifier','accepts the records','at the returned address'])}
+    </g>
+    ${label(v?x:x-(a+r)/2,v?L+36:y-5,['Offline verifier','accepts the bytes'],'paper')}
+    <g transform="translate(${x} ${y})"><g id="wax">${seal}</g></g>
+    ${label(X,Y-62,['<tspan>The signer signed</tspan> this','message at that address.'],'result','start')}
+    ${label(X,Y+4,['or'],'red','start')}
+    ${label(X,Y+38,['One record is a <tspan>forged</tspan>','<tspan>XMSS signature</tspan> under one','of the signer’s own keys.'],'result','start')}`;
+
+  /* On narrow screens or with a wider fallback font, shrink the conclusions until they fit. */
+  const res=[...eng.querySelectorAll('.result')],widest=Math.max(...res.map(t=>t.getComputedTextLength())),room=w-X-2;
+  for(const t of res)t.style.fontSize=widest>room?`${1.08*room/widest}em`:'';
+  const slipsIn=eng.querySelectorAll('.slip'),wax=$('wax'),leaf=$('leaf');
+  const ink=(g,p)=>{
+    g.style.strokeDashoffset=1-p;
+    for(const tip of g.querySelectorAll('.tip'))tip.style.opacity=Math.max(0,5*p-4);
+  };
+  paint=()=>{
+    const {feed,fit,press,fork}=state,d=(v?20:30)*(1-fit);
+    for(const strip of slipsIn)strip.setAttribute('transform',`scale(${.1+.9*Math.min(1,feed*2)} 1)`);
+    ink($('feeds'),Math.max(0,(feed-.4)/.6));ink($('fork'),fork);
+    leaf.setAttribute('transform',v?`translate(0 ${d})`:`translate(${d} 0)`);
+    $('hatch').style.strokeDashoffset=1-fit;
+    wax.style.opacity=Math.min(1,press*3);
+    wax.setAttribute('transform',`rotate(${-19+14*press}) scale(${1.12-.12*press})`);
+  };
+  paint();
+}
+/* Each playback has a number; finishing or interrupting one silences any earlier animation. */
+let gen=0;
+function finish(){gen++;state=still;paint();replay.disabled=false}
+function play(){
+  if(RM.matches||replay.disabled)return;
+  replay.disabled=true;
+  const g=++gen;
+  state=start();paint();
+  animate([{k:'feed',f:0,to:1,a:0,b:1200,e:eo},
+           {k:'fit',f:0,to:1,a:1050,b:2050,e:eo},
+           {k:'press',f:0,to:1,a:2000,b:2600,e:eio},
+           {k:'fork',f:0,to:1,a:2600,b:3900,e:eo}],
+          ()=>{if(g===gen)finish()},state,()=>{if(g===gen)paint()});
+}
+engrave();
+new ResizeObserver(engrave).observe(eng);
+document.fonts.ready.then(()=>{width=0;engrave()});
+const io=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.intersectionRatio>=.25))return;
+  io.disconnect();play();
+},{threshold:.25});
+replay.addEventListener('click',()=>{if(io)io.disconnect();play()});
+/* With reduced motion the diagram stands finished and cannot replay; turned off again, replay returns. */
+const motion=()=>{replay.hidden=RM.matches;if(RM.matches){if(io)io.disconnect();finish()}};
+RM.addEventListener('change',motion);
+if(!RM.matches&&io){state=start();paint();io.observe(eng)}
+motion();
+/* A printout shows the finished diagram even before it has played. */
+let shown=state;
+addEventListener('beforeprint',()=>{shown=state;state=still;paint()});
+addEventListener('afterprint',()=>{state=shown;paint()});
+}
+
+/* ---------- lineage timeline, to scale ---------- */
+const T0=-3500,T1=2026,pc=y=>((y-T0)/(T1-T0)*100).toFixed(2);
+const SP=[[-3500,-300,''],[1000,1400,''],[1556,1707,''],[1979,2026,' now']];
+const LB=[[-3500,'dn t2 l','Cylinder seals, from the fourth millennium BCE'],[1200,'up r','Chirographs'],[1630,'dn r','Mughal genealogical seals'],[2026,'up t2 r','Hash-based signatures, 1979 to now']];
+$('tl').innerHTML='<div class="ax"></div>'+SP.map(s=>`<div class="sp${s[2]}" style="left:${pc(s[0])}%;width:${(pc(s[1])-pc(s[0])).toFixed(2)}%"></div>`).join('')+LB.map(l=>`<span class="lb ${l[1]}" style="left:${pc(l[0])}%">${l[2]}</span>`).join('');
+
+/* ---------- footer: the cut again, already in register ---------- */
+{
+  const H=150,E=62,y=(v,i)=>E+8*(.5-i/63)+14*(2*v/255-1);
+  const up=Array.from(R8,(v,i)=>`${ex(i)} ${y(v,i).toFixed(1)}`);
+  const lw=Array.from(R8,(v,i)=>[+ex(i),y(v,i)+12]);
+  let d='';for(let k=0;k<6;k++){const t=k/5;d+='M'+lw.map(([x,yy0],i)=>`${x} ${((1-t)*yy0+t*(118+18*Math.sin(Math.PI*i/63))).toFixed(1)}`).join('L')}
+  $('foot').innerHTML=`<path fill="var(--mass)" d="M0 0H${W}V${y(R8[63],63).toFixed(1)}L${up.slice().reverse().join('L')}Z"/><path d="${d}" fill="none" stroke="var(--ink)" stroke-opacity=".5" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M${lw.map(p=>p[0]+' '+p[1].toFixed(1)).join('L')}" fill="none" stroke="var(--acc)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+}
+}
+</script>
+</body>
+</html>

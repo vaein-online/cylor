@@ -1,0 +1,145 @@
+{
+ "facts": {
+  "unit": {
+   "series": ["hex-decode-28137", "hex-decode-9161", "hex-encode-28137", "hex-encode-9161", "leaf", "link", "resident_kib", "sha3-512-210", "sha512-160", "sha512-192", "sha512-256", "tree-cached-h10", "tree-root-h10", "xmss-sign-h10", "xmss-verify-h10"]
+  },
+  "sign-0x00": {
+   "layout": {
+    "depth": 1,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 9,
+    "key_bytes": 265,
+    "signature_bytes": 9161,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 131008,
+    "worst_links": 512
+   },
+   "store_bytes_created": 417,
+   "store_bytes_after_first": 417,
+   "calls_for_first": 1,
+   "certificate_bytes": [],
+   "run_signatures": 511,
+   "run_events": [],
+   "run_end": "exhausted",
+   "run_calls": 512,
+   "run_store_bytes": 417,
+   "exhausted": true,
+   "threads": 1,
+   "calls_for_restart": [1]
+  },
+  "sign-0x11": {
+   "layout": {
+    "depth": 2,
+    "width": 1024,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 20,
+    "key_bytes": 265,
+    "signature_bytes": 18517,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 9774,
+    "tree_cache_payload_bytes": 262016,
+    "worst_links": 2048
+   },
+   "store_bytes_created": 417,
+   "store_bytes_after_first": 9774,
+   "calls_for_first": 2,
+   "certificate_bytes": [9356],
+   "run_signatures": 1032,
+   "run_events": [[1024, "bottom-rollover"]],
+   "run_end": "1/9",
+   "run_calls": 1035,
+   "run_store_bytes": 9774,
+   "exhausted": false,
+   "threads": 1,
+   "calls_for_restart": []
+  },
+  "far-0x10": {
+   "layout": {
+    "depth": 2,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 18,
+    "key_bytes": 265,
+    "signature_bytes": 18517,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 9774,
+    "tree_cache_payload_bytes": 262016,
+    "worst_links": 1024
+   },
+   "upper": [],
+   "last": {
+    "jumps": [{"from": "0", "to": "511", "skipped_positions": 261632, "skipped_slot_setups": 511}, {"from": "511/1", "to": "511/511", "skipped_positions": 510, "skipped_slot_setups": 0}],
+    "address": "511/511",
+    "links": 1024,
+    "then": "exhausted",
+    "state": "exhausted"
+   }
+  },
+  "history-0x00": {
+   "layout": {
+    "depth": 1,
+    "width": 512,
+    "height": 10,
+    "trees_per_slot": 1,
+    "capacity_log2": 9,
+    "key_bytes": 265,
+    "signature_bytes": 9161,
+    "certificate_bytes": 9356,
+    "signer_store_bytes": 417,
+    "tree_cache_payload_bytes": 131008,
+    "worst_links": 512
+   },
+   "records": 40,
+   "document_bytes": 32,
+   "application_bytes": 13,
+   "package_bytes": 9273,
+   "skip_bytes": 68,
+   "publisher_new_bytes": 417,
+   "publisher_fixed_bytes": 417,
+   "publisher_bytes_per_record": [9426],
+   "archive_bytes_per_record": [9321],
+   "archive_first_bytes": 9769,
+   "compact_bytes": [9769],
+   "kept": {
+    "compact": 1,
+    "archive": 40
+   },
+   "bridge_bytes": {
+    "0": 0,
+    "1": 68,
+    "8": 544,
+    "38": 2584
+   },
+   "signing_calls": 40
+  }
+ },
+ "processor_ms": {
+  "one disclosure link, isolated (us)": 3.48,
+  "one XMSS leaf, isolated (ms)": 5.311,
+  "one height-10 tree, isolated (s)": 5.461,
+  "root generation 0x00 (s)": 5.536,
+  "first signature 0x00 (s)": 5.623,
+  "first signature after a restart 0x00 (s)": 5.46,
+  "steady signature 0x00 (ms)": 3.438,
+  "steady signature 0x00 with its store (ms)": 19.478,
+  "offline verification 0x00 (ms)": 4.781,
+  "bottom rollover 0x11 (s)": 5.44,
+  "offline verification, last address of 0x10 (ms)": 10.676,
+  "history publication, row 20 of 40 (ms)": 18.802,
+  "full audit per record, compact (ms)": 4.077,
+  "bridge over 38 records (ms)": 4.791
+ },
+ "recorded_on": {
+  "date": "2026-12-13T09:17:51+00:00",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-48-generic",
+  "lean": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5"
+ }
+}

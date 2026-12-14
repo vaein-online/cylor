@@ -1,0 +1,26 @@
+/* Rendered documents: the website's palette and type, set for long reading. */
+:root{color-scheme:light dark;
+--bg:light-dark(#e7ebe5,#0d1312);--ink:light-dark(#16201e,#dbe3de);--mute:light-dark(#4f5e59,#94a49e);
+--line:light-dark(#a5b2ad,#2f3c39);--mass:light-dark(#121b19,#9aa8a2);--on:light-dark(#e7ebe5,#0d1312);
+--acc:light-dark(#9a2641,#f095a8);--soft:light-dark(#dce2db,#151d1b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3","Source Sans Pro",system-ui,sans-serif;overflow-x:clip;
+padding:0 max(5vw,16px) 96px}
+body>*:not(.top){max-width:46rem;margin-left:auto;margin-right:auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;background:var(--mass);margin:0 calc(-1 * max(5vw,16px)) 56px;padding:14px max(5vw,16px)}
+.top a{color:var(--on);text-decoration:none;font-size:16px}
+.top a:first-child{font:26px/1 "Marcellus",Georgia,serif;letter-spacing:.04em}
+h1,h2,h3,h4{font-family:"Marcellus",Georgia,serif;font-weight:400;line-height:1.12;margin:2em auto .6em}
+h1{font-size:clamp(32px,4.4vw,48px);margin-top:0}
+h2{font-size:clamp(26px,3vw,34px);padding-top:.6em;border-top:1px solid var(--line)}
+h3{font-size:23px}
+a{color:var(--acc);text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+code{font:.86em/1.5 "Source Code Pro",ui-monospace,monospace;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:16px 18px;overflow-x:auto;line-height:1.45}
+pre code{overflow-wrap:normal}
+table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px;margin:1.4em auto}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;border-bottom-color:var(--ink)}
+blockquote{margin:1.4em auto;padding:2px 0 2px 18px;border-left:1px solid var(--acc);color:var(--mute)}
+hr{border:0;border-top:1px solid var(--line);margin:3em auto}

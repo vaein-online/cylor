@@ -1,0 +1,122 @@
+{
+ "case": "phases",
+ "parameters": {
+  "profile": 1,
+  "records": 17,
+  "document_bytes": 1048576,
+  "pg_cpu": 19,
+  "drive": null,
+  "baseline": "d3df04d4cc0036108f5e88f7841bba08f9d3062c",
+  "probe": true
+ },
+ "environment": {
+  "date": "2026-12-13T20:57:56+00:00",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "cpus": 20,
+  "performance_cpus": "0-7",
+  "efficiency_cpus": "8-19",
+  "pinned_cpu": 18,
+  "governor": "powersave",
+  "memory_kib": 63769508,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-48-generic",
+  "machine": "x86_64",
+  "lean": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "lake": "Lake version 5.0.0-1165156 (Lean version 4.15.0)",
+  "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "python": "3.14.4",
+  "build": "lake build, release: leanc -O3 -DNDEBUG, digest.c and local_store.c with -std=c11",
+  "workers": "one client, one service, one persistent database session",
+  "driver_cpus": "15",
+  "commit": "b6dfb5d12d6b22b1128aba9466c2e7bd5ed4e778",
+  "uncommitted": false,
+  "binary_sha256": {
+   "baseline": "f0cc86be619cbd2388156cf0f23dc5182fba2cc2812104d278900cea22e96ac9",
+   "packed": "5094e771699c758d0d0f2a19ca19d319402eddaf6c667650364f8be90439b57b",
+   "cylorRef": "d032539ce571f0822d51bce71c3bc1caaadad4e4b1cef130d8f197a162da11ee"
+  },
+  "store": {
+   "kind": "cylorService",
+   "mount": "store ext4",
+   "drive": "NVMe CT1000P310SSD8",
+   "postgres": {
+    "autovacuum": "on",
+    "block_size": "8192",
+    "checkpoint_timeout": "5min",
+    "data_checksums": "off",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "max_wal_size": "1GB",
+    "server_version": "17.12 (Ubuntu 17.12-1.pgdg26.04+1)",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on",
+    "wal_compression": "off",
+    "wal_level": "replica",
+    "wal_sync_method": "fdatasync"
+   },
+   "pg_cpu": 19
+  },
+  "payload": {
+   "application_bytes": 13,
+   "document_bytes": 1048576
+  },
+  "doubt_limit": 0.01,
+  "timing": "untimed, service VmRSS and reset VmHWM in KiB via ArchiveProbe",
+  "load_average": "26.25 19.50 10.97 5/3384 374404",
+  "baseline": "d3df04d4cc0036108f5e88f7841bba08f9d3062c",
+  "load_average_end": "25.62 20.45 11.71 25/3390 376464"
+ },
+ "create_ms": [7019.141],
+ "create_cpu_ms": [6337.093],
+ "create_wait_ms": [649.851],
+ "create_doubt_ms": {
+  "0": 1.676
+ },
+ "facts": {
+  "verified": 17,
+  "document_bytes": 1048576,
+  "packed_bytes": 17983433,
+  "charge": 17986153,
+  "transcript_sha256": "ba8db15875cd3374070ca6d81e83b0b08a84ce06e5bdb2a129cf0eeff9f49229",
+  "commitment": "a41dde540099e20b7f39c58548357044e7fe27c663c53d877f6680b3332ca43103a6a0945de27b225eefcbf5047104eeba4c4b861daa48c2df8b70e149afe513"
+ },
+ "baseline": {
+  "samples": [{"phase": "start", "n": 0, "rss_kib": 19764, "peak_kib": 19764}, {"phase": "fetch", "n": 16, "rss_kib": 88016, "peak_kib": 88016}, {"phase": "decoded", "n": 16, "rss_kib": 145740, "peak_kib": 153656}, {"phase": "fetch", "n": 1, "rss_kib": 145740, "peak_kib": 145740}, {"phase": "decoded", "n": 1, "rss_kib": 145748, "peak_kib": 145748}, {"phase": "loaded", "n": 0, "rss_kib": 145748, "peak_kib": 145748}, {"phase": "verified", "n": 0, "rss_kib": 146644, "peak_kib": 146644}],
+  "serve_ms": [6529.179],
+  "serve_cpu_ms": [6493.872],
+  "serve_wait_ms": [32.323],
+  "serve_doubt_ms": {
+   "0": 1.924
+  },
+  "recover_ms": [33.876],
+  "recover_cpu_ms": [0.688],
+  "recover_wait_ms": [8.39],
+  "recover_doubt_ms": {
+   "0": 1.842
+  }
+ },
+ "packed": {
+  "samples": [{"phase": "start", "n": 0, "rss_kib": 19612, "peak_kib": 19612}, {"phase": "fetch", "n": 1, "rss_kib": 25816, "peak_kib": 25816}, {"phase": "decoded", "n": 1, "rss_kib": 26840, "peak_kib": 26840}, {"phase": "fetch", "n": 1, "rss_kib": 26840, "peak_kib": 26840}, {"phase": "decoded", "n": 1, "rss_kib": 27864, "peak_kib": 27864}, {"phase": "fetch", "n": 1, "rss_kib": 27884, "peak_kib": 27884}, {"phase": "decoded", "n": 1, "rss_kib": 28908, "peak_kib": 28908}, {"phase": "fetch", "n": 1, "rss_kib": 30956, "peak_kib": 30956}, {"phase": "decoded", "n": 1, "rss_kib": 30956, "peak_kib": 30956}, {"phase": "fetch", "n": 1, "rss_kib": 30956, "peak_kib": 30956}, {"phase": "decoded", "n": 1, "rss_kib": 31980, "peak_kib": 31980}, {"phase": "fetch", "n": 1, "rss_kib": 31980, "peak_kib": 31980}, {"phase": "decoded", "n": 1, "rss_kib": 33012, "peak_kib": 33012}, {"phase": "fetch", "n": 1, "rss_kib": 33012, "peak_kib": 33012}, {"phase": "decoded", "n": 1, "rss_kib": 34036, "peak_kib": 34036}, {"phase": "fetch", "n": 1, "rss_kib": 34036, "peak_kib": 34036}, {"phase": "decoded", "n": 1, "rss_kib": 35060, "peak_kib": 35060}, {"phase": "fetch", "n": 1, "rss_kib": 35060, "peak_kib": 35060}, {"phase": "decoded", "n": 1, "rss_kib": 36084, "peak_kib": 36084}, {"phase": "fetch", "n": 1, "rss_kib": 36084, "peak_kib": 36084}, {"phase": "decoded", "n": 1, "rss_kib": 37108, "peak_kib": 37108}, {"phase": "fetch", "n": 1, "rss_kib": 37116, "peak_kib": 37116}, {"phase": "decoded", "n": 1, "rss_kib": 38140, "peak_kib": 38140}, {"phase": "fetch", "n": 1, "rss_kib": 38140, "peak_kib": 38140}, {"phase": "decoded", "n": 1, "rss_kib": 39164, "peak_kib": 39164}, {"phase": "fetch", "n": 1, "rss_kib": 39164, "peak_kib": 39164}, {"phase": "decoded", "n": 1, "rss_kib": 40188, "peak_kib": 40188}, {"phase": "fetch", "n": 1, "rss_kib": 40188, "peak_kib": 40188}, {"phase": "decoded", "n": 1, "rss_kib": 41212, "peak_kib": 41212}, {"phase": "fetch", "n": 1, "rss_kib": 41212, "peak_kib": 41212}, {"phase": "decoded", "n": 1, "rss_kib": 42244, "peak_kib": 42244}, {"phase": "fetch", "n": 1, "rss_kib": 42244, "peak_kib": 42244}, {"phase": "decoded", "n": 1, "rss_kib": 43268, "peak_kib": 43268}, {"phase": "fetch", "n": 1, "rss_kib": 43268, "peak_kib": 43268}, {"phase": "decoded", "n": 1, "rss_kib": 44292, "peak_kib": 44292}, {"phase": "loaded", "n": 0, "rss_kib": 44292, "peak_kib": 44292}, {"phase": "verified", "n": 0, "rss_kib": 78128, "peak_kib": 78128}],
+  "serve_ms": [6398.489],
+  "serve_cpu_ms": [6394.548],
+  "serve_wait_ms": [2.848],
+  "serve_doubt_ms": {},
+  "recover_ms": [10.654],
+  "recover_cpu_ms": [0.59],
+  "recover_wait_ms": [0.003],
+  "recover_doubt_ms": {}
+ },
+ "split": {
+  "samples": [{"phase": "start", "n": 0, "rss_kib": 19748, "peak_kib": 19748}, {"phase": "fetch", "n": 16, "rss_kib": 87936, "peak_kib": 87936}, {"phase": "unhex", "n": 0, "rss_kib": 129252, "peak_kib": 137204}, {"phase": "pack", "n": 1048576, "rss_kib": 129252, "peak_kib": 129252}, {"phase": "decoded", "n": 16, "rss_kib": 145660, "peak_kib": 153608}, {"phase": "fetch", "n": 1, "rss_kib": 145660, "peak_kib": 145660}, {"phase": "decoded", "n": 1, "rss_kib": 145668, "peak_kib": 145668}, {"phase": "loaded", "n": 0, "rss_kib": 145668, "peak_kib": 145668}, {"phase": "verified", "n": 0, "rss_kib": 146564, "peak_kib": 146564}],
+  "serve_ms": [6493.298],
+  "serve_cpu_ms": [6485.332],
+  "serve_wait_ms": [1.024],
+  "serve_doubt_ms": {},
+  "recover_ms": [10.911],
+  "recover_cpu_ms": [0.616],
+  "recover_wait_ms": [0.218],
+  "recover_doubt_ms": {}
+ },
+ "seconds": 46.6
+}

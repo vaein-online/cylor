@@ -1,0 +1,22 @@
+name = "cylor"
+defaultTargets = ["ProofAudit"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "Cylor"
+
+[[lean_lib]]
+name = "ProofAudit"
+
+[[lean_lib]]
+name = "BackendTests"
+
+[[lean_exe]]
+name = "benchActions"
+root = "BenchActions"
+
+[[lean_exe]]
+name = "benchCheckpoints"
+root = "BenchCheckpoints"

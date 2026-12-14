@@ -1,0 +1,58 @@
+// History revision 2. A reader starts at C[4], skips 4 and 5 and checks 6.
+// Both skipped records wrap the same PUBLIC body with independent randomness.
+// Expected at one and two sessions: e0c0c0c0c0c1.
+// C[5] is the public control. The bridge lets anyone reconstruct it.
+attacker[passive]
+
+principal Publisher[
+	knows public app, k4, k5, k6, a4, a5, a6, body, doc6
+	knows public root_label, context_label, random_label, digest_label, step_label
+	generates key, c4, random4, random5
+	pk = PUBKEY(key)
+	root = HASH(root_label, pk)
+	m4 = CONCAT(random_label, random4, body)
+	m5 = CONCAT(random_label, random5, body)
+	x4 = CONCAT(context_label, app, k4, c4)
+	e4 = HASH(digest_label, root, x4, m4)
+	c5 = HASH(step_label, root, a4, x4, e4)
+	x5 = CONCAT(context_label, app, k5, c5)
+	e5 = HASH(digest_label, root, x5, m5)
+	c6 = HASH(step_label, root, a5, x5, e5)
+	x6 = CONCAT(context_label, app, k6, c6)
+	e6 = HASH(digest_label, root, x6, doc6)
+	c7 = HASH(step_label, root, a6, x6, e6)
+	bridge = CONCAT(CONCAT(a4, e4), CONCAT(a5, e5))
+	// Abstract verified v3 fields. The XMSS records are outside this model.
+	sig6 = SIGN(key, CONCAT(root, a6, x6, doc6))
+]
+
+// The public key and earlier checkpoint represent provisioned reader state.
+Publisher -> Reader: [pk], [c4]
+Publisher -> Reader: bridge, c6, sig6
+
+principal Reader[
+	knows public app, k4, k5, k6, a6, doc6
+	knows public root_label, context_label, digest_label, step_label
+	r = HASH(root_label, pk)
+	context6 = CONCAT(context_label, app, k6, c6)
+	_ = SIGNVERIF(pk, CONCAT(r, a6, context6, doc6), sig6)?
+	skip4, skip5 = SPLIT(bridge)?
+	path4, digest4 = SPLIT(skip4)?
+	path5, digest5 = SPLIT(skip5)?
+	context4 = CONCAT(context_label, app, k4, c4)
+	recovered5 = HASH(step_label, r, path4, context4, digest4)
+	context5 = CONCAT(context_label, app, k5, recovered5)
+	recovered6 = HASH(step_label, r, path5, context5, digest5)
+	_ = ASSERT(recovered6, c6)?
+	digest6 = HASH(digest_label, r, context6, doc6)
+	head7 = HASH(step_label, r, a6, context6, digest6)
+]
+
+queries[
+	equivalence? c7, head7
+	confidentiality? random4
+	confidentiality? random5
+	confidentiality? m4
+	confidentiality? m5
+	confidentiality? c5
+]

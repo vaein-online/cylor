@@ -1,0 +1,36 @@
+// Cylor v3 section 4. Each session represents an independent root.
+// Two slot paths share a master. Only the end of each chain is modeled.
+// Expected at one and two sessions: e0c0c0c0c0c1.
+// The last query is a control. The earlier B disclosure is public by design.
+attacker[passive]
+
+principal Signer[
+	knows public marker, cfg, path_a, path_b, block
+	knows public instance_label, tail_label, sk_label, prf_label, pub_label, link_label
+	generates master
+	inst = HKDF(marker, master, CONCAT(instance_label, cfg, nil, nil))
+	tail_a = HKDF(marker, master, CONCAT(tail_label, cfg, path_a, nil))
+	sk_a = HKDF(marker, master, CONCAT(sk_label, cfg, path_a, block))
+	prf_a = HKDF(marker, master, CONCAT(prf_label, cfg, path_a, block))
+	pub_a = HKDF(marker, master, CONCAT(pub_label, cfg, path_a, block))
+	tail_b = HKDF(marker, master, CONCAT(tail_label, cfg, path_b, nil))
+	current_b = HASH(link_label, cfg, inst, path_b, tail_b)
+	earlier_b = HASH(link_label, cfg, inst, path_b, current_b)
+]
+
+// A has reached its last position. B has reached its penultimate position.
+Signer -> Reader: inst, pub_a, tail_a, current_b
+
+principal Reader[
+	knows public link_label, cfg, path_b
+	recovered_b = HASH(link_label, cfg, inst, path_b, current_b)
+]
+
+queries[
+	equivalence? earlier_b, recovered_b
+	confidentiality? master
+	confidentiality? sk_a
+	confidentiality? prf_a
+	confidentiality? tail_b
+	confidentiality? earlier_b
+]

@@ -1,0 +1,16 @@
+[package]
+name = "cylor-symbolic"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+publish = false
+
+[[bin]]
+name = "check-models"
+path = "check.rs"
+
+[dependencies.verifpal]
+git = "https://github.com/symbolicsoft/verifpal.git"
+rev = "da98c2f304ff65bc3bfb18360072987863fb0b9e"
+version = "=1.6.9"
+default-features = false

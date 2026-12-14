@@ -1,0 +1,144 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{1D2A35}
+\definecolor{accent}{HTML}{204D68}
+\definecolor{pale}{HTML}{EFF5F8}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={How one root authorizes two documents},pdfsubject={The two-layer Cylor v3 signature construction}]{hyperref}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily Cylor v3}\rhead{\small\sffamily The two-layer construction}
+\rfoot{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 0.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\parttitle}[1]{\par\vspace{3pt}{\Large\bfseries\color{accent}#1\par}\vspace{2pt}}
+\newcommand{\term}[1]{\textbf{#1.}\enspace}
+\newcommand{\sign}{\mathsf{Sign}}
+\newcommand{\linkf}{\mathsf{Link}}
+\newcommand{\pk}{\mathsf{PK}}
+\newcommand{\cfg}{\mathsf{cfg}}
+\newcommand{\figtext}[2]{\par{\small\textbf{Figure #1.} #2\par}}
+\newcommand{\reffoot}[1]{\par\vfill{\footnotesize #1\par}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries How one root authorizes two documents\par}
+{\large\itshape One-time signing keys in a two-layer Cylor signature\par}
+\vspace{4pt}
+
+\term{Abstract} A reader trusts one public key. Two documents carry the same signed authorization for a batch. How can a one-time signing key authorize both? We trace each signing operation and the bytes it produces.
+
+\parttitle{1\quad What the signer creates}
+\term{Tree and addresses} A \emph{slot} is a group of numbered positions. Fix two layers and 2,048 positions per slot, numbered 0 through 2,047. Layer one has one slot, the \emph{root}. Each root position can authorize one child slot in layer two. Each child position can sign one document. One root therefore has capacity for $2{,}048^2=4{,}194{,}304$ documents. Write $P$ for a slot address, $A=()$ for the root's empty address and $C=(0)$ for the child opened at root position 0. A position's full identity is the pair $(P,i)$, where $i$ is its number within that slot.
+
+\term{Secret material} The signer chooses one random 64-byte master seed $S$. From $S$, the configuration (version, depth and width), and the slot address $P$, a deterministic key derivation function generates a secret chain tail and the seeds used for signing in that slot. It uses separate purpose labels for the tail and signing material. Thus the signer can generate the first child when it is needed. The reader can learn the child's public information without learning $S$.
+
+\term{Building the chain} Fix one slot $P$. Its signer derives the tail $z_P[2048]$ from the seed. A link $\linkf_P$ is a public SHA3-512 hash step that incorporates the configuration, a public 64-byte instance value $N$ derived from $S$, and the slot address. Starting at the tail, the signer hashes toward smaller indices until it reaches $z_P[0]$. Thus $\linkf_P(z_P[j+1])=z_P[j]$. The signer publishes $z_P[0]$ as the endpoint in the slot's public descriptor.
+
+\term{Releasing and checking a value} The signer includes both the zero-based position $i$ and a disclosure $r$ as separate fields in the signature record. At position $0$, the signer sends $r=z_P[1]$. The reader hashes it once to recover the known endpoint $z_P[0]$. At position $1$, the signer sends $r=z_P[2]$. One hash recovers the previous disclosure $z_P[1]$ and a second reaches $z_P[0]$. In general,
+\[
+  r=z_P[i+1] \quad\text{(value sent)},\qquad
+  \linkf_P^{\,i+1}(r)=z_P[0] \quad\text{(reader's check)}.
+\]
+The superscript counts repeated hash steps. The offset of one comes from assigning chain index $0$ to the public endpoint before signing position $0$ is used.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={inner sep=2pt}]
+\node (tail) at (0,0) {$z_P[2048]$};
+\node (two) at (4.15,0) {$z_P[2]$}; \node (one) at (7.65,0) {$z_P[1]$};
+\node (zero) at (11.1,0) {$z_P[0]$};
+\draw[->,accent] (tail) -- node[above,font=\scriptsize] {2,046 links} (two);
+\draw[->,accent] (two) -- node[above,font=\scriptsize] {one link} (one);
+\draw[->,accent] (one) -- node[above,font=\scriptsize] {one link} (zero);
+\foreach \n/\t in {tail/position 2047,two/position 1,one/position 0,zero/public endpoint}
+  \node[below=4pt,font=\footnotesize\sffamily] at (\n.south) {\t};
+\end{tikzpicture}
+\end{center}
+\figtext{1}{Each arrow points from a preimage to its hash image. For this slot the signer releases successive preimages from right to left. A reader checks any disclosure by following the arrows to the public endpoint.}
+
+\term{The key at a position} In this profile, each slot has two XMSS blocks. Each block has one public verification key and 1,024 numbered leaves. Each leaf has its own private WOTS+ one-time signing key. For slot $P$ and position $i$, write $s_{P,i}$ for that private key. The block number is $t=\lfloor i/1024\rfloor$ and the leaf number is $q=i\bmod 1024$ (the remainder). Write $V_{P,t}$ for the block public key. In a fresh block, signing with leaf 0 spends only leaf 0. Leaves 1 through 1,023 remain available. Signatures from leaf 0 and leaf 1 both verify under the same $V_{P,t}$, even after the block is exhausted.
+
+The trusted root public key supplies the root slot's two block keys. The detached signature carries the child's two block keys in a record signed by the root, called the child certificate. The reader verifies that certificate before using either child key.
+
+\reffoot{The XMSS primitive is specified in \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-3.1}{RFC 8391, \S3.1 (WOTS+ one-time keys)} and \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-4.1.9}{\S4.1.9 (signing)}.}
+\newpage
+\parttitle{2\quad How the first document becomes verifiable}
+\term{Initial trust} The reader trusts $\pk=(\cfg,N,D_A)$, the configuration, instance value and root descriptor. Each descriptor $D_P=(z_P[0],V_{P,0},V_{P,1})$ holds an endpoint and two block keys. Profile \texttt{0x12} encodes depth $2$ and width $2{,}048$.
+
+\term{What the counter selects} In slot $P$, the counter supplies the next unused position $i$. This fixes both the slot disclosure $z_P[i+1]$ and the one-time key $s_{P,i}$ (block $t$, leaf $q$). The signer durably advances the counter under exclusive access and rollback protection. Write $\sign_{P,i}(X)$ for signing input $X$ with this reserved key. Each one-time key defines 131 short WOTS+ chains. The Merkle leaf itself is the single 64-byte value obtained by compressing their public endpoints.
+
+\term{What the signed input selects} Inside that key, all 131 short chains participate. Each starts at its own secret-derived value $v_0$. A \emph{step} applies the public chain function once, using the block's public seed, leaf, chain and step index to turn $v_k$ into $v_{k+1}$. The digest of $X$ (with the signature randomizer, block root and $q$) and its checksum specify how many steps to take on each chain. A digit of 6 discloses $v_6$ and leaves nine steps to $v_{15}$.
+
+\term{Two possible first documents} An invoice or a letter could arrive first in child $C$. Either would use leaf 0 and disclose $z_C[1]$. Their digests can request different step counts within that leaf. Once one is signed, the next document uses leaf 1 and its own 131 chains.
+
+\term{What verification reconstructs} The reader checks $q$, finishes the short chains from the revealed values and compresses the endpoints into a candidate leaf. Following the sibling hashes up from $q$ must yield the root in $V_{P,t}$. Changing $X$ while retaining the signature still tests the same $q$.
+
+\term{Signed fields} $F$ encodes an ASCII purpose label (shown in sans serif) and length-prefixed byte fields. Indices are four-byte big-endian integers. An address concatenates its indices, so $A$ encodes zero bytes. The root identifier $R=\mathrm{SHA3\text{-}512}(F(\textsf{root},\pk))$ binds both records to $\pk$. Let $c$ be the expected application context and $M_0$ the first document, both byte strings.
+
+\term{Operation 1. Authorize the child} The signer derives $D_C$ and reserves $(A,0)$. The secret used is $s_{A,0}$, in root slot $A$, block 0, leaf 0. The input $X$ and the XMSS signature $a$ are
+\[
+ X=F(\textsf{child},R,A,0,z_A[1],D_C),\qquad a=\sign_{A,0}(X).
+\]
+The signer durably stores the \emph{child certificate} $K=(0,z_A[1],D_C,a)$ and activates $C$ with its counter at zero. Record fields appear in wire order. The signature $a$ authenticates the child endpoint and both child block keys.
+
+\term{Operation 2. Sign the document} For the document $M_j$ at child position $j$, the message input $Y_j$, XMSS signature $u_j$, and message record $B_j$ are
+\[
+\begin{aligned}
+Y_j &= F(\textsf{message},R,C,j,z_C[j+1],c,M_j),\\
+u_j &= \sign_{C,j}(Y_j), \qquad B_j=(j,z_C[j+1],u_j).
+\end{aligned}
+\]
+For $M_0$ the signer reserves $(C,0)$ and uses $s_{C,0}$ at child block 0, leaf 0. The root's leaf 0 has a separate key.
+
+\term{What the reader receives} The detached signature carries the profile byte, $K$, then $B_0$. The reader supplies $c$ and $M_0$. In $Y_0$, the slot disclosure and the document are signed together.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  state/.style={draw=accent,rounded corners=2pt,fill=pale,align=center,text width=2.95cm,minimum height=12mm,font=\small}]
+\node[state] (root) at (0,0) {Trusted $\pk$\\supplies $D_A$};
+\node[state] (child) at (5.2,0) {Authorized $D_C$\\from certificate $K$};
+\node[state] (doc) at (10.4,0) {Authenticated\\document $M_0$ in $c$};
+\draw[->,accent] (root.east) -- node[above,font=\scriptsize] {check $K$} (child.west);
+\draw[->,accent] (child.east) -- node[above,font=\scriptsize] {check $B_0$} (doc.west);
+\end{tikzpicture}
+\end{center}
+\figtext{2}{The root record authenticates the child key and endpoint used to verify the document record.}
+\reffoot{Record formats are in \href{https://github.com/vaein-online/cylor/blob/main/cylor-xmss-spec.md}{Cylor v3, functional specification, \S\S3--5}. The XMSS verifier is specified in \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-4.1.10}{RFC 8391, \S4.1.10}.}
+\newpage
+\parttitle{3\quad Two documents, three one-time signing keys}
+Let $M_1$ be the second document, with the same context $c$. The signer retrieves the saved certificate $K$, reserves $(C,1)$, and creates $B_1$ using the equations on page~2. This time $u_1$ uses $s_{C,1}$, in child slot $C$, block 0, leaf 1. Copying $K$ reads existing bytes. It makes zero calls to $\sign_{A,0}$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ box/.style={draw=accent,rounded corners=2pt,fill=pale,align=center,minimum height=12mm,text width=4cm,font=\small},
+ msg/.style={draw=ink,rounded corners=2pt,align=center,minimum height=12mm,text width=5.25cm,font=\small}]
+\node[box] (k) at (0,0) {Stored certificate $K$\\signed once with $s_{A,0}$};
+\node[msg] (f) at (7.4,.83) {Signature for $M_0$\\\texttt{0x12}\quad $K$\quad $B_0$ signed with $s_{C,0}$};
+\node[msg] (s) at (7.4,-.83) {Signature for $M_1$\\\texttt{0x12}\quad $K$\quad $B_1$ signed with $s_{C,1}$};
+\draw[->,accent] (k.east) -- (f.west) node[midway,above,sloped,font=\scriptsize] {copy bytes};
+\draw[->,accent] (k.east) -- (s.west) node[midway,below,sloped,font=\scriptsize] {copy bytes};
+\end{tikzpicture}
+\end{center}
+\figtext{3}{The example has two signing operations for the first document and one for the second. The root certificate travels with both documents.}
+
+\term{Verification when $M_1$ arrives first} The reader has the trusted $\pk$, the expected context $c$, the document $M_1$, and its detached signature.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Require version 3, match the signature's profile byte to $\pk$, and check the lengths, position bounds and XMSS key types prescribed by that profile. Compute $R$ from $\pk$.
+\item Read $K$, reconstruct $X$, and verify $a$ under $V_{A,0}$ at leaf 0. Check $\linkf_A(z_A[1])=z_A[0]$ using the endpoint in $\pk$. If both checks pass, adopt $D_C$ as the descriptor authorized at root position 0.
+\item Read $B_1$ and reconstruct $Y_1$ with the reader's $c,M_1$. Verify $u_1$ under $V_{C,0}$ at leaf 1 using the key from $D_C$. Check $\linkf_C(\linkf_C(z_C[2]))=z_C[0]$ against the endpoint in $D_C$. Require end of input. On success the authenticated address is $(0,1)$. Any failed check rejects.
+\end{enumerate}
+
+\term{One-time accounting} Count a use each time the signer invokes XMSS at a leaf. Across both documents the full sequence is
+\[
+ (A,0)\ \text{for }K,\qquad (C,0)\ \text{for }B_0,\qquad (C,1)\ \text{for }B_1.
+\]
+Each pair occurs once. Leaf 0's authentication path can reveal leaf 1's public hash. Signing at leaf 1 still requires its own private chain starts. The signer saves $K$ so it can send those bytes again while keeping $(A,0)$ spent, including after recovery.
+
+\term{Why a different document needs a new signature} An observer can copy $K$ and the child's disclosure. Changing the document changes the signed input. Consider a single WOTS+ signature at the same leaf. For a concrete example, let one digest digit be 6 and the other 127 digits all be 15. WOTS+ signs these digits and a checksum equal to the sum of $15$ minus each digit. Here the checksum is 9. Changing 6 to 7 lets the observer advance the digest chain from $v_6$ to $v_7$. The new checksum is 8. Write $w_k$ for the value after $k$ steps on its separate chain. The observer has $w_9$ and needs its preimage $w_8$. In general, any different digest either lowers a message digit or, if all digits stay the same or increase, lowers the checksum and hence at least one checksum digit. Forward hashing alone cannot supply the earlier value. This reasoning assumes one signing use per leaf and the usual hash security assumptions. \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-3.1.5}{RFC 8391, \S3.1.5}.
+
+\term{When the root signs again} After 2,048 documents in the first child, the next child needs a certificate signed with $s_{A,1}$. Its own document counter starts at 0.
+
+\reffoot{The two-document trace was checked with the Cylor executable model. After the one-byte profile, each signature carried the same 9,488-byte certificate and its own 9,160-byte document record. Both verified in reverse arrival order. The allocation and recovery contract is specified in \href{https://github.com/vaein-online/cylor/blob/main/cylor-xmss-spec.md}{Cylor v3, \S6}.}
+\end{document}

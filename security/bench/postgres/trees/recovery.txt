@@ -1,0 +1,184 @@
+test_activation (test_postgres_trees.ParallelRecovery.test_activation) ...
+test_activation profile=0x10
+  commit reserved enter xmss(0) returned before-commit [held before-commit]
+  next 1
+  SIGKILL -> no reply
+  commit
+  recovered generation=1 head=0 old owner refused
+  next 1
+  commit reserved enter xmss(1) returned commit activated [held activated]
+  next 2 0
+  SIGKILL -> no reply
+  commit
+  recovered generation=2 head=0 old owner refused
+  commit reserved enter xmss(1/0) returned commit deliver
+  stored k=0 ordinal=512 delivered
+  next 2 1
+  retry k=0 exact package and skip, conflict refused, no write or XMSS
+ok
+test_behind (test_postgres_trees.ParallelRecovery.test_behind) ...
+test_behind profile=0x00
+  commit
+  commit reserved enter xmss(0) returned commit deliver
+  stored k=0 ordinal=0 delivered
+  commit
+  reader count=1 version=1 prefix=1 gaps=-
+  online backup generation,version=(0, 4)
+  commit reserved enter xmss(1) returned commit deliver
+  stored k=1 ordinal=1 delivered
+  commit
+  reader count=2 version=2 prefix=2 gaps=-
+  restored generation,version=(0, 4) mark=(0, 7)
+  next 1
+  database behind mark -> stopped with publisher and reader at 1
+  commit
+  latest withheld -> stopped, retired, restarted retired, no XMSS
+ok
+test_client (test_postgres_trees.ParallelRecovery.test_client) ...
+test_client profile=0x00
+  commit
+  commit reserved enter xmss(0) returned commit deliver
+  stored k=0 ordinal=0 delivered
+  commit
+  reader count=1 version=1 prefix=1 gaps=-
+  commit reserved enter xmss(1) returned commit deliver
+  stored k=1 ordinal=1 delivered
+  commit reserved enter xmss(2) returned commit deliver
+  stored k=2 ordinal=2 delivered
+  commit
+  reader count=3 version=2 prefix=1 gaps=1:2
+  old client -> stored package, old record stale, checkpoint advanced
+  commit reserved enter xmss(3) returned commit deliver
+  stored k=3 ordinal=3 delivered
+  commit [held after-commit]
+  SIGKILL -> no reply
+  commit
+  recovered generation=1 head=4 old owner refused
+  reader count=4 version=3 prefix=1 gaps=1:2
+  retry k=1 exact package and skip, conflict refused, no write or XMSS
+  next 4
+ok
+test_in_flight (test_postgres_trees.ParallelRecovery.test_in_flight) ...
+test_in_flight profile=0x11
+  four threads consumed CPU during child build, process stopped
+  next 0
+  SIGKILL -> no reply
+  commit
+  recovered generation=1 head=0 old owner refused
+  next 0
+  four threads consumed CPU during child build, process stopped
+  next 0
+  replaced generation 1 -> halted, no stale commit, head=0
+  commit
+  recovered generation=3 head=0 old owner refused
+  next 0
+  commit reserved [held reserved]
+  SIGKILL -> no reply
+  commit
+  recovered generation=4 head=0 old owner refused
+  next 1
+  commit reserved enter xmss(1) returned [held returned]
+  replaced generation 4 -> halted, no stale commit, head=0
+  commit
+  recovered generation=6 head=0 old owner refused
+  next 2
+  commit reserved enter xmss(2) returned commit activated [held activated]
+  next 3 0
+  commit reserved enter xmss(2/0) returned commit deliver
+  stored k=0 ordinal=2048 delivered
+  commit reserved enter xmss(2/1) returned [held returned]
+  replaced generation 6 -> halted, no stale commit, head=1
+  commit
+  recovered generation=8 head=1 old owner refused
+  next 3 2
+  commit reserved enter xmss(2/2) returned commit deliver
+  stored k=1 ordinal=2050 delivered
+  next 3 3
+  retry k=0 exact package and skip, conflict refused, no write or XMSS
+  retry k=1 exact package and skip, conflict refused, no write or XMSS
+ok
+test_ownership (test_postgres_trees.ParallelRecovery.test_ownership) ...
+test_ownership profile=0x00
+  commit reserved [held reserved]
+  next 1
+  injected generation change -> halted before XMSS
+  commit
+  recovered generation=2 head=0 old owner refused
+  commit reserved enter [held enter]
+  duplicate locked out, clone stopped, signer-fenced withheld after primary crash
+  SIGKILL -> no reply
+  commit
+  recovered generation=3 head=0 old owner refused
+  next 2
+  commit reserved enter xmss(2) returned
+  next 3
+  commit [held after-commit]
+  commit reserved enter xmss(3) returned
+  handoff to owner 2 generation 4, queued old owner refused
+ok
+test_publication (test_postgres_trees.ParallelRecovery.test_publication) ...
+test_publication profile=0x00
+  commit [held after-commit]
+  reservation answer dropped -> halted
+  next 1
+  commit
+  recovered generation=1 head=0 old owner refused
+  commit reserved enter xmss(1) returned before-commit [held before-commit]
+  primary crash before append commit -> halted, WAL recovery
+  next 2
+  commit
+  recovered generation=2 head=0 old owner refused
+  commit reserved enter xmss(2) returned commit [held after-commit]
+  append answer dropped -> halted
+  stored k=0 ordinal=2 no delivery
+  commit
+  recovered generation=3 head=1 old owner refused
+  retry k=0 exact package and skip, conflict refused, no write or XMSS
+  commit reserved enter xmss(3) returned commit deliver [held deliver]
+  stored k=1 ordinal=3 no delivery
+  SIGKILL -> no reply
+  commit
+  recovered generation=4 head=2 old owner refused
+  retry k=1 exact package and skip, conflict refused, no write or XMSS
+  commit reserved enter [held enter]
+  xmss(4) returned commit deliver
+  queued duplicate exact, competing document refused
+  stored k=2 ordinal=4 delivered
+  next 5
+  retry k=0 exact package and skip, conflict refused, no write or XMSS
+ok
+test_unknown (test_postgres_trees.ParallelRecovery.test_unknown) ...
+test_unknown profile=0x00
+  online backup generation,version=(0, 0)
+  commit [held after-commit]
+  next 1
+  SIGKILL -> no reply
+  restored generation,version=(0, 0) mark=(0, 0)
+  next 0
+  commit
+  latest withheld -> stopped, retired, restarted retired, no XMSS
+ok
+test_ownership (test_postgres_recovery.Recovery.test_ownership) ...
+test_ownership profile=0x00
+  commit reserved [held reserved]
+  next 1
+  injected generation change -> halted before XMSS
+  commit
+  recovered generation=2 head=0 old owner refused
+  commit reserved enter [held enter]
+  duplicate locked out, clone stopped, signer-fenced withheld after primary crash
+  SIGKILL -> no reply
+  commit
+  recovered generation=3 head=0 old owner refused
+  next 2
+  commit reserved enter xmss(2) returned
+  next 3
+  commit [held after-commit]
+  commit reserved enter xmss(3) returned
+  handoff to owner 2 generation 4, queued old owner refused
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 75.544s
+
+OK

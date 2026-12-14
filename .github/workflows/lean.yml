@@ -1,0 +1,89 @@
+name: Lean proofs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Two jobs side by side, each with its own time limit. The native job
+  # builds the part of the proof library that it needs.
+  check:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: lean
+            name: Check the proofs and exercise the rejection cases
+          - target: crypto
+            name: Check the native OpenSSL adapter and v3 derivations
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: security/lean
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: ${{ matrix.name }}
+        run: make -C security ${{ matrix.target }}
+
+  symbolic:
+    name: Check public disclosures and history bridges with Verifpal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.98.0 --profile minimal --no-self-update
+      - run: make -C security symbolic
+        env:
+          RUSTUP_TOOLCHAIN: 1.98.0
+
+  postgres:
+    name: Check the signing service on PostgreSQL 17
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install PostgreSQL 17 and libpq headers
+        run: |
+          # Pin the PGDG key and suite. Ubuntu 24.04 ships PostgreSQL 16.
+          curl -fsSL --retry 3 https://www.postgresql.org/media/keys/ACCC4CF8.asc -o "$RUNNER_TEMP/pgdg.asc"
+          echo "0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76  $RUNNER_TEMP/pgdg.asc" | sha256sum -c -
+          sudo install -m 644 "$RUNNER_TEMP/pgdg.asc" /etc/apt/keyrings/pgdg.asc
+          echo 'deb [signed-by=/etc/apt/keyrings/pgdg.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' |
+            sudo tee /etc/apt/sources.list.d/pgdg.list
+          # Leave cluster creation to the test harness.
+          echo 'create_main_cluster = false' | sudo tee -a /etc/postgresql-common/createcluster.conf
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            postgresql-17/noble-pgdg postgresql-client-17/noble-pgdg libpq-dev/noble-pgdg pkg-config
+          /usr/lib/postgresql/17/bin/postgres --version
+          pkg-config --modversion libpq
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: security/lean
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      # Lake builds three local packages. Cache only their build output.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            security/lean/.lake/build
+            security/lean/crypto/.lake/build
+            security/lean/postgres/.lake/build
+          key: postgres-ubuntu-24.04-${{ hashFiles('security/lean/**') }}
+      - run: make -C security postgres

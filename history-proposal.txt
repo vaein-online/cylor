@@ -1,0 +1,272 @@
+# Linking signed documents in Cylor XMSS
+
+**Research results and proposed extension to v3 · 12 December 2026**
+
+Keep Cylor’s reverse disclosure chains and add one forward hash chain per root and application context over completed, signed documents. A reader who keeps a trusted checkpoint can then verify that a document directly follows the last one they accepted, even across XMSS keys and slots. The reader can also step over documents they were not given, at 76 bytes each. A reader with only the latest document can still authenticate it offline. **The latest signature alone cannot establish a complete history.**
+
+```text
+A reader has accepted records 0 to 3. Each line is a separate case.
+
+next arrival                               outcome    meaning
+record 4                                   linked     direct successor
+record 6                                   gap        records 4 and 5 are missing
+record 6 with 152 bytes about 4 and 5      linked     4 and 5 are counted but not read
+record 2                                   stale      already passed
+a record 4 that follows another record 3   conflict   the signer signed two histories
+```
+
+The prototype uses the existing [v3 signed context](cylor-xmss-spec.md#5-signing-and-offline-verification). It adds 112 bytes to the detached package and leaves the public key, XMSS operations, and v3 signature format unchanged. This is a candidate for a future revision. The published v3 specification and implementation remain unchanged.
+
+## Why add a second chain?
+
+In a slot at address `P`, the disclosures at adjacent positions satisfy `Link(P, r[i+1]) = r[i]`. The seed and slot determine every disclosure before the signer sees a document. At a given position, signing an invoice or a letter reveals the same disclosure. The XMSS signatures differ, but the next disclosure is identical in either history.
+
+The proposed forward chain includes the document. If the first document changes, the commitment that the second document signs also changes, assuming collision resistance. A verifier can check that relationship against a saved commitment.
+
+A signed counter alone would already let a reader notice a lost, replayed, or reordered record when the signer is honest. The chain adds two things. A signer who shows two readers different versions of record `k` can never again show them a common later record. And one 64-byte commitment fixes everything before it.
+
+| Property | Cylor v3 | With the proposed extension |
+|---|---|---|
+| Authenticate one document and its position offline | Yes | Yes |
+| Derive an earlier disclosure within the same slot | Yes | Yes |
+| Commit to the preceding signed record | No | Yes |
+| Check direct succession against a trusted checkpoint | No | Yes |
+| Count and order records the reader was not given | No | Yes |
+| Establish the complete history from the last signature alone | No | No |
+| Prevent a dishonest signer from presenting two histories | No | No, but readers who compare checkpoints detect it |
+| Show everything the root signed | No | No |
+
+## Construction
+
+Use one ordered history per trusted root and application context. Let `a[k]` be the full physical address returned by v3 verification and `k` the zero-based number of the committed document. A crash can consume an XMSS position without producing a committed document, so addresses must strictly increase while document numbers advance by exactly one.
+
+Use `H = SHA3-512` and the [v3 framing and path encodings](cylor-xmss-spec.md#3-canonical-encodings-and-primitives). Labels are literal ASCII. `U384(k)` is a 48-byte unsigned big-endian integer, sufficient for every document index up to the largest v3 profile’s `2^384 − 1`. The application supplies the expected context `app` and the exact document bytes `M[k]`.
+
+```text
+R      = H(F("root", PK))
+C[0]   = H(F("history-init-v1", R, app))
+
+X[k]   = F("history-message-v1", app, U384(k), C[k])
+sig[k] = CylorV3.Sign(X[k], M[k])
+E[k]   = H(F("history-document-v1", M[k]))
+C[k+1] = H(F("history-step-v1", R, path(a[k]), X[k], E[k]))
+
+package[k] = U384(k) || C[k] || sig[k]
+skip[k]    = path(a[k]) || E[k]
+```
+
+The current signature authenticates `C[k]` through its context. The signer advances to `C[k+1]` only after that signature is complete. The next record authenticates the new value.
+
+The step hash covers the address, the signed context, and a digest of the document. It leaves out the signature bytes for two reasons. A reader can step over record `k` with `skip[k]` in place of the 28,249-byte package and the document. And continuity does not depend on signature bytes being impossible to re-make, which is [unproven for RFC 8391 XMSS](security/README.md#conditions-and-open-ends).
+
+`skip[k]` occupies `4d + 64` bytes, 76 for three levels. Anyone may serve it. It needs no protection, because a wrong value fails the comparison in verification step 4.
+
+### Verification
+
+Each check returns one outcome. Only `linked` advances the checkpoint.
+
+1. Require the exact package length for the trusted profile. Read the 48-byte index and 64-byte commitment, then pass the remaining signature bytes, reconstructed `X[k]`, document, and trusted key to the v3 verifier. Return `invalid` on a failed verification or an incorrect genesis commitment at `k = 0`.
+2. **Without a checkpoint**, record 0 is `linked` to genesis. A later record is `authentic`. Its document, address, index, and claimed predecessor are authenticated, and continuity before it is unknown. The reader may adopt `(k+1, C[k+1], a[k])` as its checkpoint and check continuity from there on.
+3. **With a checkpoint** `(n, C, a')` for the same root and context, compare the index first.
+
+   | Case | Outcome | Meaning |
+   |---|---|---|
+   | `k < n` | `stale` | The reader is already past this index. |
+   | `k > n` | `gap` | Records `n` to `k−1` are missing. Continue at step 4 once their `skip` values are available. |
+   | `k = n`, and `C[k] ≠ C` or `a[k] ≤ a'` | `conflict` | The signer signed two histories or allocated out of order. |
+   | `k = n`, `C[k] = C`, and `a[k] > a'` | `linked` | The record is the direct successor. |
+
+4. **Stepping over records.** For each `j` from `n` to `k−1`, read `a[j]` and `E[j]` from `skip[j]`, rebuild `X[j]` from the running commitment, and apply the step. Require the result to equal the signed `C[k]`. A mismatch stays `gap`, because `skip` values are untrusted and a mismatch does not show who is at fault. If the commitments match, require every address, including `a[k]`, to be above the one before it. Otherwise the outcome is `conflict`. The signature on record `k` vouches for the records stepped over. Their own signatures are not checked.
+5. On `linked`, save `(k+1, C[k+1], a[k])` for that root and context under rollback protection, and keep the accepted package and document. On any other outcome, leave the checkpoint unchanged. After the last usable index, record exhaustion without wrapping the counter.
+
+For example, a reader that just accepted record 5 at `(0,1,0)` can accept record 6 at `(0,1,2)` if its commitment matches. The physical gap is allowed. A reader whose last record is 3 gets `gap` for record 6, and `linked` once it has `skip[4]` and `skip[5]`.
+
+A `conflict` is evidence. The last accepted package, the conflicting package, and their two documents show any holder of the root key that the signer signed a record that cannot follow one it signed before. Two valid packages with the same index and different documents show the same thing.
+
+The check cannot establish why a physical position was skipped. A skipped position may carry a signed document: a plain v3 signature, or a record from another context’s history under the same root. A history orders its own records. It does not show what else the root signed.
+
+### Signer state and recovery
+
+Preserve [v3’s reservation rules](cylor-xmss-spec.md#6-state-rollover-and-failures). Keep one history state `(k, C[k])` per context. Serialize allocation and history updates under the same exclusive ownership. Reserve the physical position durably before invoking XMSS. Before releasing a package, atomically persist the new history state and a recoverable copy of the completed package under rollback protection.
+
+Release at most one document per `X[k]`. If the reservation survived a crash but the history update did not commit, abandon that position and retain the preceding history state. The abandoned signature must never leave the signer. Together with the record later released at the same index, it would be a second history. If the update committed, recover the stored package for retransmission. Stop signing when the authoritative state cannot be established. Never sign a plain v3 document under a context of the form `X[k]`. The prototype exercises gaps using explicit addresses and does not implement crash recovery. See [RFC 10033 §4](https://www.rfc-editor.org/rfc/rfc10033.html#section-4).
+
+Keep `skip[k]` for every record for as long as readers may need to catch up.
+
+## Cost and measured results
+
+For profile `0x22` with three levels of 2,048 positions, the additional fields cost `48 + 64 = 112` bytes. The application context and document remain external.
+
+| Size | v3 | Proposed package |
+|---|---:|---:|
+| Public key | 397 bytes | 397 bytes |
+| Detached package | 28,137 bytes | 28,249 bytes |
+| Increase | — | 0.40% |
+| Stepping over one record | — | 76 bytes |
+
+Advancing the checkpoint costs one SHA3-512 digest over the document and one over a frame of 407 bytes plus the length of `app`. No additional XMSS signature is needed.
+
+I ran the following checks against the [Python model](security/model/cylor.py) using a public test seed, seven chained documents, and six further signatures for the fault cases.
+
+| Check | Observed result |
+|---|---|
+| Verify the seven records from genesis | All seven `linked` |
+| Move from leaf 1,023 to leaf 0 under the next XMSS key | `linked`, and one hash linked the bottom disclosures |
+| Move from `(0,0,2047)` to `(0,1,0)` | `linked`, and one hash linked the parent disclosures |
+| Skip a physical position while keeping consecutive document numbers | `linked` |
+| Sign a plain v3 document at the skipped position | Verified as v3, outside the history |
+| Start at record 3 without a checkpoint | `authentic`, then record 4 `linked` from the adopted checkpoint |
+| Receive record 6 after record 3 | `gap` |
+| The same with `skip[4]` and `skip[5]`, 152 bytes | `linked`, with the same checkpoint as reading every record |
+| The same with one `skip` value missing or altered | `gap` |
+| Replay record 2 | `stale` |
+| Sign a second record 3 and a record 4 that follows it | Each history `linked` on its own. A direct successor from the other history gave `conflict`. Stepping over records toward the other history gave `gap`. |
+| Sign record 7 at a lower address with the correct commitment | `conflict`, also when a later record steps over it |
+| Sign record 0 with a wrong genesis commitment | `invalid` |
+| Alter the packaged commitment, index, or document, or append one byte | `invalid` |
+
+## Security and prior work
+
+Against anyone but the signer, direct succession needs no assumption beyond v3 authenticity. A record accepted after checkpoint `(k, C[k])` carries a valid signature under context `X[k]`. The framing gives each index and commitment its own context, and the signer releases one document per context. The existing [Lean theorem](security/lean/Cylor/Unforgeable.lean#L125) proves v3 message authenticity. The step from there to direct succession is argued here and not yet machine-checked. Stepping over records also relies on second-preimage resistance of [SHA3-512](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf), because `skip` values are untrusted.
+
+Collision resistance of SHA3-512 against quantum adversaries matters only against the signer, who could otherwise prepare two histories with one commitment. A proof of that property and a concrete quantum security bound for this extension remain open. Authentication still relies on XMSS and one-time use of its leaves. NIST SP 800-208 [§5, footnote 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=25) excludes the RFC 8391 SHA-512 parameter sets used by v3.
+
+A signer can present competing histories, and a reader can miss a truncated suffix without a more recent trusted checkpoint. The chain limits the first to what [SUNDR](https://www.scs.stanford.edu/~dm/home/papers/li:sundr.pdf) calls fork consistency, with the signer in the place of SUNDR’s untrusted server. Readers shown different versions of a record can never be shown a common later record, and they detect the split when they compare checkpoints. For independent auditing, an append-only Merkle log can supply [consistency proofs between checkpoints](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.4). Comparing checkpoints across independent witnesses helps detect conflicting views. Auditing the signatures in the log remains a separate task. The history supplies neither trusted timestamps nor proof of delivery.
+
+Each `skip` value reveals a digest of its document. A reader who can guess a document can confirm the guess. Include a random value in the document where that matters.
+
+**Novelty assessment — partly.** [HSS](https://www.rfc-editor.org/rfc/rfc8554.html#section-6) and [XMSS multi-tree](https://www.rfc-editor.org/rfc/rfc8391.html#section-4.2) established hierarchical signing. [Buldas, Laanoja and Truu (2014)](https://eprint.iacr.org/2014/689) described a hierarchy of hash sequences using time-stamping. The potentially distinctive feature of Cylor v3 is how it authenticates an independent disclosure chain at every level with XMSS. The review found no exact match for that combination, but did not establish priority. Forward hash chaining is an established technique. [Secure Scuttlebutt feeds](https://ssbc.github.io/scuttlebutt-protocol-guide/#message-format), for example, put a sequence number and the ID of the previous message in every message.
+
+## Reproduce the checks
+
+Run this block from the repository root on a Unix system with Python 3 and the `fork` multiprocessing method. Leave Python assertions enabled. The example uses `sign_at` to reach boundary positions directly. The public seed is for this test only.
+
+```sh
+python3 -B - <<'PY'
+import multiprocessing
+import sys
+
+multiprocessing.set_start_method("fork")
+sys.path.insert(0, "security/model")
+from cylor import F, Signer, link_fn, path, sha3_512 as H, sha512, sizes, verify
+
+profile = 0x22
+app = b"history demonstration"
+signer = Signer(sha512(b"Cylor independent history public example 1"), profile)
+pk = signer.PK
+R = H(F(b"root", pk))
+genesis = H(F(b"history-init-v1", R, app))
+_, sig_size, desc_size, xmss_size = sizes(profile)
+assert (len(pk), sig_size, sig_size + 112) == (397, 28137, 28249)
+
+def digest(message):
+    return H(F(b"history-document-v1", message))
+
+def context(k, commitment):
+    return F(b"history-message-v1", app, k.to_bytes(48, "big"), commitment)
+
+def step(address, x, e):
+    return H(F(b"history-step-v1", R, path(address), x, e))
+
+def check(message, package, checkpoint=None, skipped=()):
+    if len(package) != 112 + sig_size:
+        return "invalid", None
+    k, c, sig = int.from_bytes(package[:48], "big"), package[48:112], package[112:]
+    x = context(k, c)
+    a = verify(pk, x, message, sig)
+    if a is None or (k == 0 and c != genesis):
+        return "invalid", None
+    after = (k + 1, step(a, x, digest(message)), a)
+    if checkpoint is None:
+        return ("linked" if k == 0 else "authentic"), after
+    n, head, previous = checkpoint
+    if k < n:
+        return "stale", None
+    if k - n != len(skipped):
+        return "gap", None
+    trail = [previous]
+    for address, e in skipped:
+        head = step(address, context(n, head), e)
+        n, trail = n + 1, trail + [address]
+    if c != head:
+        return ("gap" if skipped else "conflict"), None
+    if any(low >= high for low, high in zip(trail, trail[1:] + [a])):
+        return "conflict", None
+    return "linked", after
+
+def make(k, commitment, address, message):
+    sig = signer.sign_at(address, context(k, commitment), message)
+    return message, k.to_bytes(48, "big") + commitment + sig
+
+addresses = [(0, 0, 0), (0, 0, 1), (0, 0, 1023), (0, 0, 1024),
+             (0, 0, 2047), (0, 1, 0), (0, 1, 2)]
+rows, states = [], [(0, genesis, ())]
+for k, address in enumerate(addresses):
+    row = make(k, states[-1][1], address, f"record {k}".encode())
+    result, state = check(*row, states[-1])
+    assert result == "linked" and state[2] == address
+    rows.append(row)
+    states.append(state)
+
+def disclosure(row, level):
+    offset = 112 + 1 + level * (68 + desc_size + xmss_size) + 4
+    return rows[row][1][offset:offset + 64]
+
+# Block and slot boundaries: one hash links the disclosures.
+assert link_fn(signer.cfg, signer.N, (0, 0))(disclosure(3, 2)) == disclosure(2, 2)
+assert link_fn(signer.cfg, signer.N, (0,))(disclosure(5, 1)) == disclosure(4, 1)
+
+# A reader that starts late adopts the checkpoint from its first record.
+assert check(*rows[3]) == ("authentic", states[4])
+assert check(*rows[4], check(*rows[3])[1]) == ("linked", states[5])
+
+# Missing and old records.
+skip = [(addresses[k], digest(rows[k][0])) for k in range(7)]
+assert len(path(skip[4][0]) + skip[4][1]) == 76
+assert check(*rows[6], states[4])[0] == "gap"
+assert check(*rows[6], states[4], skip[4:6]) == ("linked", states[7])
+assert check(*rows[6], states[4], skip[5:6])[0] == "gap"
+assert check(*rows[6], states[4], [skip[4], (skip[5][0], skip[4][1])])[0] == "gap"
+assert check(*rows[2], states[4])[0] == "stale"
+
+# Two histories: a second record 3, then a record 4 built on it.
+other3 = make(3, states[3][1], (0, 0, 1025), b"record 3, other version")
+result, forked = check(*other3, states[3])
+assert result == "linked" and forked[1] != states[4][1]
+other4 = make(4, forked[1], (0, 0, 1026), b"record 4, other history")
+assert check(*other4, forked)[0] == "linked"
+assert check(*other4, states[4])[0] == "conflict"
+assert check(*rows[4], forked)[0] == "conflict"
+assert check(*rows[6], forked, skip[4:6])[0] == "gap"
+
+# Address at or below the previous one, with the right index and commitment.
+lower = make(7, states[7][1], (0, 0, 5), b"record 7 at a lower address")
+assert check(*lower, states[7])[0] == "conflict"
+after_lower = check(*lower)[1]
+next8 = make(8, after_lower[1], (0, 1, 3), b"record 8 after the lower address")
+assert check(*next8, states[7], [((0, 0, 5), digest(lower[0]))])[0] == "conflict"
+
+# A signed record 0 with a wrong genesis commitment.
+assert check(*make(0, bytes(64), (0, 0, 3), b"wrong genesis"))[0] == "invalid"
+
+# A plain v3 signature at the position the history skipped.
+plain = signer.sign_at((0, 1, 1), app, b"not in the history")
+assert verify(pk, app, b"not in the history", plain) == (0, 1, 1)
+
+# Altered packages.
+m, p = rows[6]
+assert check(m, p[:48] + genesis + p[112:])[0] == "invalid"
+assert check(m, (5).to_bytes(48, "big") + p[48:])[0] == "invalid"
+assert check(m + b"!", p)[0] == "invalid"
+assert check(m, p + b"!")[0] == "invalid"
+print("PASS", len(rows), "records")
+print("C7", states[7][1].hex())
+PY
+```
+
+Expected output
+
+```text
+PASS 7 records
+C7 ad8bc92434e76279c48ae6ed883db9d96632756fc0434cba3ed757132ddd1c372778ac4596e75a32d82944d25ce8bf890fc00f6381747a5974596926c58f9c3c
+```

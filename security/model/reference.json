@@ -1,0 +1,17 @@
+{
+  "seed": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+  "context": "00ff",
+  "documents": ["6669727374", "", "ff006c617374"],
+  "full": [
+    [0, false, "f", "linked"],
+    [1, false, "f", "linked"],
+    [2, false, "f", "linked"]
+  ],
+  "gap": [
+    [0, false, "f", "linked"],
+    [2, false, "-", "gap"],
+    [2, true, "f", "incomplete"],
+    [2, true, "-", "bridged"]
+  ],
+  "head": "2c68e5666b704c50bc21f20534263f0ca62f0241cc459aedb96a6501527598fe8abadd6aaf096051438e1f64a44b6d8a71c938e337683b5a99800bc5b9665102"
+}

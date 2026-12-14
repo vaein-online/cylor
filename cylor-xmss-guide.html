@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recursive slot signatures</title>
+<meta name="description" content="Explore Cylor XMSS signatures, reverse disclosure chains and verification with interactive diagrams.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a protocol specification for engineers, read closely
+   IDEA an engineering datasheet for a security-printed instrument: serial-numbered positions, fine-line fans, a guilloché seal
+   PICTURE three slot strips; the chosen position of each fans out into the whole slot below, its disclosure hashing back to z0
+   COLOUR white ground, ink #0d1330, cobalt #1240e0 dominant, magenta #cc0f58 marks disclosures, pale cobalt zones; night #0a0d18
+   TYPE Space Grotesk 600 display, Inter text, JetBrains Mono for bytes
+   LAYOUT cobalt title strip with figures and seal; live tree full width beneath with its controls; ruled sections with text beside drawings; phone stacks title, picture, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d1330,#e6e9f5);--mut:light-dark(#4b5372,#a3abc8);--cob:light-dark(#1240e0,#7b93ff);--band:light-dark(#1240e0,#0f2b9c);--mag:light-dark(#cc0f58,#ff5f98);--zone:light-dark(#eef2ff,#111931);--line:light-dark(#c6cfee,#2b3559);--sec:light-dark(#8d93ab,#69718f);--card:light-dark(#ffffff,#0e1427)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(25px,3vw,32px);margin-bottom:14px}
+h3{font-size:18px;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--cob);text-underline-offset:2px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.88em;overflow-wrap:anywhere}
+small,.sm{font-size:14px;color:var(--mut)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+.z{background:var(--zone)}
+.top{background:var(--band);color:#fff}
+.top a{color:#fff}
+.top .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px;align-items:center}
+.lede{font-size:18px;max-width:64ch;margin:16px 0 10px}
+.meta{font-size:14px;opacity:.85;margin:0}
+#seal{width:210px;height:210px}
+.seal path,.seal circle{fill:none;stroke:#fff;stroke-opacity:.7;stroke-width:.7}
+.figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:14px 24px;border-top:1px solid rgb(255 255 255/.4);padding-top:16px}
+.figs b{display:block;font:600 clamp(25px,3vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;opacity:.88}
+.nav{display:flex;gap:4px 20px;padding:8px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto;white-space:nowrap;font-size:14px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 0}
+.nav a:hover{color:var(--cob)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#zf{height:480px;margin-top:8px}
+svg text{font-family:Inter,sans-serif;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.pan{fill:var(--card);stroke:var(--line)}
+.strip{fill:var(--zone);stroke:var(--line)}
+.used{fill:var(--cob);opacity:.3}
+.sec{fill:url(#hatch)}
+.tk{stroke:var(--line)}
+.blk{stroke:var(--ink);stroke-width:1.6}
+.walk{fill:none;stroke:var(--mag);stroke-width:2.5;stroke-dasharray:6 6;animation:walk .9s linear infinite}
+@keyframes walk{to{stroke-dashoffset:-12}}
+.z0{fill:var(--cob)}
+svg text.z0t{fill:var(--bg);stroke:none;font-weight:600;font-size:13px}
+.cur{fill:var(--mag)}
+.fan{fill:url(#fan);stroke:var(--cob);stroke-opacity:.55}
+svg text.hd{font-weight:600}
+svg text.hm{fill:var(--mag);font-weight:500}
+svg text.fl{fill:var(--cob);font-weight:500}
+.doc{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+svg text.dt2{font-family:"JetBrains Mono",monospace;font-size:13px}
+.hatch-l{stroke:var(--sec);stroke-width:1.6}
+.fan-l{stroke:var(--cob);stroke-opacity:.4}
+.fI{fill:var(--ink)}.fM{fill:var(--mag)}.fC{fill:var(--cob)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mut);margin:4px 0 0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:12px;border-radius:2px;flex:none;border:1px solid var(--line)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1.15fr);gap:20px 36px;margin-top:20px;align-items:start}
+.tuple{font:600 clamp(34px,5vw,52px)/1 "Space Grotesk",sans-serif;white-space:nowrap;letter-spacing:-.02em}
+.ord{font-size:15px;color:var(--mut);margin:8px 0 14px}
+.ord b{color:var(--ink);font-weight:600;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--cob);background:var(--bg);color:var(--cob);cursor:pointer}
+button:hover{background:var(--zone)}
+button.pri{background:var(--cob);color:var(--bg)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.chips{margin-top:14px}
+.chips button{font:500 14px "JetBrains Mono",monospace;border-color:var(--line);color:var(--ink);padding:0 12px}
+.sl label{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;font-size:15px}
+.sl output{font:500 15px "JetBrains Mono",monospace;text-align:right;min-width:4ch}
+.sl input{grid-column:1/-1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;background:transparent;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--cob),var(--cob)) 0/var(--p) 100% no-repeat,var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--bg);border:4px solid var(--mag)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:var(--cob)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--mag)}
+.facts{margin:0;display:grid;gap:12px}
+.facts dt{font-size:14px;color:var(--mut)}
+.facts dd{margin:0;font-size:16px}
+.facts dd b{font:600 22px "Space Grotesk",sans-serif;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;align-items:start}
+.two.r{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:70ch}
+.scroll{overflow-x:auto}
+.dg{display:block;width:100%;height:auto}
+.dg text{font-size:15px}
+.dg .s{font-family:"JetBrains Mono",monospace;font-size:13px}
+.dg .t{font-weight:600}
+.pub{fill:var(--card);stroke:var(--cob);stroke-width:1.6}
+.prv{fill:var(--card);stroke:var(--sec);stroke-width:1.6;stroke-dasharray:5 4}
+.ar{fill:none;stroke:var(--ink);stroke-width:1.4}
+.arM{fill:none;stroke:var(--mag);stroke-width:2.2}
+.arD{fill:none;stroke:var(--cob);stroke-width:1.4;stroke-dasharray:4 4}
+.lk{fill:none;stroke-width:10}
+.lk.p{stroke:var(--cob)}.lk.d{stroke:var(--mag)}.lk.s{stroke:var(--sec);opacity:.6}
+.eg.p{fill:var(--cob)}.eg.d{fill:var(--mag)}.eg.s{fill:var(--sec);opacity:.6}
+.zn{fill:var(--zone)}
+.znM{fill:color-mix(in srgb,var(--mag) 14%,var(--bg))}
+.tri{fill:var(--card);stroke:var(--cob);stroke-width:1.5}
+.lv{stroke:var(--line)}
+svg text.mg{fill:var(--mag)}
+.z svg text{stroke:var(--zone)}
+svg text.nh{stroke:none}
+svg text.mu{fill:var(--mut)}
+svg text.cb{fill:var(--cob)}
+.sig3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.sigc{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;display:grid;gap:8px}
+.sigc h3{font:500 22px "JetBrains Mono",monospace;letter-spacing:0}
+.rec{border-radius:6px;padding:10px 12px;font-size:15px;min-height:104px}
+.rec i{font-style:normal;display:block;font-size:13px;color:var(--mut);margin-bottom:2px}
+.rec em{font-style:normal;font:600 13px Inter,sans-serif;display:inline-block;border-radius:4px;padding:1px 7px;margin-top:6px}
+.same{background:color-mix(in srgb,var(--cob) 12%,var(--bg))}
+.same em{background:var(--cob);color:var(--bg)}
+.link{background:color-mix(in srgb,var(--mag) 11%,var(--bg))}
+.link em{background:var(--mag);color:var(--bg)}
+.new{border:1.5px solid var(--ink)}
+.new em{border:1.5px solid var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.k{font-weight:600;width:28%}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.code{border:1px solid var(--line);border-radius:8px;margin:14px 0;background:var(--zone);overflow:hidden}
+.code header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.code button{min-height:44px;font-size:14px;border-color:var(--line);color:var(--ink);background:var(--bg)}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.6}
+.tape{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0 4px}
+.tape span{display:grid;padding:6px 9px;border-radius:4px;font:500 13px "JetBrains Mono",monospace;line-height:1.35;white-space:nowrap}
+.tape small{font:400 12.5px Inter,sans-serif;color:inherit;opacity:.8}
+.tape .ln{background:var(--cob);color:var(--bg)}
+.tape .pl{background:var(--card);border:1px solid var(--line)}
+.bytes{display:flex;gap:2px;height:40px;border-radius:6px;overflow:hidden;margin:8px 0}
+.bytes span{flex:var(--w) 1 0;min-width:5px;display:flex;align-items:center;padding:0 8px;font-size:13px;white-space:nowrap;overflow:hidden}
+.bC{background:var(--cob);color:var(--bg)}
+.bM{background:var(--mag);color:var(--bg)}
+.bT{background:color-mix(in srgb,var(--cob) 24%,var(--bg))}
+.bI{background:var(--ink);color:var(--bg)}
+.bS{background:color-mix(in srgb,var(--sec) 45%,var(--bg))}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;margin:0 0 18px;padding:0;list-style:none;color:var(--mut)}
+.key b{color:var(--ink);font-weight:600}
+.bh{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:16px}
+.bh span{font-weight:500;color:var(--mut);white-space:nowrap}
+.route{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
+.route li{position:relative;padding:0 0 18px 46px}
+.route li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--cob);color:var(--bg);display:grid;place-items:center;font:600 15px "Space Grotesk",sans-serif}
+.route li::after{content:"";position:absolute;left:14px;top:32px;bottom:4px;width:2px;background:var(--line)}
+.route li:last-child::after{display:none}
+.route li.hot::before{background:var(--mag)}
+.api{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.api ul{margin:6px 0 0;padding-left:20px}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px 20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.objs{margin:0;display:grid;gap:12px}
+.objs dt{font-weight:600;display:flex;align-items:center;gap:8px}
+.objs dd{margin:0;font-size:15.5px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+.dot.p{border:2px solid var(--cob)}
+.dot.s{border:2px dashed var(--sec)}
+.meter{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:15px;margin:14px 0}
+.meter div{height:14px;border-radius:3px;background:var(--cob)}
+.meter b{white-space:nowrap;font-weight:600}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 40px;align-items:start}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:12px}
+.calc input[type=text],.calc select{font:16px "JetBrains Mono",monospace;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 20px;margin-bottom:14px}
+.out div{border-top:2px solid var(--line);padding-top:6px}
+.out span{display:block;font-size:14px;color:var(--mut)}
+.out b{font:600 22px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.err{color:var(--mag);font-weight:500;min-height:1.6em;margin:0}
+.hex{font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+footer.band{background:var(--band);color:#fff;font-size:14px}
+footer p{margin:0;max-width:none}
+.pubz{fill:var(--zone);stroke:var(--cob);stroke-width:1.6}
+.tgt{fill:var(--cob)}
+svg text.on{fill:var(--bg);stroke:none}
+svg text.eq{font:600 24px "Space Grotesk",sans-serif}
+.pm{fill:color-mix(in srgb,var(--mag) 14%,var(--zone));stroke:var(--mag);stroke-width:1.4}
+.arP{fill:none;stroke:var(--mag);stroke-width:1.4}
+.arC{fill:none;stroke:var(--cob);stroke-width:1.6}
+.ch{fill:var(--zone);stroke:var(--cob);stroke-width:2}
+.secl{stroke:var(--sec);opacity:.8}
+.verl{stroke:var(--cob)}
+.fanl{stroke:var(--cob);stroke-opacity:.22}
+.topn{fill:var(--bg);stroke:var(--cob);stroke-width:1.5}
+.xsq{fill:url(#hatch);stroke:var(--sec)}
+.selc{fill:color-mix(in srgb,var(--mag) 10%,var(--bg))}
+.pn{fill:var(--bg);stroke:var(--cob);stroke-width:3}
+.nd{fill:var(--zone);stroke:var(--line)}
+.pe{stroke:var(--cob);stroke-width:3}
+.ed{stroke:var(--line);stroke-width:1.2}
+#of{height:480px}
+#mf{height:400px}
+#of svg,#mf svg{cursor:pointer}
+.hcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.hc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.hc h3{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.hc h3 span{font:500 14px "JetBrains Mono",monospace;color:var(--mut);letter-spacing:0}
+.hc p{margin:6px 0 0;font-size:14.5px;color:var(--mut)}
+.tape .cn{background:var(--ink);color:var(--bg)}
+.tape .id{background:color-mix(in srgb,var(--cob) 22%,var(--bg))}
+.tape .sg{background:var(--mag);color:var(--bg)}
+.tape .sc{background:var(--bg);border:1.5px dashed var(--sec);color:var(--mut)}
+.lab{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.field{font:16px "JetBrains Mono",monospace;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.hexq{font:15px/1.6 "JetBrains Mono",monospace;overflow-wrap:anywhere;margin:4px 0 12px;letter-spacing:.02em}
+.hexq .hl,#osc .hl{background:var(--mag);color:var(--bg);border-radius:2px}
+.det{font-size:15.5px;margin:10px 0 0;min-height:3.2em}
+.tape .pk{background:var(--card);border:1.5px solid var(--cob)}
+.hc.wide{grid-column:1/-1}
+.adrs td,.adrs th{padding:7px 14px 7px 0;white-space:nowrap}
+.adrs td{font:13.5px "JetBrains Mono",monospace}
+.adrs td:first-child{font:600 14px Inter,sans-serif}
+.ltl{stroke:var(--cob);stroke-opacity:.45}
+.ltc{stroke:var(--cob);stroke-opacity:.45;stroke-dasharray:3 3}
+.lth{stroke:var(--cob);stroke-width:2.6}
+.ltn{fill:var(--bg);stroke:var(--cob);stroke-width:1.2}
+@media(max-width:700px){.hcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#of{height:420px}#mf{height:340px}}
+@media(max-width:900px){.two,.two.r,.calc{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctl .facts{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}}
+@media(max-width:700px){#seal{display:none}.top .in{grid-template-columns:minmax(0,1fr)}.sig3,.grid2,.api{grid-template-columns:minmax(0,1fr)}.rec{min-height:0}}
+@media(max-width:600px){#zf{height:440px}.ctl{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:500;color:var(--mut)}.meter{grid-template-columns:minmax(0,1fr) auto}.meter div{grid-column:1/-1;order:3}}
+@media(prefers-reduced-motion:reduce){.walk{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-l" x1="0" y1="0" x2="0" y2="6"/></pattern>
+<pattern id="fan" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)"><line class="fan-l" x1="0" y1="0" x2="0" y2="5"/></pattern>
+<marker id="aI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fI" d="M0,0L10,5L0,10z"/></marker>
+<marker id="aM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="fM" d="M0,0L10,5L0,10z"/></marker>
+<marker id="aC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fC" d="M0,0L10,5L0,10z"/></marker>
+</defs>
+</svg>
+
+<header class="band top">
+ <div class="in">
+  <div>
+   <h1>Recursive slot signatures with hash-chain disclosure</h1>
+   <p class="lede">A slot is one node in the key tree. Its numbered positions open child slots or, at the bottom level, sign messages. A signature discloses one hash-chain value per slot on its path. A verifier can check any message offline from the root public key, context, message and signature.</p>
+   <p class="meta">Version 3 · 512-bit hashes · 11 December 2026. Worked example with three levels of 2,048 positions and XMSS-SHA2_10_512.</p>
+  </div>
+  <svg id="seal" class="seal" viewBox="0 0 240 240" role="img" aria-label="Guilloché seal generated from the test vector's root identifier R"></svg>
+  <div class="figs">
+   <div><b>397 bytes</b><span>root public key</span></div>
+   <div><b>28,137 bytes</b><span>detached signature, at every position</span></div>
+   <div><b>8,589,934,592</b><span>message positions from one root</span></div>
+   <div><b>3 × 2,048</b><span>levels × positions per slot</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+ <a href="#tree">Live tree</a><a href="#example">Two documents</a><a href="#chain">Hash chain</a><a href="#prior">Prior work</a><a href="#keys">Keys and trust</a><a href="#enc">Encodings</a><a href="#sign">Sign and verify</a><a href="#hashes">Hash anatomy</a><a href="#ots">WOTS+ chains</a><a href="#merkle">Merkle path</a><a href="#wire">Wire bytes</a><a href="#state">State</a><a href="#cap">Capacity</a><a href="#sec">Security</a><a href="#vec">Test vector</a>
+</nav>
+
+<section class="band" id="tree">
+ <div class="in">
+  <h2>Each upper position opens a child slot</h2>
+  <ul class="legend">
+   <li><span class="sw" style="background:var(--cob);border-radius:50%"></span>Public endpoint z₀ in the descriptor</li>
+   <li><span class="sw" style="background:var(--mag)"></span>Position used by this signature, its disclosure hashing back to z₀</li>
+   <li><span class="sw" style="background:color-mix(in srgb,var(--cob) 30%,var(--zone))"></span>Positions already spent</li>
+   <li><svg class="sw" width="18" height="12" aria-hidden="true"><rect width="18" height="12" fill="url(#hatch)"/></svg>Not yet revealed</li>
+   <li><span class="sw" style="background:var(--ink);width:3px;border:0"></span>Boundary between the two XMSS keys</li>
+  </ul>
+  <div class="fig" id="zf"><svg id="zs" role="img" aria-label="Three stacked slots of 2,048 positions. The selected root position fans out into the whole middle slot, the selected middle position fans out into the whole bottom slot, and the selected bottom position signs the message."></svg></div>
+  <div class="ctl">
+   <div>
+    <div class="tuple" id="tup">(4, 17, 9)</div>
+    <p class="ord">Message ordinal <b id="ord">0</b> of 8,589,934,592</p>
+    <div class="row"><button class="pri" id="next">Next message</button><button id="rand">Random position</button></div>
+   </div>
+   <div class="sl">
+    <label>Root digit i₀ <output id="o0">4</output><input type="range" id="d0" min="0" max="2047" value="4" aria-label="Root digit"></label>
+    <label>Middle digit i₁ <output id="o1">17</output><input type="range" id="d1" min="0" max="2047" value="17" aria-label="Middle digit"></label>
+    <label>Bottom digit i₂ <output id="o2">9</output><input type="range" id="d2" min="0" max="2047" value="9" aria-label="Bottom digit"></label>
+   </div>
+   <dl class="facts">
+    <div><dt>Verifier work from the root</dt><dd><b id="work">33</b> link evaluations and 3 XMSS verifications</dd></div>
+    <div><dt>Signature size</dt><dd><b>28,137</b> bytes, independent of position, document size and earlier traffic</dd></div>
+    <div><dt>The next message</dt><dd id="nxt"></dd></div>
+   </dl>
+  </div>
+  <div class="row chips" aria-label="Notable positions">
+   <button data-t="0,0,0">(0, 0, 0) first</button><button data-t="0,0,2047">(0, 0, 2047)</button><button data-t="0,1,0">(0, 1, 0) bottom rollover</button><button data-t="1,0,0">(1, 0, 0) middle rollover</button><button data-t="4,17,9">(4, 17, 9)</button><button data-t="2047,2047,2047">(2047, 2047, 2047) last</button>
+  </div>
+ </div>
+</section>
+
+<section class="band z" id="example">
+ <div class="in">
+  <h2>Two documents in a row differ by one hash</h2>
+  <p>Successive documents at <code>(4, 17, 8)</code> and <code>(4, 17, 9)</code> carry identical root and middle records. Hashing the second document's bottom disclosure once gives the first one's. Each document still has its own one-time signature. At <code>(4, 18, 0)</code> the root record still applies, one hash links middle disclosure 18 to middle disclosure 17, and a new bottom chain begins at its own certified endpoint.</p>
+  <div class="sig3">
+   <article class="sigc"><h3>(4, 17, 8)</h3>
+    <div class="rec same"><i>Root record</i>Root position 4 reveals z[5] and certifies D(4)<br><em>shared by all three</em></div>
+    <div class="rec same"><i>Middle record</i>Middle position 17 reveals z[18] and certifies D(4, 17)<br><em>shared with the next</em></div>
+    <div class="rec new"><i>Message record</i>Bottom position 8 reveals z[9] and signs this document<br><em>own one-time signature</em></div>
+   </article>
+   <article class="sigc"><h3>(4, 17, 9)</h3>
+    <div class="rec same"><i>Root record</i>Byte-for-byte the same root record<br><em>identical bytes</em></div>
+    <div class="rec same"><i>Middle record</i>Byte-for-byte the same middle record<br><em>identical bytes</em></div>
+    <div class="rec link"><i>Message record</i>Position 9 reveals z[10]; hashing it once gives z[9] from the left<br><em>one hash links</em></div>
+   </article>
+   <article class="sigc"><h3>(4, 18, 0)</h3>
+    <div class="rec same"><i>Root record</i>Byte-for-byte the same root record<br><em>identical bytes</em></div>
+    <div class="rec link"><i>Middle record</i>Position 18 reveals z[19], one hash from z[18]; certifies a fresh D(4, 18)<br><em>one hash links</em></div>
+    <div class="rec new"><i>Message record</i>A new bottom chain: position 0 reveals z[1], one hash from its certified endpoint<br><em>new chain</em></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="chain">
+ <div class="in two">
+  <div>
+   <h2>The chain is built backwards and revealed forwards</h2>
+   <p>For slot address <code>P</code> the signer derives a secret tail <code>z[b]</code> and hashes it down to the endpoint <code>z[0]</code>, which goes into the public descriptor. Position <code>i</code> discloses <code>r = z[i+1]</code>. Position zero is checked by hashing once; position <code>b−1</code> reveals the tail itself and is checked by hashing <code>b</code> times.</p>
+   <p>Each newly disclosed value is a preimage of the previous one. Two disclosures from one slot are linked by hashing the later one forward by their index difference. After seeing a disclosure, anyone can copy it or compute every earlier one in that chain, so the disclosure is never the authority: the XMSS signature in the same record is.</p>
+   <div class="code"><header>Disclosure chain, §4<button class="cp">Copy</button></header><pre>Link(P, x) = SHA3-512(F("link", cfg, N, path(P), x))
+z[b] = K("tail", P, empty, 64)
+for j from b−1 down to 0:
+    z[j] = Link(P, z[j+1])
+# position i discloses r = z[i+1]</pre></div>
+  </div>
+  <figure>
+   <div class="scroll"><svg class="dg" viewBox="0 0 900 310" style="min-width:740px" role="img" aria-label="A chain of nine links z0 to z8 for a slot of eight positions. The signer builds it from the tail z8 down to z0. Positions 0 to 3 have disclosed z1 to z4; z5 to z8 are still secret. Position 3's verifier hashes z4 four times to reach z0.">
+    <line class="ar" x1="880" y1="56" x2="24" y2="56" marker-end="url(#aI)"/>
+    <text x="450" y="40" text-anchor="middle">Signer builds right to left: z[8] = K("tail"), then z[j] = Link(P, z[j+1])</text>
+    <path class="arM" d="M115,100v-8h290v8"/><text class="mg" x="260" y="84" text-anchor="middle">disclosed by positions 0–3</text>
+    <path class="ar" d="M490,100v-8h390v8" style="stroke:var(--sec)"/><text class="mu" x="685" y="84" text-anchor="middle">still secret</text>
+    <rect class="lk p" x="18" y="113" width="104" height="54" rx="27"/>
+    <rect class="lk d" x="208" y="113" width="104" height="54" rx="27"/>
+    <rect class="lk d" x="398" y="113" width="104" height="54" rx="27"/>
+    <rect class="lk s" x="588" y="113" width="104" height="54" rx="27"/>
+    <rect class="lk s" x="778" y="113" width="104" height="54" rx="27"/>
+    <rect class="eg d" x="113" y="132" width="104" height="16" rx="8"/>
+    <rect class="eg d" x="303" y="132" width="104" height="16" rx="8"/>
+    <rect class="eg s" x="493" y="132" width="104" height="16" rx="8"/>
+    <rect class="eg s" x="683" y="132" width="104" height="16" rx="8"/>
+    <g class="s" text-anchor="middle">
+     <text class="s" x="70" y="200">z[0]</text><text class="s" x="165" y="200">z[1]</text><text class="s" x="260" y="200">z[2]</text><text class="s" x="355" y="200">z[3]</text><text class="s" x="450" y="200">z[4]</text><text class="s" x="545" y="200">z[5]</text><text class="s" x="640" y="200">z[6]</text><text class="s" x="735" y="200">z[7]</text><text class="s" x="830" y="200">z[8]</text>
+    </g>
+    <g text-anchor="middle">
+     <text class="cb" x="70" y="222">endpoint</text><text x="165" y="222">position 0</text><text x="260" y="222">position 1</text><text x="355" y="222">position 2</text><text x="450" y="222">position 3</text><text class="mu" x="545" y="222">position 4</text><text class="mu" x="640" y="222">position 5</text><text class="mu" x="735" y="222">position 6</text><text class="mu" x="830" y="222">tail, position 7</text>
+    </g>
+    <path class="arM" d="M450,236C420,292 100,292 70,238" stroke-dasharray="6 5" marker-end="url(#aM)"/>
+    <text class="mg" x="260" y="302" text-anchor="middle">Position 3's verifier: hash z[4] four times to reach z[0]</text>
+   </svg></div>
+   <figcaption>A slot of eight positions after four signatures. The cobalt endpoint is public in the descriptor; magenta links are disclosed; grey links stay secret until their position is used. The tail is derived independently of every signing secret, so revealing it at the last position is safe.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band z" id="prior">
+ <div class="in">
+  <h2>Prior work supplies every part except the public chain at every level</h2>
+  <table class="stack">
+   <thead><tr><th>Prior work</th><th>What carries into this design</th></tr></thead>
+   <tbody>
+    <tr><td class="k">Reverse hash chains</td><td>Publishing an endpoint lets someone authenticate a later preimage by hashing it toward that endpoint. The first disclosure is one step from the endpoint. After seeing a disclosure, anyone can copy it or compute all earlier disclosures in that chain, so an expression such as a hash of the disclosed value and a document can be recomputed for any document. <a href="https://www.rfc-editor.org/rfc/rfc2289.html#section-3">One-Time Password System, RFC 2289 §3</a></td></tr>
+    <tr><td class="k">Timed key disclosure</td><td>TESLA authenticates packets under a still-secret key and checks their arrival time before accepting the key. That timing assumption changes what an offline reader can verify. This design instead gives the reader a public signature on the actual bytes. <a href="https://www.rfc-editor.org/rfc/rfc4082.html#section-3">TESLA, RFC 4082 §3</a></td></tr>
+    <tr><td class="k">One-time signatures made from chains</td><td>WOTS+ encodes the document digest and its checksum as positions on private hash chains. XMSS authenticates the resulting one-time public key with a Merkle tree. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-3.1">RFC 8391 §§3–4</a></td></tr>
+    <tr><td class="k">Recursive certification</td><td>In HSS, a parent LMS leaf signs a child public key and a bottom LMS leaf signs the message. XMSS multi-tree also authenticates lower tree roots at higher layers. These are the closest precedents for multiplicative capacity and on-demand creation of lower trees. <a href="https://www.rfc-editor.org/rfc/rfc8554.html#section-6">HSS, RFC 8554 §6</a> · <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-4.2">XMSS multi-tree, RFC 8391 §4.2</a></td></tr>
+    <tr><td class="k">State and storage</td><td>A deterministic seed regenerates used keys as easily as unused keys, and durable allocation prevents reuse across failures. Reverse-chain traversal gives a genuine time–space trade-off, so a signer can keep a few checkpoints and regenerate intervening values. <a href="https://www.rfc-editor.org/rfc/rfc10033.html#section-5">RFC 10033 §§5–6</a> · <a href="https://markus-jakobsson.com/papers/jakobsson-isit02.pdf">Jakobsson, Fractal Hash Sequence Representation and Traversal</a></td></tr>
+   </tbody>
+  </table>
+  <p style="margin-top:18px">The addition to hierarchical signing is a publicly checkable sequence of disclosures at <b>every</b> level. Authorization still comes from the signatures. If the only requirement is many signatures under one small public key, HSS already supplies that; the extra disclosures earn their space when an application needs the public chain relation. NIST's recommendation covers the named LMS/HSS and XMSS schemes; the envelope, slot descriptors and signed records here define a separate research protocol. <a href="https://csrc.nist.gov/pubs/sp/800/208/final">NIST SP 800-208</a></p>
+ </div>
+</section>
+
+<section class="band" id="keys">
+ <div class="in two r">
+  <div>
+   <h2>Everything grows from one seed, but only the root key is trusted</h2>
+   <p>A <b>slot</b> is one node in the key tree, with its own disclosure chain. A <b>position</b> is a numbered entry within that slot. All slots have the same width of <code>b</code> positions. The address <code>P</code> records the positions taken from the root. An internal position <code>i</code> opens the child slot at <code>P ‖ i</code>. A bottom position signs one message. With two layers, the root opens up to <code>b</code> child slots of <code>b</code> message positions each.</p>
+   <dl class="objs">
+    <div><dt><span class="dot s"></span>Master seed</dt><dd>A uniformly random 64-byte secret that determines every slot, chain tail and XMSS key pair. Recreating a signer under this seed requires the authoritative signing state.</dd></div>
+    <div><dt><span class="dot p"></span>Slot descriptor</dt><dd>Public. Commits to the endpoint of the slot's disclosure chain and the ordered XMSS public keys authorized to act in the slot.</dd></div>
+    <div><dt><span class="dot p"></span>Position disclosure</dt><dd>The next preimage in the slot's chain, revealed alongside the signature for that position. It never releases an XMSS secret or a seed used to generate another slot.</dd></div>
+    <div><dt><span class="dot p"></span>Child certificate</dt><dd>A parent signature on the child's complete descriptor, its address and the parent disclosure. The same bytes accompany every message below that child.</dd></div>
+    <div><dt><span class="dot p"></span>Root public key</dt><dd>The trusted starting point. The application pins these bytes or authenticates them through its own identity mechanism. A signer-supplied replacement root has no authority.</dd></div>
+   </dl>
+   <p style="margin-top:14px">Descendants are deterministic for the seed holder, but a verifier learns that a child belongs to the tree only by checking its parent certificate. The root grants the parent that authority without committing in advance to every future child, which is why a new bottom slot needs no traversal of billions of descendants at setup.</p>
+  </div>
+  <figure>
+   <div class="scroll"><svg class="dg" viewBox="0 0 660 600" style="min-width:560px;max-width:660px;margin-inline:auto" role="img" aria-label="Key derivation: the master seed feeds HKDF-Extract; HKDF-Expand gives the instance value N, each slot's chain tail, and each XMSS block's three seeds. The tail hashes down to the endpoint z0; the seeds give XMSS public keys; together they form the descriptor D(P). The root key PK is cfg, N and the root descriptor, and R is its SHA3-512 hash.">
+    <rect class="zn" x="220" y="204" width="440" height="304" rx="12"/>
+    <text class="mu" x="650" y="530" text-anchor="end">Repeated at every slot address P</text>
+    <path class="ar" d="M330,66V106" marker-end="url(#aI)"/>
+    <path class="ar" d="M290,166L116,216" marker-end="url(#aI)"/>
+    <path class="ar" d="M330,166V216" marker-end="url(#aI)"/>
+    <path class="ar" d="M370,166L544,216" marker-end="url(#aI)"/>
+    <path class="ar" d="M330,276V326" marker-end="url(#aI)"/>
+    <path class="ar" d="M550,276V326" marker-end="url(#aI)"/>
+    <path class="ar" d="M330,386V436" marker-end="url(#aI)"/>
+    <path class="ar" d="M550,386V436" marker-end="url(#aI)"/>
+    <path class="arD" d="M210,262L226,346" marker-end="url(#aC)"/>
+    <path class="ar" d="M110,276V436" marker-end="url(#aI)"/>
+    <path class="ar" d="M230,468H214" marker-end="url(#aI)"/>
+    <path class="ar" d="M110,496V536" marker-end="url(#aI)"/>
+    <rect class="prv" x="230" y="10" width="200" height="56" rx="8"/><text class="t" x="330" y="34" text-anchor="middle">Master seed S</text><text class="s" x="330" y="54" text-anchor="middle">64 random bytes</text>
+    <rect class="prv" x="230" y="110" width="200" height="56" rx="8"/><text class="t" x="330" y="134" text-anchor="middle">prk</text><text class="s" x="330" y="154" text-anchor="middle">HKDF-Extract(S)</text>
+    <rect class="pub" x="10" y="220" width="200" height="56" rx="8"/><text class="t" x="110" y="244" text-anchor="middle">Instance value N</text><text class="s" x="110" y="264" text-anchor="middle">K("instance")</text>
+    <rect class="prv" x="230" y="220" width="200" height="56" rx="8"/><text class="t" x="330" y="244" text-anchor="middle">Chain tail z[b]</text><text class="s" x="330" y="264" text-anchor="middle">K("tail", P)</text>
+    <rect class="prv" x="450" y="220" width="200" height="56" rx="8"/><text class="t" x="550" y="244" text-anchor="middle">Block t seeds</text><text class="s" x="550" y="264" text-anchor="middle">SK_SEED, SK_PRF, PUB_SEED</text>
+    <rect class="pub" x="230" y="330" width="200" height="56" rx="8"/><text class="t" x="330" y="354" text-anchor="middle">Endpoint z[0]</text><text class="s" x="330" y="374" text-anchor="middle">Link(P, ·) b times</text>
+    <rect class="pub" x="450" y="330" width="200" height="56" rx="8"/><text class="t" x="550" y="354" text-anchor="middle">XMSS public key t</text><text class="s" x="550" y="374" text-anchor="middle">RFC 8391 §4.1.7</text>
+    <rect class="pub" x="230" y="440" width="420" height="56" rx="8"/><text class="t" x="440" y="464" text-anchor="middle">Slot descriptor D(P)</text><text class="s" x="440" y="484" text-anchor="middle">z[0] ‖ pk[0] ‖ … ‖ pk[g−1]</text>
+    <rect class="pub" x="10" y="440" width="200" height="56" rx="8"/><text class="t" x="110" y="464" text-anchor="middle">Root key PK</text><text class="s" x="110" y="484" text-anchor="middle">cfg ‖ N ‖ D(())</text>
+    <rect class="pub" x="10" y="540" width="200" height="56" rx="8"/><text class="t" x="110" y="564" text-anchor="middle">Root identity R</text><text class="s" x="110" y="584" text-anchor="middle">SHA3-512(F("root",PK))</text>
+   </svg></div>
+   <figcaption>Dashed grey boxes are secret, solid cobalt boxes public. The dashed cobalt arrow is N salting every Link. Generating public keys, Merkle paths and chain values can be repeated safely; only invoking XMSS signing consumes state.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band z" id="enc">
+ <div class="in">
+  <h2>Every hashed or signed input is length-framed and labelled</h2>
+  <div class="two">
+   <div>
+    <p>Version 3 uses full 512-bit outputs. SHA3-512 hashes the disclosures and root identity, HKDF-HMAC-SHA-512 derives seeds, and XMSS signs using SHA-512. Version 1 used 256-bit digests. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-5.3">RFC 8391 parameter sets</a></p>
+    <p><code>U32(x)</code> and <code>U64(x)</code> are big-endian, exactly four and eight bytes. <code>‖</code> concatenates. <code>B(x) = U64(byte_length(x)) ‖ x</code>. Labels are literal ASCII with no terminator. <code>path(P)</code> concatenates the <code>U32</code> digits of <code>P</code>, empty for the root.</p>
+    <div class="code"><header>Framing and configuration, §3<button class="cp">Copy</button></header><pre>F(label, x1, …, xn) = B("cylor-slot-v3") || B(label) || U32(n) || B(x1) || … || B(xn)
+profile = ((d − 1) &lt;&lt; 4) | (log₂(b) − 9)
+cfg = U32(3) || U8(profile)</pre></div>
+    <p>The first signature byte encodes the profile. A v3 key uses a fresh seed. Archived v1 and v2 signatures verify with their original pinned keys and version-specific parsers. Bits 7–4 select 1–16 layers by storing <code>d−1</code>. Bits 3–0 select a common width of 512 through 16,777,216 positions by storing <code>log₂(b)−9</code>. All 256 values are defined. Profile <code>0x22</code> selects the worked example. The version fixes WOTS+ type 2, <code>WOTSP-SHA2_512</code>. The embedded XMSS key identifiers are 4, 5 and 6 for heights 10, 16 and 20. Reject any mismatched type, height, length, unsupported version or trailing bytes. Context and message are exact byte strings.</p>
+   </div>
+   <div>
+    <h3>One concrete F input: the link at P = (4, 17)</h3>
+    <div class="tape" aria-label="Byte layout of F(link, cfg, N, path(P), x)">
+     <span class="ln">U64<small>8</small></span><span class="pl">"cylor-slot-v3"<small>13</small></span>
+     <span class="ln">U64<small>8</small></span><span class="pl">"link"<small>4</small></span>
+     <span class="ln">U32 n=4<small>4</small></span>
+     <span class="ln">U64<small>8</small></span><span class="pl">cfg<small>5</small></span>
+     <span class="ln">U64<small>8</small></span><span class="pl">N<small>64</small></span>
+     <span class="ln">U64<small>8</small></span><span class="pl">path 4, 17<small>8</small></span>
+     <span class="ln">U64<small>8</small></span><span class="pl">x<small>64</small></span>
+    </div>
+    <p class="sm">210 bytes in total for the three-level profile. Version 3 uses the literal <code>cylor-slot-v3</code> for both the protocol marker and the HKDF salt. Cobalt cells are length prefixes and the count; the protocol marker and lengths are hashed or signed wherever F appears, so no two inputs share an encoding.</p>
+    <h3 style="margin-top:22px">Positions pack into standard XMSS keys</h3>
+    <p>For a slot of size <code>b</code>, take the largest RFC 8391 height <code>h</code> in {10, 16, 20} with <code>2ʰ ≤ b</code>, and height 10 when <code>b &lt; 1,024</code>. With <code>s = 2ʰ</code> and <code>g = ⌈b/s⌉</code>, the descriptor holds <code>g</code> XMSS public keys. Position <code>i</code> uses block <code>⌊i/s⌋</code> and physical leaf <code>q = i mod s</code>. Signer and verifier both enforce <code>i &lt; b</code>, including in a partly used last block. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-5.3">RFC 8391 §5.3</a></p>
+   </div>
+  </div>
+  <figure style="margin-top:12px">
+   <div class="scroll"><svg class="dg" viewBox="0 0 900 300" style="min-width:740px" role="img" aria-label="2,048 positions split across two height-10 XMSS trees of 1,024 leaves. Position 1,023 is leaf 1,023 of key 0; position 1,024 is leaf 0 of key 1.">
+    <polygon class="tri" points="40,222 448,222 244,72"/><polygon class="tri" points="452,222 860,222 656,72"/>
+    <g id="lvls"></g>
+    <path class="arM" d="M446,222L244,72" style="stroke-width:3"/><path class="arM" d="M454,222L656,72" style="stroke-width:3"/>
+    <circle class="z0" cx="244" cy="72" r="10"/><circle class="z0" cx="656" cy="72" r="10"/>
+    <text class="t" x="244" y="50" text-anchor="middle">XMSS public key 0, height 10</text><text class="t" x="656" y="50" text-anchor="middle">XMSS public key 1, height 10</text>
+    <rect class="strip" x="40" y="226" width="408" height="30" rx="3"/><rect class="strip" x="452" y="226" width="408" height="30" rx="3"/>
+    <text x="244" y="246" text-anchor="middle">positions 0 – 1,023</text><text x="656" y="246" text-anchor="middle">positions 1,024 – 2,047</text>
+    <circle class="cur" cx="446" cy="222" r="5"/><circle class="cur" cx="454" cy="222" r="5"/>
+    <text class="mg" x="440" y="284" text-anchor="end">position 1,023 → key 0, leaf 1,023</text><text class="mg" x="460" y="284" text-anchor="start">position 1,024 → key 1, leaf 0</text>
+   </svg></div>
+   <figcaption>For 2,048 positions: two standard height-10 trees of 1,024 leaves give exactly 2,048 usable positions with published XMSS type codes. Neighbouring positions 1,023 and 1,024 select different public keys; the magenta edges are their leaf-to-root paths. The descriptor is <code>64 + 2 × 132 = 328</code> bytes.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="sign">
+ <div class="in">
+  <h2>The caller signs and verifies bytes; records, chains and leaves are plumbing</h2>
+  <div class="api">
+   <div class="panel">
+    <h3>What you write</h3>
+    <div class="code" style="margin-bottom:6px"><header>Interface implied by §§4–6<button class="cp">Copy</button></header><pre>PK, state = KeyGen(d=3, b=2048)       # fresh 64-byte seed, profile 0x22
+sig = Sign(state, context, M)          # spends one bottom position
+ok, (i0, i1, i2) = Verify(PK, context, M, sig)</pre></div>
+    <p class="sm">Verify returns <code>invalid</code> on any failed step; on success, <code>valid</code> and the authenticated digit tuple, which the caller may discard. Sign returns <code>exhausted</code> once the root is used up.</p>
+   </div>
+   <div class="panel">
+    <h3>What happens underneath</h3>
+    <ul>
+     <li>Positions are allocated in increasing order down one active branch.</li>
+     <li>A new child at parent <code>P</code>, position <code>i</code>: build <code>Dchild = D(P ‖ i)</code>, take <code>r = z[i+1]</code> from the parent chain, sign with the reserved parent leaf, store the certificate while its subtree is active.</li>
+     <li>At the bottom slot: take its own disclosure and sign the caller's context and message with the reserved bottom leaf.</li>
+     <li>The reserved leaf determines a 64-byte randomizer via <code>PRF(SK_PRF, toByte(q,32))</code>. The key hierarchy and signatures are deterministic. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-4.1.9">RFC 8391 §4.1.9</a></li>
+    </ul>
+   </div>
+  </div>
+  <div class="two" style="margin-top:22px">
+   <div>
+    <div class="code"><header>Signed records, §5<button class="cp">Copy</button></header><pre>child_input  = F("child", R, path(P), U32(i), r, Dchild)
+child_record = U32(i) || r || Dchild || XMSS_signature(child_input)
+
+message_input  = F("message", R, path(P), U32(i), r, context, M)
+message_record = U32(i) || r || XMSS_signature(message_input)
+
+detached_signature = U8(profile) || child_record[0] || … || child_record[d−2] || message_record</pre></div>
+    <div class="code"><header>Key generation, §4<button class="cp">Copy</button></header><pre>prk = HKDF-Extract(salt = "cylor-slot-v3", IKM = S)
+K(label, P, extra, n) = HKDF-Expand(prk, F(label, cfg, path(P), extra), n)
+N = K("instance", (), empty, 64)
+
+SK_SEED = K("xmss-sk", P, U32(t), 64)  # private
+SK_PRF  = K("xmss-prf", P, U32(t), 64) # private
+PUB_SEED = K("xmss-pub", P, U32(t), 64) # public
+
+D(P) = z[0] || XMSS_public_key[0] || … || XMSS_public_key[g−1]
+PK   = cfg || N || D(())
+R    = SHA3-512(F("root", PK))</pre></div>
+    <p>The first <code>d−1</code> records certify children. The last signs the document. A block public key is its four-byte XMSS identifier, 64-byte Merkle root, and 64-byte public seed. Version 3 uses the reference WOTS+ private-chain expansion specified in the <a href="cylor-xmss-spec.md">functional specification</a>. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-4.1.8">XMSS wire format</a></p>
+   </div>
+   <div>
+    <h3>Offline verification, one level at a time</h3>
+    <p class="sm">Input: trusted PK, expected context, M, detached signature.</p>
+    <ol class="route">
+     <li>Parse <code>cfg</code>, <code>N</code> and <code>D(())</code> from the trusted key. A descriptor is exactly <code>64 + 132g</code> bytes; check each embedded XMSS key's length and expected height-specific XMSS algorithm identifier. Require the leading signature byte to match the trusted profile and the total length to match its formula before parsing records. Compute <code>R</code> from the original key bytes. Every record signs <code>R</code>, binding this profile. Start with <code>P = ()</code>.</li>
+     <li>Read the four-byte digit <code>i</code> and the 64-byte disclosure <code>r</code>. Reject <code>i ≥ b</code> before any chain work. At internal levels read exactly one descriptor sized and validated for the next level, then one XMSS signature sized for the current level.</li>
+     <li class="hot">Select key <code>D.keys[⌊i/s⌋]</code> and require the signature's leaf number to equal <code>i mod s</code>. Rebuild <code>child_input</code> or <code>message_input</code> and run the RFC 8391 XMSS verifier. It must pass before any work proportional to the claimed position.</li>
+     <li class="hot">From <code>x = r</code>, apply <code>x = Link(P, x)</code> exactly <code>i+1</code> times; the result must equal the endpoint in <code>D</code>.</li>
+     <li>For an internal record, adopt the verified child descriptor and append <code>i</code> to <code>P</code>. For the bottom record, require end of input and return the full path. Signatures can arrive out of order, with gaps, or long after their slots closed. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-4.1.10">RFC 8391 §4.1.10</a></li>
+    </ol>
+    <p>A tuple also gives a zero-based ordinal: start at zero and, for each digit, set <code>acc = acc × b + digit</code>. The wire carries digits, so a large capacity never wraps a fixed-size global counter.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band z" id="hashes">
+ <div class="in">
+  <h2>To accept one level, the verifier's hashes must land on two public values</h2>
+  <p>Each record is checked by recomputing hashes from what the signature carries until they reach something the trusted level above already published: the root of the selected XMSS key, and the slot's chain endpoint. The XMSS check runs first, so a forged record never earns work proportional to its claimed position.</p>
+  <figure>
+   <div class="scroll"><svg class="dg" viewBox="0 0 1000 304" style="min-width:860px" role="img" aria-label="Verifying one level. Top lane: H_msg turns message_input into M′; M′ and its checksum give 131 digits; the revealed chain values are finished into 131 tops; an L-tree folds them into leaf q; ten tree hashes with the authentication path give root′, which must equal the root of the selected XMSS key. PUB_SEED keys and masks every step. Bottom lane: the disclosure r is hashed i+1 times with Link and must equal the endpoint z[0]. r is also part of message_input.">
+    <text class="mg" x="487" y="40" text-anchor="middle">carried in the XMSS signature</text>
+    <rect class="pm" x="174" y="56" width="104" height="32" rx="16"/><text class="mg nh s" x="226" y="77" text-anchor="middle">randomizer</text>
+    <rect class="pm" x="417" y="56" width="132" height="32" rx="16"/><text class="mg nh s" x="483" y="77" text-anchor="middle">sig_ots[0…130]</text>
+    <rect class="pm" x="563" y="56" width="112" height="32" rx="16"/><text class="mg nh s" x="619" y="77" text-anchor="middle">idx = i mod s</text>
+    <rect class="pm" x="700" y="56" width="100" height="32" rx="16"/><text class="mg nh s" x="750" y="77" text-anchor="middle">auth[0…9]</text>
+    <path class="arP" d="M226,88V126" marker-end="url(#aM)"/><path class="arP" d="M483,88V126" marker-end="url(#aM)"/><path class="arP" d="M619,88V126" marker-end="url(#aM)"/><path class="arP" d="M750,88V126" marker-end="url(#aM)"/>
+    <rect class="pubz" x="10" y="130" width="150" height="44" rx="8"/><text class="t" x="85" y="149" text-anchor="middle">message_input</text><text class="s" x="85" y="166" text-anchor="middle">F("message", …)</text>
+    <rect class="pubz" x="181" y="130" width="90" height="44" rx="8"/><text class="t" x="226" y="149" text-anchor="middle">M′</text><text class="s" x="226" y="166" text-anchor="middle">H_msg</text>
+    <rect class="pubz" x="292" y="130" width="110" height="44" rx="8"/><text class="t" x="347" y="149" text-anchor="middle">131 digits</text><text class="s" x="347" y="166" text-anchor="middle">M′ + checksum</text>
+    <rect class="pubz" x="423" y="130" width="120" height="44" rx="8"/><text class="t" x="483" y="149" text-anchor="middle">131 tops</text><text class="s" x="483" y="166" text-anchor="middle">finish chains</text>
+    <rect class="pubz" x="564" y="130" width="110" height="44" rx="8"/><text class="t" x="619" y="149" text-anchor="middle">Leaf q</text><text class="s" x="619" y="166" text-anchor="middle">L-tree</text>
+    <rect class="pubz" x="695" y="130" width="110" height="44" rx="8"/><text class="t" x="750" y="149" text-anchor="middle">root′</text><text class="s" x="750" y="166" text-anchor="middle">climb × 10</text>
+    <path class="ar" d="M160,152H179" marker-end="url(#aI)"/><path class="ar" d="M271,152H290" marker-end="url(#aI)"/><path class="ar" d="M402,152H421" marker-end="url(#aI)"/><path class="ar" d="M543,152H562" marker-end="url(#aI)"/><path class="ar" d="M674,152H693" marker-end="url(#aI)"/>
+    <text class="eq" x="831" y="160" text-anchor="middle">=</text>
+    <rect class="tgt" x="858" y="130" width="132" height="44" rx="8"/><text class="t on" x="924" y="149" text-anchor="middle">root</text><text class="s on" x="924" y="166" text-anchor="middle">in key ⌊i/s⌋</text>
+    <rect class="pubz" x="429" y="192" width="370" height="28" rx="14"/><text class="cb" x="614" y="211" text-anchor="middle">PUB_SEED from the key: keys and masks for every step</text>
+    <path class="arC" d="M483,192V179" marker-end="url(#aC)"/><path class="arC" d="M619,192V179" marker-end="url(#aC)"/><path class="arC" d="M750,192V179" marker-end="url(#aC)"/>
+    <path class="ar" d="M85,248V178" marker-end="url(#aI)"/><text class="mu" x="94" y="218">r is signed too</text>
+    <text x="490" y="242" text-anchor="middle">Link(P, ·) = SHA3-512, applied i + 1 times</text>
+    <rect class="pm" x="10" y="250" width="150" height="44" rx="8"/><text class="t nh" x="85" y="269" text-anchor="middle">Disclosure r</text><text class="s nh" x="85" y="286" text-anchor="middle">z[i+1]</text>
+    <path class="arC" d="M160,272H197" marker-end="url(#aC)"/>
+    <circle class="ch" cx="210" cy="272" r="10"/><circle class="ch" cx="290" cy="272" r="10"/><circle class="ch" cx="370" cy="272" r="10"/><circle class="ch" cx="450" cy="272" r="10"/><circle class="ch" cx="610" cy="272" r="10"/><circle class="ch" cx="690" cy="272" r="10"/><circle class="ch" cx="770" cy="272" r="10"/>
+    <path class="arC" d="M220,272H277" marker-end="url(#aC)"/><path class="arC" d="M300,272H357" marker-end="url(#aC)"/><path class="arC" d="M380,272H437" marker-end="url(#aC)"/><path class="arD" d="M460,272H597" marker-end="url(#aC)"/><path class="arC" d="M620,272H677" marker-end="url(#aC)"/><path class="arC" d="M700,272H757" marker-end="url(#aC)"/><path class="arC" d="M780,272H812" marker-end="url(#aC)"/>
+    <text class="eq" x="831" y="280" text-anchor="middle">=</text>
+    <rect class="tgt" x="858" y="250" width="132" height="44" rx="8"/><text class="t on" x="924" y="269" text-anchor="middle">z[0]</text><text class="s on" x="924" y="286" text-anchor="middle">in descriptor</text>
+   </svg></div>
+   <figcaption>One level of the 2,048 profile. H_msg turns the signed bytes into M′; the revealed chain values are finished into 131 tops; an L-tree folds them into leaf q; ten tree hashes must reach the root of the XMSS key that position i selects. Every chain step and tree node is keyed and masked from PUB_SEED and its own 32-byte address. Only then does the disclosure walk i + 1 SHA3-512 links to the endpoint. Because r sits inside message_input (or child_input), the signature that authorizes the record also authenticates its disclosure.</figcaption>
+  </figure>
+
+  <h3 style="margin-top:30px">What goes into each hash</h3>
+  <ul class="legend">
+   <li><span class="sw" style="background:color-mix(in srgb,var(--cob) 22%,var(--bg))"></span>Address or index</li>
+   <li><span class="sw" style="background:var(--ink)"></span>Domain tag toByte(t, 64)</li>
+   <li><span class="sw" style="background:var(--mag)"></span>Bytes from the signature</li>
+   <li><span class="sw" style="background:var(--card);border:1.5px solid var(--cob)"></span>From the public key</li>
+   <li><span class="sw" style="background:var(--bg);border:1.5px dashed var(--sec)"></span>Secret</li>
+   <li><span class="sw" style="background:var(--card)"></span>Computed or supplied value</li>
+  </ul>
+  <div class="hcs">
+   <div class="hc"><h3>Root identity R <span>SHA3-512</span></h3>
+    <div class="tape"><span class="pl">B("cylor-slot-v3")<small>21</small></span><span class="pl">B("root")<small>12</small></span><span class="ln">U32 n=1<small>4</small></span><span class="pk">B(PK)<small>405</small></span></div>
+    <p>442 bytes in. R then enters every child and message input, binding each record to this root.</p></div>
+   <div class="hc"><h3>Signed bytes of a message <span>input to XMSS</span></h3>
+    <div class="tape"><span class="pl">B(marker)<small>21</small></span><span class="pl">B("message")<small>15</small></span><span class="ln">U32 n=6<small>4</small></span><span class="pl">B(R)<small>72</small></span><span class="pl">B(path(P))<small>16</small></span><span class="pl">B(U32(i))<small>12</small></span><span class="sg">B(r)<small>72</small></span><span class="pl">B(context)<small>8 + c</small></span><span class="pl">B(M)<small>8 + m</small></span></div>
+    <p>228 + c + m bytes at P = (4, 17). A child input has label "child", five fields, and the child descriptor in place of context and M.</p></div>
+   <div class="hc"><h3>Message randomizer <span>PRF · SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(3, 64)<small>64</small></span><span class="sc">SK_PRF<small>64</small></span><span class="id">toByte(q, 32)<small>32</small></span></div>
+    <p>160 bytes in. Deterministic for the reserved leaf q, secret until signing, then carried in the signature.</p></div>
+   <div class="hc"><h3>Message digest M′ <span>H_msg · SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(2, 64)<small>64</small></span><span class="sg">randomizer<small>64</small></span><span class="pk">root<small>64</small></span><span class="id">toByte(q, 64)<small>64</small></span><span class="pl">message_input<small>228 + c + m</small></span></div>
+    <p>484 + c + m bytes in. M′'s 128 hex digits, plus three checksum digits, set how far each chain is revealed.</p></div>
+   <div class="hc"><h3>Secret chain start <span>SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(4, 64)<small>64</small></span><span class="sc">SK_SEED<small>64</small></span><span class="pk">PUB_SEED<small>64</small></span><span class="id">ADRS (0,0,0,0,q,j,0,0)<small>32</small></span></div>
+    <p>224 bytes in, the bottom of chain j for leaf q, by the reference key expansion. Only the seed holder can compute it.</p></div>
+   <div class="hc"><h3>Step key and bitmask <span>PRF · SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(3, 64)<small>64</small></span><span class="pk">PUB_SEED<small>64</small></span><span class="id">ADRS, keyAndMask 0 or 1<small>32</small></span></div>
+    <p>160 bytes in, twice per chain step: once for the key, once for the mask. Anyone holding the public key can compute them.</p></div>
+   <div class="hc"><h3>One chain step <span>F · SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(0, 64)<small>64</small></span><span class="pl">KEY<small>64</small></span><span class="pl">value ⊕ MASK<small>64</small></span></div>
+    <p>192 bytes in. Steps run 0 to 14, so a chain is 15 steps of three SHA-512 calls each. Signer and verifier run the same step, on different stretches of the chain.</p></div>
+   <div class="hc"><h3>Tree node <span>RAND_HASH · SHA-512</span></h3>
+    <div class="tape"><span class="cn">toByte(1, 64)<small>64</small></span><span class="pl">KEY<small>64</small></span><span class="pl">LEFT ⊕ MASK₀<small>64</small></span><span class="pl">RIGHT ⊕ MASK₁<small>64</small></span></div>
+    <p>256 bytes in, after three PRF calls for the key and two masks. The L-tree uses it 130 times to fold 131 tops into a leaf; the Merkle climb uses it once per level.</p></div>
+   <div class="hc wide"><h3>The 32-byte address behind every key, mask and chain start <span>ADRS, eight U32 words</span></h3>
+    <div class="scroll"><table class="adrs">
+     <thead><tr><th>Hash</th><th>0 layer</th><th>1–2 tree</th><th>3 type</th><th>4</th><th>5</th><th>6</th><th>7 keyAndMask</th></tr></thead>
+     <tbody>
+      <tr><td>Chain step</td><td>0</td><td>0</td><td>0</td><td>OTS q</td><td>chain j</td><td>step k</td><td>0 key, 1 mask</td></tr>
+      <tr><td>L-tree node</td><td>0</td><td>0</td><td>1</td><td>L-tree q</td><td>height</td><td>index</td><td>0 key, 1–2 masks</td></tr>
+      <tr><td>Merkle node</td><td>0</td><td>0</td><td>2</td><td>0</td><td>height</td><td>index</td><td>0 key, 1–2 masks</td></tr>
+     </tbody>
+    </table></div>
+    <p>Each block is its own single-tree XMSS instance, so layer and tree stay zero. Every hash in a key gets its own address, so no two of them share a key or mask. The secret chain start uses the chain-step layout with step and keyAndMask zero. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-2.5">RFC 8391 §2.5</a></p></div>
+  </div>
+  <p class="sm" style="margin-top:14px">The disclosure link's own input, F("link", cfg, N, path(P), x) into SHA3-512, is laid out under <a href="#enc">Encodings</a>. The XMSS functions F, H, H_msg and PRF are SHA-512 over a 64-byte domain tag, a key and a message. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-5.1">RFC 8391 §5.1</a></p>
+ </div>
+</section>
+
+<section class="band" id="ots">
+ <div class="in">
+  <h2>A WOTS+ signature stops 131 hash chains at the digest's digits</h2>
+  <div class="two">
+   <div>
+    <p><b>Build.</b> For leaf q the signer derives 131 secret chain starts, runs each through 15 keyed and masked steps, and folds the 131 tops into the leaf with an L-tree. A slot of 2,048 positions does this 2,048 times: 4,024,320 chain steps.</p>
+    <p><b>Sign.</b> M′ gives 128 hex digits, and a checksum Σ(15 − digit) adds three more. Chain j is revealed after exactly its digit's number of steps. Those 131 values, 8,384 bytes, are the WOTS+ signature.</p>
+    <p><b>Verify.</b> The verifier recomputes M′, runs each revealed value the remaining 15 − digit steps, and folds the tops with the same L-tree. The leaf counts only if it climbs the Merkle path below to the published root.</p>
+    <p><b>Why digits cannot be bent.</b> Anyone can run a chain further up, so a forger could raise digits but never lower one. Raising any digit of M′ lowers the checksum, so some checksum chain would need a step down: inverting the hash.</p>
+   </div>
+   <div class="panel">
+    <label class="lab" for="otx">Text to digest<input class="field" type="text" id="otx" value="example" autocomplete="off" spellcheck="false"></label>
+    <p class="sm">Stand-in digest: SHA-512 of this text, computed in the page. The real M′ is SHA-512(toByte(2, 64) ‖ randomizer ‖ root ‖ toByte(q, 64) ‖ message_input), so it also depends on the key, the leaf and the randomizer.</p>
+    <div class="hexq" id="ohex" aria-label="Digest in hex, one digit per chain"></div>
+    <div class="sl"><label>Chain <output id="oso">0</output><input type="range" id="osl" min="0" max="130" value="0" aria-label="Chain"></label></div>
+    <dl class="facts" style="margin-top:10px">
+     <div><dt>Steps the signer takes from the chain starts</dt><dd><b id="oss"></b> of 1,965</dd></div>
+     <div><dt>Steps the verifier takes to the tops</dt><dd><b id="osv"></b></dd></div>
+     <div><dt>SHA-512 calls to verify one height-10 level</dt><dd><b id="osh"></b> = 1 + 3 × steps + 4 × 130 + 4 × 10</dd></div>
+     <div><dt>Checksum Σ(15 − digit) over M′, as three digits</dt><dd id="osc"></dd></div>
+    </dl>
+   </div>
+  </div>
+  <ul class="legend" style="margin-top:20px">
+   <li><svg class="sw" width="18" height="12" aria-hidden="true"><rect width="18" height="12" fill="url(#hatch)"/></svg>Secret chain start</li>
+   <li><span class="sw" style="background:var(--sec)"></span>Steps only the signer takes</li>
+   <li><span class="sw" style="background:var(--mag);border-radius:50%"></span>Value carried in the signature</li>
+   <li><span class="sw" style="background:var(--cob)"></span>Steps the verifier takes, then the L-tree</li>
+  </ul>
+  <div class="fig" id="of"><svg id="osg" role="img" aria-label="131 vertical hash chains of 15 steps. Each chain is revealed at the height of its digest digit; the verifier continues each to the top, and an L-tree folds the 131 tops into one leaf."></svg></div>
+  <p class="det" id="odet" aria-live="polite"></p>
+
+  <div id="merkle" style="margin-top:48px">
+   <h2>Then the leaf climbs a Merkle path to the published XMSS root</h2>
+   <div class="two">
+    <p>Each XMSS public key holds the root of a binary hash tree whose leaves are the L-tree outputs of its one-time keys. The tree is drawn at height 5 to stay legible; version 3 keys have height 10, 16 or 20, and the climb takes h steps. Pick a leaf, or click the tree, to see which nodes the signature carries and which the verifier computes.</p>
+    <div class="sl"><label>Leaf q <output id="mso">13</output><input type="range" id="msl" min="0" max="31" value="13" aria-label="Leaf"></label></div>
+   </div>
+   <ul class="legend">
+    <li><span class="sw" style="background:var(--bg);border:3px solid var(--cob);border-radius:50%"></span>Computed by the verifier, labelled (height, index)</li>
+    <li><span class="sw" style="background:var(--mag);border-radius:50%"></span>Sibling carried as auth[k]</li>
+    <li><span class="sw" style="background:var(--cob);border-radius:50%"></span>Published root</li>
+    <li><span class="sw" style="background:var(--zone);border-radius:50%"></span>Built by the signer, never sent</li>
+   </ul>
+   <div class="fig" id="mf"><svg id="ms" role="img" aria-label="A binary hash tree of height 5. The selected leaf's path to the root is highlighted; the sibling at each level is supplied by the signature."></svg></div>
+   <div class="two" style="margin-top:18px">
+    <div><h3>What the verifier hashes</h3><ol class="route" id="msteps"></ol></div>
+    <div><h3>What the signer built</h3><p>At key generation the signer computes every leaf, each from a full WOTS+ key and its L-tree, then every interior node: 32 leaves and 31 interior nodes here, 1,024 and 1,023 at height 10. The root goes into the XMSS public key inside the slot descriptor. Signing copies the h siblings of the chosen leaf into the signature as auth[0 … h−1], so the verifier needs no other node.</p><p>A signer can cache the whole tree or regenerate subtrees one block at a time with a small stack of subtree roots, as described under <a href="#cap">Capacity</a>.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band z" id="wire">
+ <div class="in">
+  <h2>One profile byte, three records and two child descriptors, 28,137 bytes at every position</h2>
+  <p>Each record has a four-byte position and a 64-byte disclosure. With XMSS signature size <code>L = 4 + 64 + 131 × 64 + 64h</code> and descriptor size <code>D = 64 + 132g</code>, the root key occupies <code>69 + D</code> bytes. The detached signature occupies <code>1 + d × (68 + L) + (d − 1) × D</code> bytes.</p>
+  <div id="anat"></div>
+  <h3 style="margin-top:26px">Choose a signature profile</h3>
+  <div class="calc">
+   <div>
+    <label for="cD">Layers <select id="cD"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option></select></label>
+    <label for="cB">Positions per slot <select id="cB"><option value="512">512</option><option value="1024">1,024</option><option value="2048" selected>2,048</option><option value="4096">4,096</option><option value="8192">8,192</option><option value="16384">16,384</option><option value="32768">32,768</option><option value="65536">65,536</option><option value="131072">131,072</option><option value="262144">262,144</option><option value="524288">524,288</option><option value="1048576">1,048,576</option><option value="2097152">2,097,152</option><option value="4194304">4,194,304</option><option value="8388608">8,388,608</option><option value="16777216">16,777,216</option></select></label>
+    <p>Each layer uses the selected width. The signature starts with the profile byte shown here.</p>
+   </div>
+   <div>
+    <div class="out" id="cO" aria-live="polite"></div>
+    <div class="scroll"><table id="cL"><thead><tr><th>Level</th><th class="n">Positions b</th><th class="n">Height h</th><th class="n">Keys g</th><th class="n">Descriptor</th><th class="n">XMSS sig</th></tr></thead><tbody></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="state">
+ <div class="in">
+  <h2>A position is spent the moment its reservation is durable</h2>
+  <p>Signing has one authoritative, durable state per root: the root identity, the next unused digit at each active slot, those slots' addresses, and the exact parent certificates that opened them. Counters run from <code>0</code> to <code>b</code> inclusive; <code>b</code> means the slot has allocated its final position. Allocation, certificate activation and recovery are serialized per root, and a worker that has lost exclusive ownership is fenced from issuing or committing any further signing operation.</p>
+  <figure>
+   <div class="scroll"><svg class="dg" viewBox="0 0 900 222" style="min-width:740px" role="img" aria-label="Signing one position: read next, persist next plus one under rollback protection, then XMSS sign and return. A crash before the persist spends nothing; a crash after it burns the position.">
+    <rect class="pub" x="20" y="40" width="180" height="60" rx="8"/><text class="t" x="110" y="66" text-anchor="middle">Read next = i</text><text class="s" x="110" y="86" text-anchor="middle">exclusive owner</text>
+    <rect class="pub" x="230" y="40" width="180" height="60" rx="8"/><text class="t" x="320" y="66" text-anchor="middle">Persist next = i+1</text><text class="s" x="320" y="86" text-anchor="middle">rollback-protected</text>
+    <rect class="pub" x="500" y="40" width="180" height="60" rx="8"/><text class="t" x="590" y="66" text-anchor="middle">XMSS sign</text><text class="s" x="590" y="86" text-anchor="middle">one reserved leaf</text>
+    <rect class="pub" x="710" y="40" width="180" height="60" rx="8"/><text class="t" x="800" y="66" text-anchor="middle">Return record</text><text class="s" x="800" y="86" text-anchor="middle">+ active certs</text>
+    <path class="ar" d="M200,70H226" marker-end="url(#aI)"/><path class="ar" d="M410,70H496" marker-end="url(#aI)"/><path class="ar" d="M680,70H706" marker-end="url(#aI)"/>
+    <path class="arM" d="M455,14V210" stroke-dasharray="6 5"/>
+    <text class="mg" x="463" y="130">position i is spent from here</text>
+    <rect class="zn" x="20" y="150" width="427" height="56" rx="8"/><text class="nh" x="233" y="183" text-anchor="middle">Crash before: nothing spent, next is still i</text>
+    <rect class="znM" x="463" y="150" width="427" height="56" rx="8"/><text class="nh" x="676" y="183" text-anchor="middle">Crash after: position i burned, a retry signs at i+1</text>
+   </svg></div>
+   <figcaption>A persistence error or any doubt about ownership stops signing until the authoritative state is recovered. Lower-level XMSS code must honour the same reservations, including skips after a crash.</figcaption>
+  </figure>
+  <table class="stack" style="margin-top:22px">
+   <thead><tr><th>Transition</th><th>Required behaviour</th></tr></thead>
+   <tbody>
+    <tr><td class="k">Reserve a position</td><td>Atomically select <code>i = next</code> and persist <code>next = i+1</code> under rollback protection <b>before invoking XMSS signing</b>. The physical leaf follows from that reservation. A crash after this write consumes the position. A persistence error or uncertainty about ownership stops signing until the authoritative state is recovered.</td></tr>
+    <tr><td class="k">Activate a child</td><td>Build its public descriptor, reserve one parent position, sign it once, and durably install the exact certificate with the child's address and counter zero. Activate the child only if the whole installation commits. If a crash consumes the position before activation commits, skip its whole subtree.</td></tr>
+    <tr><td class="k">Sign a document</td><td>With a complete active branch, reserve a bottom position and create the message record; return it with the active certificates. If delivery or signing fails after reservation, a retry consumes a fresh position. An application holding an already stored complete signature can retransmit those exact bytes.</td></tr>
+    <tr><td class="k">Roll over</td><td>Finish the active child even if its parent counter already equals its limit. When the bottom is exhausted, close it and return to the nearest ancestor with an unused position. Close exhausted ancestors with no live child. Certify the new child and descend as needed. Drop inactive certificates and caches after committing the updated state.</td></tr>
+    <tr><td class="k">Exhaust the root</td><td>Once the root has no unused position <b>and no live child with remaining capacity</b>, return <code>exhausted</code> on every later signing request. A successor has a new public key and needs its own authenticated distribution.</td></tr>
+    <tr><td class="k">Restart or restore</td><td>Resume only from a verified, rollback-protected current state under exclusive ownership. Public traversal caches can be rebuilt from the seed. If a committed active certificate is lost, abandon that entire child if the parent allocation is provably current. If an authoritative allocation boundary cannot be established, retire the affected root. A seed alone cannot authorize resumption.</td></tr>
+   </tbody>
+  </table>
+  <p style="margin-top:16px">These transitions permit one active branch and bounded state. Atomic file replacement handles torn writes but cannot detect restoration of a whole old snapshot, so the state service must provide both rollback detection and exclusive allocation, including across clones: a hardware-backed monotonic state, or an independent durable allocator with fencing. <a href="https://www.rfc-editor.org/rfc/rfc10033.html#section-5">RFC 10033 on allocation and backup</a> · <a href="https://csrc.nist.gov/pubs/sp/800/208/final">NIST SP 800-208</a></p>
+ </div>
+</section>
+
+<section class="band z" id="cap">
+ <div class="in">
+  <h2>Storage grows with the sum of the levels, capacity with their product</h2>
+  <div class="two">
+   <div>
+    <p>Nominal message capacity is <code>b<sup>d</sup></code>. Ancestor certificates use dedicated upper-level positions, so every bottom position stays available for one message unless an interrupted allocation burns it. The signer builds only active slots: the published root needs the root slot's chain and XMSS keys, the first message needs the first child at each remaining level, and each bottom rollover repeats that local setup.</p>
+    <div class="meter"><span>Full chain cache</span><div style="width:100%"></div><b>6,144 values, 384 KiB</b></div>
+    <div class="meter"><span>Stride-32 checkpoints</span><div style="width:3.125%"></div><b>192 values, 12 KiB</b></div>
+    <p>For stride <code>a</code>, keep <code>z[a], z[2a], …</code> through the last multiple, and <code>z[b]</code> when needed. To produce <code>z[i+1]</code>, start from the stored point with the smallest index at least <code>i+1</code> and hash it forward by the difference: at most 31 links for stride 32.</p>
+   </div>
+   <figure>
+    <div class="scroll"><svg class="dg" viewBox="0 0 900 240" style="min-width:740px" role="img" aria-label="One slot chain of 2,048 values with 64 stored checkpoints. Zooming into z64 to z96: to disclose z83 for position 82, start at the checkpoint z96 and apply Link 13 times.">
+     <text x="40" y="20">One slot chain of 2,048 values, a checkpoint every 32</text>
+     <rect class="strip" x="40" y="30" width="820" height="18" rx="3"/>
+     <g id="cps"></g>
+     <rect x="64" y="27" width="16" height="24" rx="2" style="fill:none;stroke:var(--mag);stroke-width:2"/>
+     <path class="fan" d="M64,66L80,66L860,122L40,122Z"/>
+     <g id="cells"></g>
+     <path class="arM" d="M847,180H530" marker-end="url(#aM)"/>
+     <text class="mg" x="688" y="202" text-anchor="middle">Link 13 times: z[96] → z[83]</text>
+     <text class="s" x="40" y="230">z[64]</text><text class="s mg" x="525" y="230" text-anchor="middle">z[83], position 82's disclosure</text><text class="s" x="860" y="230" text-anchor="end">z[96]</text>
+    </svg></div>
+    <figcaption>Cobalt cells are stored checkpoints. With a full cache and one active branch, chain storage is 3 × 2,048 values; with checkpoints, 3 × 64. The message positions number 2,048³.</figcaption>
+   </figure>
+  </div>
+  <table class="stack" style="margin-top:22px">
+   <thead><tr><th>Three levels of 2,048</th><th>Value under the example profile</th></tr></thead>
+   <tbody>
+    <tr><td class="k">First message address</td><td><code>(0, 0, 0)</code></td></tr>
+    <tr><td class="k">First bottom slot rollover</td><td>Ordinal 2,047 is <code>(0, 0, 2047)</code>; ordinal 2,048 is <code>(0, 1, 0)</code>. The root certificate stays the same.</td></tr>
+    <tr><td class="k">First middle slot rollover</td><td>Ordinal 4,194,304 is <code>(1, 0, 0)</code>. The root certifies a fresh middle slot.</td></tr>
+    <tr><td class="k">Last message</td><td>Ordinal 8,589,934,591 at <code>(2047, 2047, 2047)</code></td></tr>
+    <tr><td class="k">Disclosure values, all active chains cached</td><td>3 × 2,048 = 6,144 values, <b>384 KiB</b> at 64 bytes each. This includes the three tails; the three public endpoints are in the descriptors.</td></tr>
+    <tr><td class="k">Disclosure values, stride-32 checkpoints</td><td>3 × 64 = 192 values, <b>12 KiB</b>, plus at most 31 link computations to rebuild any disclosure on a chain.</td></tr>
+    <tr><td class="k">XMSS and descriptor sizes</td><td>WOTS+ signature 8,384 bytes. Height-10 XMSS signature 4 + 64 + 8,384 + 10 × 64 = 9,092 bytes. Descriptor 64 + 2 × 132 = 328 bytes. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-5.3">RFC 8391 §5.3</a></td></tr>
+    <tr><td class="k">Root public key</td><td>Configuration 5 bytes, instance value 64 bytes, root descriptor 328 bytes: <b>397 bytes</b>.</td></tr>
+    <tr><td class="k">Detached signature</td><td>One profile byte and three records of 4 + 64 + 9,092 bytes plus two child descriptors of 328 bytes: <b>28,137 bytes</b>, independent of position, document size and earlier traffic.</td></tr>
+    <tr><td class="k">Verifier work from the root</td><td>Three XMSS verifications plus (i₀+1) + (i₁+1) + (i₂+1) link evaluations. The first signature costs 3 links; the last costs 6,144.</td></tr>
+    <tr><td class="k">Work to create one slot descriptor</td><td>2,048 disclosure links and two height-10 XMSS public keys. The WOTS+ public keys use 131 chains of 15 steps each, totaling 4,024,320 WOTS+ steps per slot, plus secret derivation, L-tree compression, and Merkle hashing.</td></tr>
+   </tbody>
+  </table>
+  <p style="margin-top:16px"><b>What fits in storage.</b> Besides the disclosures, the signer needs the seed, durable allocation state, active certificates and memory for XMSS; here the two cached parent records take 18,976 bytes together. Cryptographic working storage can stay well below 384 KiB by using the 12 KiB checkpoint schedule and generating XMSS Merkle paths one block at a time with a stack of subtree roots: a height-10 stack and a 10-node authentication path take hundreds of bytes each, and a WOTS+ public key needs 8,384 bytes for in-place L-tree reduction. Faster implementations can cache complete Merkle trees. Process overhead, application payloads and the storage of the rollback-protection service fall outside this accounting. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-4.1.9">Tree traversal, RFC 8391 §4.1.9</a></p>
+ </div>
+</section>
+
+<section class="band" id="sec">
+ <div class="in">
+  <h2>Authority comes from XMSS; the chain adds linkage, not secrecy of order</h2>
+  <div class="grid2">
+   <div class="panel"><h3>Message authenticity</h3><p>Start at the first place an accepted path diverges from one the signer authorized. A substituted child descriptor needs a valid parent XMSS signature on a different child record. If all child records are authentic, a different context or message needs a valid bottom XMSS signature on a different byte string. Canonical framing distinguishes every such input. The argument depends on independent-looking derived keys, correct XMSS verification, collision resistance of the root identifier, and one signing invocation per physical leaf. Each disclosure is authenticated inside its signed record; preimage resistance additionally keeps unreleased positions unpredictable.</p></div>
+   <div class="panel"><h3>What observing a signature reveals</h3><p>The tuple identifies the signing slot and the position within it, and so the nominal allocation order. Hashing a later token recovers earlier tokens in the same slot, but tokens cannot authorize new messages or child keys. An observer can copy a whole valid signature; applications that need an action to happen once should sign a transaction identifier and track its consumption. The position is no trusted timestamp and no evidence that every earlier position was used or delivered.</p></div>
+   <div class="panel"><h3>Compromise</h3><p>A retained master seed regenerates past and future signing keys, so its compromise defeats authenticity even for unused messages at old addresses. The scheme makes no forward-security claim. The chain tail at a final position is safe to disclose because it is derived independently of all signing secrets.</p></div>
+   <div class="panel"><h3>Assurance</h3><p>RFC 8391 specifies the 64-byte XMSS parameters. The recursive protocol has no established concrete quantum-security bound. NIST SP 800-208 profiles 192- and 256-bit hash outputs. <a href="https://www.rfc-editor.org/rfc/rfc8391.html#section-9">RFC 8391 §9</a> · <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf">NIST SP 800-208</a></p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band z" id="vec">
+ <div class="in two">
+  <div>
+   <h2>Test vector for profile 0x22</h2>
+   <p>Profile <code>0x22</code> (three layers of 2,048 positions), WOTS+ type 2, seed bytes <code>00 01 02 … 3f</code>, context ASCII <code>example</code> and message <code>U32(0)</code> at <code>(0,0,0)</code>. The regular deterministic XMSS derivations produce this vector.</p>
+   <table>
+    <thead><tr><th>Output</th><th>Expected value</th></tr></thead>
+    <tbody>
+     <tr><td class="k">Root identifier R</td><td class="hex">cd9ceb68e2a839f9cca3ec35cf6e53bcef0ccc9d59322c782f7c799091ab74fd858a7239bff12ec1d77da488c98f73f9548dc508b8e8ce40a1c1fe140e1764a4</td></tr>
+     <tr><td class="k">Signature length</td><td>28,137 bytes</td></tr>
+     <tr><td class="k">SHA-512 of signature</td><td class="hex">3cfce53ac9a60b7780102cc4484fdb355c215bf99f442fac405515cb50ec011afd398f337a7b103450d48cc9269b043abbcb50761c4be450cd9ff68093215999</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>Functional checks reported by the specification</h3>
+   <ul>
+    <li>Checked the XMSS signatures against the <a href="https://github.com/XMSS/xmss-reference/tree/171ccbd26f098542a67eb5d2b128281c80bd71a6">authors’ reference verifier</a> with parameter identifier 4.</li>
+    <li>Verified the first and last positions of a single layer of 512. Both tested profiles verified in reverse order and rejected each of the 255 substituted profile bytes, altered context and document, corrupted fields and wrong lengths.</li>
+    <li>Full 2,048 profile: generated and verified signatures across the 1,023/1,024 XMSS block boundary, across the 2,047/2,048 message rollover, and at the final address; regenerated every disclosure from stride-32 checkpoints on three example chains.</li>
+    <li>Toy allocator outside the v3 wire format: enumerated all 6,724 completion traces for <code>(2, 2, 3)</code> where each reservation either succeeds or is consumed by a crash before child activation or message delivery. Every trace reached exhaustion, spent each addressed position at most once, and delivered surviving messages in increasing allocation order.</li>
+   </ul>
+   <p class="sm">These are functional checks of the construction under a backend that implements the atomic transitions of §6. Production rollback protection needs verification against the chosen state backend.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in"><p>Drawn from <code>cylor-xmss-spec.md</code>, functional specification version 3, 11 December 2026. All figures are the specification's own; the header seal is generated from the test vector's root identifier R.</p></div>
+</footer>
+
+<script>
+{
+const B=2048,B2=B*B,TOT=B2*B;
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+
+/* seal from R */
+const RH='cd9ceb68e2a839f9cca3ec35cf6e53bcef0ccc9d59322c782f7c799091ab74fd858a7239bff12ec1d77da488c98f73f9548dc508b8e8ce40a1c1fe140e1764a4';
+const by=RH.match(/../g).map(h=>parseInt(h,16));
+let sp='<circle cx="120" cy="120" r="117"/><circle cx="120" cy="120" r="14"/>';
+[[96,9,20],[66,8,14],[38,6,8]].forEach(([r0,a0,n0],k)=>{
+ const n=n0+by[k*2]%5,amp=a0+by[k*2+1]%5,m=11;
+ for(let j=0;j<m;j++){
+  let d='';
+  for(let t=0;t<=360;t++){
+   const th=t/360*Math.PI*2,rr=r0+amp*Math.sin(n*th+j*2*Math.PI/m);
+   d+=(t?'L':'M')+(120+rr*Math.cos(th)).toFixed(1)+','+(120+rr*Math.sin(th)).toFixed(1);
+  }
+  sp+=`<path d="${d}Z"/>`;
+ }
+});
+$('seal').innerHTML=sp;
+
+/* live tree */
+const st={d:[4,17,9]};
+const zf=$('zf'),zs=$('zs');
+const drawZoom=()=>{
+ const W=zf.clientWidth,H=zf.clientHeight;
+ if(!W||!H)return;
+ const nar=W<560;
+ const pl=1,pr=W-1,xa=pl+32,xb=pr-14,sw=xb-xa;
+ const ph=64,hdr=24,sh=24,cardH=50,cardW=nar?150:180,mfan=40;
+ const fan=Math.max(36,(H-6-3*ph-6-mfan-cardH-4)/2);
+ const X=i=>xa+(i+.5)/B*sw;
+ const names=nar?['Root','Middle','Bottom']:['Root slot','Middle slot','Bottom slot'];
+ const py=[0,1,2].map(l=>6+l*(ph+fan));
+ let o='';
+ for(let l=0;l<3;l++){
+  const y=py[l],sy=y+hdr+6,i=st.d[l],xi=X(i),cy=sy+sh/2,n=i+1;
+  o+=`<rect class="pan" x="${pl}" y="${y}" width="${pr-pl}" height="${ph}" rx="8"/>`;
+  o+=`<text class="hd" x="${pl+14}" y="${y+20}">${names[l]} (${st.d.slice(0,l).join(', ')})</text>`;
+  o+=`<text class="hm" x="${xb}" y="${y+20}" text-anchor="end">${fmt(n)} ${n==1?'hash':'hashes'} to z₀</text>`;
+  o+=`<rect class="strip" x="${xa}" y="${sy}" width="${sw}" height="${sh}" rx="3"/>`;
+  if(i>0)o+=`<rect class="used" x="${xa}" y="${sy}" width="${(i/B*sw).toFixed(1)}" height="${sh}"/>`;
+  if(i<B-1)o+=`<rect class="sec" x="${(xa+(i+1)/B*sw).toFixed(1)}" y="${sy}" width="${((B-1-i)/B*sw).toFixed(1)}" height="${sh}"/>`;
+  for(let k=1;k<16;k++){const x=(xa+k*128/B*sw).toFixed(1);o+=`<line class="${k==8?'blk':'tk'}" x1="${x}" x2="${x}" y1="${sy}" y2="${sy+sh}"/>`;}
+  if(xi-xa>34)o+=`<line class="walk" x1="${(xi-5).toFixed(1)}" y1="${cy}" x2="${xa+17}" y2="${cy}" marker-end="url(#aM)"/>`;
+  o+=`<circle class="z0" cx="${xa}" cy="${cy}" r="13"/><text class="z0t" x="${xa}" y="${cy+5}" text-anchor="middle">z₀</text>`;
+  o+=`<rect class="cur" x="${(xi-2).toFixed(1)}" y="${sy-6}" width="4" height="${sh+12}" rx="2"/>`;
+  const sb=sy+sh+6;
+  if(l<2){
+   const ny=py[l+1];
+   o+=`<path class="fan" d="M${(xi-2).toFixed(1)},${sb}L${(xi+2).toFixed(1)},${sb}L${pr},${ny}L${pl},${ny}Z"/>`;
+   const addr=st.d.slice(0,l+1).join(', ');
+   const lab=nar?`certifies D(${addr})`:`position ${fmt(i)} certifies child D(${addr})`;
+   const tw=lab.length*7.4;
+   const mx=Math.min(Math.max(xi/2+(pl+pr)/4,tw/2+6),W-tw/2-6);
+   o+=`<text class="fl" x="${mx.toFixed(1)}" y="${((sb+ny)/2+5).toFixed(1)}" text-anchor="middle">${lab}</text>`;
+  }else{
+   const cx=Math.min(Math.max(xi,pl+cardW/2+4),pr-cardW/2-4),ct=sb+mfan;
+   o+=`<path class="fan" d="M${(xi-2).toFixed(1)},${sb}L${(xi+2).toFixed(1)},${sb}L${cx+cardW/2},${ct}L${cx-cardW/2},${ct}Z"/>`;
+   o+=`<path class="doc" d="M${cx-cardW/2},${ct}h${cardW-14}l14,14v${cardH-14}h${-cardW}z"/>`;
+   o+=`<text class="hd" x="${cx}" y="${ct+21}" text-anchor="middle">position ${fmt(i)} signs</text><text class="dt2" x="${cx}" y="${ct+40}" text-anchor="middle">context ‖ M</text>`;
+  }
+ }
+ zs.innerHTML=o;
+};
+const zro=new ResizeObserver(drawZoom);
+zro.observe(zf);
+
+const upd=()=>{
+ const [a,b,c]=st.d,ord=a*B2+b*B+c;
+ $('tup').textContent=`(${a}, ${b}, ${c})`;
+ $('ord').textContent=fmt(ord);
+ $('work').textContent=fmt(a+b+c+3);
+ st.d.forEach((v,l)=>{const s=$('d'+l);s.value=v;s.style.setProperty('--p',(v/(B-1)*100)+'%');$('o'+l).textContent=v;});
+ $('nxt').textContent=c<B-1?`Reuses both certificates. Its bottom disclosure z[${fmt(c+2)}] hashes once to this one's z[${fmt(c+1)}].`
+  :b<B-1?`Rolls the bottom slot: middle position ${fmt(b+1)} certifies a fresh bottom slot and the message lands at (${a}, ${b+1}, 0). The root certificate stays.`
+  :a<B-1?`Rolls the middle slot: root position ${fmt(a+1)} certifies a fresh middle slot, which certifies a fresh bottom slot, at (${a+1}, 0, 0).`
+  :`Does not exist. This is the last position; every later request returns exhausted.`;
+ $('next').disabled=ord===TOT-1;
+ drawZoom();
+};
+[0,1,2].forEach(l=>$('d'+l).addEventListener('input',e=>{st.d[l]=+e.target.value;upd();}));
+$('next').addEventListener('click',()=>{
+ let o=st.d[0]*B2+st.d[1]*B+st.d[2]+1;
+ if(o>=TOT)return;
+ st.d=[Math.floor(o/B2),Math.floor(o/B)%B,o%B];upd();
+});
+$('rand').addEventListener('click',()=>{st.d=st.d.map(()=>Math.floor(Math.random()*B));upd();});
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{st.d=b.dataset.t.split(',').map(Number);upd();}));
+upd();
+
+/* position-packing tree levels, checkpoint diagram */
+let lv='';
+for(let k=1;k<10;k++){const y=222-k*15,hw=(y-72)/150*204;lv+=`<line class="lv" x1="${244-hw}" x2="${244+hw}" y1="${y}" y2="${y}"/><line class="lv" x1="${656-hw}" x2="${656+hw}" y1="${y}" y2="${y}"/>`;}
+$('lvls').innerHTML=lv;
+let cp='';
+for(let k=1;k<=64;k++)cp+=`<circle class="z0" cx="${(40+k*12.8).toFixed(1)}" cy="60" r="2.6"/>`;
+$('cps').innerHTML=cp;
+const cw=820/33;let ce='';
+for(let j=64;j<=96;j++){
+ const x=40+(j-64)*cw,c=(j==64||j==96)?'z0':j==83?'cur':j>83?'znM':'strip';
+ ce+=`<rect class="${c}" x="${(x+1).toFixed(1)}" y="128" width="${(cw-2).toFixed(1)}" height="32" rx="2"/>`;
+}
+$('cells').innerHTML=ce;
+
+/* byte anatomy */
+const bars=[
+ ['Root public key',397,[['bI','cfg',5],['bS','N',64],['bC','z[0]',64],['bT','XMSS pk 0',132],['bT','XMSS pk 1',132]]],
+ ['Detached signature',28137,[['bI','profile',1],['bC','child record, root position',9488],['bC','child record, middle position',9488],['bM','message record',9160]]],
+ ['One child record',9488,[['bI','digit',4],['bM','disclosure r',64],['bT','child descriptor',328],['bC','XMSS signature',9092]]],
+ ['One XMSS signature, height 10',9092,[['bI','q',4],['bS','randomizer',64],['bC','WOTS+ signature',8384],['bT','path 10 × 64',640]]],
+ ['One WOTS+ signature',8384,[['bC','128 message digits × 64',8192],['bT','3 checksum digits × 64',192]]]
+];
+$('anat').innerHTML=bars.map(([t,tot,ps])=>`<div class="bh">${t}<span>${fmt(tot)} bytes</span></div><div class="bytes">${ps.map(([c,n,v])=>`<span class="${c}" style="--w:${v}" title="${n}: ${fmt(v)} bytes">${n}</span>`).join('')}</div><ul class="key">${ps.map(([c,n,v])=>`<li>${n} <b>${fmt(v)}</b></li>`).join('')}</ul>`).join('');
+
+/* size calculator */
+
+const calc=()=>{
+ const d = Number($('cD').value);
+ const b = Number($('cB').value);
+ const exponent = Math.log2(b);
+ const profile = ((d - 1) << 4) | (exponent - 9);
+ const h = exponent >= 20 ? 20 : exponent >= 16 ? 16 : 10;
+ const g = Math.ceil(b / 2**h);
+ const descriptor = 64 + 132*g;
+ const xmss = 4 + 64 + 131*64 + 64*h;
+ const pk = 69 + descriptor;
+ const sig = 1 + d*(68 + xmss) + (d - 1)*descriptor;
+ const cap = BigInt(b) ** BigInt(d);
+ const sum = d*b;
+ const results = [
+   ['Profile byte', '0x' + profile.toString(16).toUpperCase().padStart(2, '0')],
+   ['Message positions', cap.toLocaleString('en-US')],
+   ['Public key', fmt(pk) + ' bytes'],
+   ['Detached signature', fmt(sig) + ' bytes'],
+   ['Worst-case links to verify', fmt(sum)],
+   ['Full chain cache', fmt(sum*64) + ' bytes']
+ ];
+ $('cO').innerHTML = results.map(([name,value]) => `<div><span>${name}</span><b>${value}</b></div>`).join('');
+ $('cL').tBodies[0].innerHTML = Array.from({length:d}, (_,layer) =>
+   `<tr><td>${layer}</td><td class="n">${fmt(b)}</td><td class="n">${h}</td><td class="n">${fmt(g)}</td><td class="n">${fmt(descriptor)} B</td><td class="n">${fmt(xmss)} B</td></tr>`).join('');
+};
+$('cB').addEventListener('change', calc);
+$('cD').addEventListener('change', calc);
+calc();
+
+const sha512=(()=>{
+ const M=(1n<<64n)-1n,P=[];for(let n=2;P.length<80;n++)if(P.every(p=>n%p))P.push(n);
+ const iroot=(v,k)=>{const K=BigInt(k);let x=1n<<BigInt(Math.ceil(v.toString(2).length/k)+1);for(;;){const y=((K-1n)*x+v/x**(K-1n))/K;if(y>=x)return x;x=y;}};
+ const K=P.map(p=>iroot(BigInt(p)<<192n,3)&M),H0=P.slice(0,8).map(p=>iroot(BigInt(p)<<128n,2)&M);
+ const rot=(x,n)=>((x>>n)|(x<<(64n-n)))&M;
+ return m=>{
+  const l=m.length,nb=Math.ceil((l+17)/128)*128,b=new Uint8Array(nb);b.set(m);b[l]=128;
+  const dv=new DataView(b.buffer);dv.setBigUint64(nb-8,BigInt(l)*8n);
+  const h=H0.slice(),w=new Array(80);
+  for(let o=0;o<nb;o+=128){
+   for(let t=0;t<80;t++){if(t<16)w[t]=dv.getBigUint64(o+t*8);else{const a=w[t-15],c=w[t-2];w[t]=(w[t-16]+(rot(a,1n)^rot(a,8n)^(a>>7n))+w[t-7]+(rot(c,19n)^rot(c,61n)^(c>>6n)))&M;}}
+   let [A,Bb,C,D,E,F,G,Hh]=h;
+   for(let t=0;t<80;t++){
+    const t1=(Hh+(rot(E,14n)^rot(E,18n)^rot(E,41n))+((E&F)^(~E&M&G))+K[t]+w[t])&M;
+    const t2=((rot(A,28n)^rot(A,34n)^rot(A,39n))+((A&Bb)^(A&C)^(Bb&C)))&M;
+    Hh=G;G=F;F=E;E=(D+t1)&M;D=C;C=Bb;Bb=A;A=(t1+t2)&M;
+   }
+   [A,Bb,C,D,E,F,G,Hh].forEach((v,i)=>{h[i]=(h[i]+v)&M;});
+  }
+  const out=new Uint8Array(64),ov=new DataView(out.buffer);h.forEach((v,i)=>ov.setBigUint64(i*8,v));return out;
+ };
+})();
+
+/* WOTS+ chains and L-tree */
+const enc=new TextEncoder(),of=$('of'),osg=$('osg');
+const NC=131,ot={a:[],q:new Uint8Array(64),sum:0,sel:0};
+const olay=()=>{const W=of.clientWidth,H=of.clientHeight,mL=W<560?8:62,cw=(W-mL-8)/(NC+1.5);return{W,H,mL,cw,X:i=>mL+(i+(i>127?1.5:0)+.5)*cw};};
+const otsCalc=()=>{
+ const q=sha512(enc.encode($('otx').value)),a=[];
+ q.forEach(v=>a.push(v>>4,v&15));
+ let s=0;a.forEach(v=>{s+=15-v;});
+ a.push(s>>8&15,s>>4&15,s&15);
+ Object.assign(ot,{a,q,sum:s});
+};
+const ltree=X=>{
+ let cur=[...Array(NC)].map((_,i)=>({x:X(i)}));const lv=[cur];
+ while(cur.length>1){
+  const nx=[];
+  for(let i=0;i<cur.length>>1;i++)nx.push({x:(cur[2*i].x+cur[2*i+1].x)/2,k:[2*i,2*i+1]});
+  if(cur.length&1)nx.push({x:cur[cur.length-1].x,k:[cur.length-1],c:1});
+  lv.push(nx);cur=nx;
+ }
+ return lv;
+};
+const drawOts=()=>{
+ const {W,H,mL,cw,X}=olay();if(!W||!H)return;
+ const nar=W<560,yLf=40,tot=H-yLf-50,ly=tot*.4/8,dy=tot*.6/15,yT=yLf+8*ly,y0=yT+15*dy,Y=s=>y0-s*dy;
+ const lw=Math.max(1,Math.min(3,cw*.32)),r=Math.max(1.6,Math.min(4,cw*.42)),rn=Math.max(1.4,Math.min(3,cw*.3));
+ const lv=ltree(X),sx=X(ot.sel);
+ let o=`<rect class="selc" x="${(sx-cw/2-1).toFixed(1)}" y="${(yT-8).toFixed(1)}" width="${(cw+2).toFixed(1)}" height="${(y0-yT+18).toFixed(1)}" rx="2"/>`;
+ for(let s=0;s<=15;s++){const y=Y(s).toFixed(1);o+=`<line class="tk" x1="${mL}" x2="${W-8}" y1="${y}" y2="${y}"/>`;}
+ if(!nar)o+=`<text class="mu" x="${mL-8}" y="${(Y(15)+5).toFixed(1)}" text-anchor="end">step 15</text><text class="mu" x="${mL-8}" y="${(Y(0)+5).toFixed(1)}" text-anchor="end">step 0</text><text class="mu" x="${mL-8}" y="${((yT+yLf)/2+5).toFixed(1)}" text-anchor="end">L-tree</text>`;
+ let idx=ot.sel,nodes='';
+ for(let L=1;L<lv.length;L++){
+  const yc=yT-(L-1)*ly,yp=yT-L*ly;
+  lv[L].forEach(n=>{n.k.forEach(c=>{o+=`<line class="${c===idx?'lth':n.c?'ltc':'ltl'}" x1="${lv[L-1][c].x.toFixed(1)}" y1="${yc.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${yp.toFixed(1)}"/>`;});
+   if(L<lv.length-1)nodes+=`<circle class="ltn" cx="${n.x.toFixed(1)}" cy="${yp.toFixed(1)}" r="${rn.toFixed(1)}"/>`;});
+  idx>>=1;
+ }
+ const lf=lv[lv.length-1][0];
+ o+=nodes+`<circle class="pn" cx="${lf.x.toFixed(1)}" cy="${yLf}" r="7"/><text class="hd" x="${lf.x.toFixed(1)}" y="${yLf-15}" text-anchor="middle">leaf q, into the Merkle climb</text>`;
+ ot.a.forEach((a,i)=>{
+  const x=X(i).toFixed(1);
+  if(a>0)o+=`<line class="secl" x1="${x}" x2="${x}" y1="${Y(0)}" y2="${Y(a).toFixed(1)}" stroke-width="${lw.toFixed(1)}"/>`;
+  if(a<15)o+=`<line class="verl" x1="${x}" x2="${x}" y1="${Y(a).toFixed(1)}" y2="${Y(15).toFixed(1)}" stroke-width="${lw.toFixed(1)}"/>`;
+  o+=`<rect class="xsq" x="${(X(i)-r).toFixed(1)}" y="${(Y(0)-r).toFixed(1)}" width="${(2*r).toFixed(1)}" height="${(2*r).toFixed(1)}"/>`;
+  o+=`<circle class="topn" cx="${x}" cy="${Y(15).toFixed(1)}" r="${(r*.8).toFixed(1)}"/><circle class="cur" cx="${x}" cy="${Y(a).toFixed(1)}" r="${r.toFixed(1)}"/>`;
+ });
+ const a=ot.a[ot.sel],right=sx<W-90;
+ o+=`<text class="mg" x="${(sx+(right?r+6:-r-6)).toFixed(1)}" y="${(Y(a)+5).toFixed(1)}" text-anchor="${right?'start':'end'}">digit ${a}</text>`;
+ const b0=X(0)-cw/2,b1=X(127)+cw/2,c0=X(128)-cw/2,c1=X(130)+cw/2;
+ o+=`<path class="ar" d="M${b0.toFixed(1)},${(y0+12).toFixed(1)}v6H${b1.toFixed(1)}v-6M${c0.toFixed(1)},${(y0+12).toFixed(1)}v6H${c1.toFixed(1)}v-6"/>`;
+ o+=`<text x="${((b0+b1)/2).toFixed(1)}" y="${(y0+38).toFixed(1)}" text-anchor="middle">128 digits of M′</text><text x="${c1.toFixed(1)}" y="${(y0+38).toFixed(1)}" text-anchor="end">checksum</text>`;
+ osg.innerHTML=o;
+};
+const otsUpd=()=>{
+ const i=ot.sel,a=ot.a[i],pl=n=>n==1?'':'s';
+ const hx=[...ot.q].map(v=>v.toString(16).padStart(2,'0')).join('');
+ $('ohex').innerHTML=[...hx].map((c,k)=>k===i?`<span class="hl">${c}</span>`:c).join('');
+ const cs=ot.sum.toString(16).padStart(3,'0');
+ $('osc').innerHTML=`<b>${ot.sum}</b>, hex ${[...cs].map((c,k)=>k===i-128?`<span class="hl">${c}</span>`:c).join('')}`;
+ const sa=ot.a.reduce((x,y)=>x+y,0);
+ $('oss').textContent=fmt(sa);$('osv').textContent=fmt(1965-sa);$('osh').textContent=fmt(1+3*(1965-sa)+560);
+ $('oso').textContent=i;$('osl').value=i;$('osl').style.setProperty('--p',i/130*100+'%');
+ $('odet').textContent=`Chain ${i}${i>127?', a checksum chain':''}: digit ${a}. The signer ran its secret start through ${a} step${pl(a)} and put the result in the signature; the verifier runs it ${15-a} more step${pl(15-a)} to reach top ${i}, then up the highlighted branch of the L-tree.`;
+ drawOts();
+};
+$('otx').addEventListener('input',()=>{otsCalc();otsUpd();});
+$('osl').addEventListener('input',e=>{ot.sel=+e.target.value;otsUpd();});
+osg.addEventListener('click',e=>{const {X}=olay(),x=e.clientX-osg.getBoundingClientRect().left;let best=0;for(let i=1;i<NC;i++)if(Math.abs(X(i)-x)<Math.abs(X(best)-x))best=i;ot.sel=best;otsUpd();});
+const oro=new ResizeObserver(drawOts);oro.observe(of);
+otsCalc();otsUpd();
+
+/* Merkle path */
+const mf=$('mf'),msv=$('ms');let mq=13;
+const drawMk=()=>{
+ const W=mf.clientWidth,H=mf.clientHeight;if(!W||!H)return;
+ const h=5,top=46,yl=H-84,dy=(yl-top)/h,X=(k,j)=>12+(j+.5)*(W-24)/2**k,Y=k=>top+k*dy;
+ const pth=new Set(),sib=new Set();
+ for(let n=32+mq;n>=1;n>>=1){pth.add(n);if(n>1)sib.add(n^1);}
+ let o='',lb='';
+ for(let k=0;k<h;k++)for(let j=0;j<2**k;j++){const r=2**k+j;for(const c of [2*r,2*r+1]){const on=pth.has(r)&&pth.has(c);o+=`<line class="${on?'pe':'ed'}" x1="${X(k,j).toFixed(1)}" y1="${Y(k).toFixed(1)}" x2="${X(k+1,c-2**(k+1)).toFixed(1)}" y2="${Y(k+1).toFixed(1)}"/>`;}}
+ for(let k=0;k<=h;k++){
+  const sp=(W-24)/2**k,rad=Math.max(3,Math.min(11,sp/2-3));
+  for(let j=0;j<2**k;j++){
+   const r=2**k+j,x=X(k,j).toFixed(1);
+   o+=`<circle class="${r==1?'z0':pth.has(r)?'pn':sib.has(r)?'cur':'nd'}" cx="${x}" cy="${Y(k).toFixed(1)}" r="${r==1?13:rad}"/>`;
+   if(k>0&&sp>=62&&(pth.has(r)||sib.has(r)))lb+=`<text class="${sib.has(r)?'mg':'cb'}" x="${x}" y="${(Y(k)-rad-8).toFixed(1)}" text-anchor="middle">${sib.has(r)?`auth[${h-k}]`:`(${h-k}, ${j})`}</text>`;
+  }
+ }
+ o+=lb+`<text class="hd" x="${X(0,0).toFixed(1)}" y="20" text-anchor="middle">root′ must equal the root in the XMSS key</text>`;
+ const lx=X(h,mq),bw=170,bx=Math.min(Math.max(lx-bw/2,4),W-bw-4),by=H-40;
+ o+=`<path class="ar" d="M${lx.toFixed(1)},${by}V${(yl+15).toFixed(1)}" marker-end="url(#aI)"/>`;
+ o+=`<rect class="pub" x="${bx.toFixed(1)}" y="${by}" width="${bw}" height="32" rx="8"/><text class="nh" x="${(bx+bw/2).toFixed(1)}" y="${by+21}" text-anchor="middle">leaf from the L-tree</text>`;
+ msv.innerHTML=o;
+};
+const mkUpd=()=>{
+ let s=`<li>Leaf: node (0, ${mq}) is the L-tree output of the 131 tops, under address type 1 with L-tree address ${mq}.</li>`;
+ for(let k=0,j=mq;k<5;k++,j>>=1){const p=j>>1,odd=j&1;s+=`<li>Node (${k}, ${j}) is ${odd?`odd, a right child, so auth[${k}] goes on the left`:`even, a left child, so auth[${k}] goes on the right`}: <code>node(${k+1}, ${p}) = RAND_HASH(${odd?`auth[${k}], node(${k}, ${j})`:`node(${k}, ${j}), auth[${k}]`})</code> under address type 2, height ${k}, index ${p}.</li>`;}
+ s+=`<li class="hot">The result is root′. The XMSS signature is valid only if root′ equals the root in the selected public key.</li>`;
+ $('msteps').innerHTML=s;
+ $('mso').textContent=mq;$('msl').value=mq;$('msl').style.setProperty('--p',mq/31*100+'%');
+ drawMk();
+};
+$('msl').addEventListener('input',e=>{mq=+e.target.value;mkUpd();});
+msv.addEventListener('click',e=>{const W=mf.clientWidth,x=e.clientX-msv.getBoundingClientRect().left;mq=Math.max(0,Math.min(31,Math.floor((x-12)/((W-24)/32))));mkUpd();});
+const mro=new ResizeObserver(drawMk);mro.observe(mf);
+mkUpd();
+
+/* copy buttons, stacked table labels */
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',()=>{
+ const t=b.closest('.code').querySelector('pre').textContent;
+ const done=m=>{b.textContent=m;setTimeout(()=>{b.textContent='Copy';},1600);};
+ try{navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>done('Copy blocked'));}catch(e){done('Copy blocked');}
+}));
+document.querySelectorAll('table.stack').forEach(tb=>{const hs=[...tb.tHead.rows[0].cells].map(c=>c.textContent);for(const r of tb.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||'');});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+ARG DEBIAN=docker.io/library/debian:trixie-slim
+FROM ${DEBIAN} AS base
+
+# Only the measured pilot uses a dated archive. Keep Debian signature checks.
+ARG SNAPSHOT=""
+RUN if [ -n "$SNAPSHOT" ]; then \
+        sed -i -E "s|^URIs: http://deb.debian.org/(.*)$|URIs: http://snapshot.debian.org/archive/\\1/$SNAPSHOT/|; /Types: deb/a Check-Valid-Until: no" \
+            /etc/apt/sources.list.d/debian.sources; \
+    fi
+
+# The test initialises its own cluster with peer authentication.
+RUN mkdir -p /etc/postgresql-common && \
+    echo 'create_main_cluster = false' > /etc/postgresql-common/createcluster.conf && \
+    apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+        postgresql-17 libpq-dev libssl-dev pkg-config gcc libc6-dev python3 && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN groupadd --system cylor_clients && \
+    useradd --system --user-group cylor_owner && \
+    useradd --system --user-group cylor_service && \
+    useradd --system --user-group --groups cylor_clients cylor_client && \
+    useradd --system --user-group outsider
+
+WORKDIR /security
+ENV PATH="/usr/lib/postgresql/17/bin:${PATH}"
+
+# Copy through the builder so the host toolchain needs no SELinux relabelling.
+FROM base AS build
+COPY --from=toolchain / /opt/lean
+ENV PATH="/opt/lean/bin:${PATH}"
+COPY lean lean
+RUN cd lean/postgres && lake build
+RUN cd lean/crypto && lake build cylorRef
+
+FROM base
+COPY --from=build /security/lean/postgres/.lake/build/bin lean/postgres/.lake/build/bin
+COPY --from=build /security/lean/crypto/.lake/build/bin/cylorRef lean/crypto/.lake/build/bin/
+COPY lean/postgres/schema.sql lean/postgres/schema.sql
+COPY client client
+COPY model model
+CMD ["python3", "-B", "-u", "model/postgres_accounts.py"]

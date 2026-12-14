@@ -1,0 +1,123 @@
+{
+ "case": "far-0x11",
+ "parameters": {
+  "profile": 17
+ },
+ "environment": {
+  "date": "2026-12-13T09:58:42+00:00",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "cpus": 20,
+  "performance_cpus": "0-7",
+  "efficiency_cpus": "8-19",
+  "pinned_cpu": 7,
+  "governor": "powersave",
+  "memory_kib": 63769508,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-48-generic",
+  "machine": "x86_64",
+  "lean": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "lake": "Lake version 5.0.0-1165156 (Lean version 4.15.0)",
+  "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "python": "3.14.4",
+  "build": "lake build, release: leanc -O3 -DNDEBUG, digest.c and local_store.c with -std=c11",
+  "workers": "one: each request runs on one thread of one process, the driver waits for the reply",
+  "driver_cpus": "8,9,10,11,12,13,14,15,16,17,18,19",
+  "commit": "69c26722850abc1cd529cc8f9bc53c32359542b5",
+  "uncommitted": false,
+  "binary_sha256": {
+   "cylorRef": "23f5d4f2ec463abe7b4c3dd351adf0682a9e33ba2fc7c0f775992a60eaa85c1e",
+   "cylorBench": "ea4ff9e20222067d95f3178b7670042e9d792c634ba771f8643961fd74bebe78"
+  },
+  "store": {
+   "kind": "cylorRef local store: one image, rewritten and synced on every commit",
+   "mount": "store ext4"
+  },
+  "payload": {
+   "context_bytes": 5,
+   "document_bytes": 32
+  },
+  "doubt_limit": 0.01,
+  "timing": {
+   "_ms": "from the request to the whole reply, or from process start to the first line",
+   "_cpu_ms": "processor time of the reference process, user and system",
+   "_wait_ms": "the process, or the driver waiting for its reply, ready to run with no processor: what other work on the machine cost",
+   "_doubt_ms": "how far off the three may be: the driver lost its processor inside the span, the process was not asleep when its clock was read, the process and the driver both waited, or the processor time is more than the span leaves. A series lists only the samples whose doubt is not zero. Above 1% of the wall time the report leaves the sample out"
+  },
+  "load_average": "16.41 15.62 17.31 11/2768 219",
+  "load_average_end": "14.36 15.21 17.13 7/2718 224"
+ },
+ "facts": {
+  "layout": {
+   "depth": 2,
+   "width": 1024,
+   "height": 10,
+   "trees_per_slot": 1,
+   "capacity_log2": 20,
+   "key_bytes": 265,
+   "signature_bytes": 18517,
+   "certificate_bytes": 9356,
+   "signer_store_bytes": 9774,
+   "tree_cache_payload_bytes": 262016,
+   "worst_links": 2048
+  },
+  "upper": [],
+  "last": {
+   "jumps": [{"from": "0", "to": "1023", "skipped_positions": 1047552, "skipped_slot_setups": 1023}, {"from": "1023/1", "to": "1023/1023", "skipped_positions": 1022, "skipped_slot_setups": 0}],
+   "address": "1023/1023",
+   "links": 2048,
+   "then": "exhausted",
+   "state": "exhausted"
+  }
+ },
+ "upper": [],
+ "last": {
+  "create": {
+   "ms": 6732.945,
+   "cpu_ms": 5496.752,
+   "wait_ms": 1208.018,
+   "doubt_ms": 0.0,
+   "exit": 0,
+   "peak_kib": 16532,
+   "user_s": 5.49,
+   "system_s": 0.007,
+   "preempted": 409,
+   "wall_ms": 6734.612
+  },
+  "jumps": [{"from": "0", "to": "1023", "skipped_positions": 1047552, "skipped_slot_setups": 1023}, {"from": "1023/1", "to": "1023/1023", "skipped_positions": 1022, "skipped_slot_setups": 0}],
+  "open_ms": [38.084, 22.659],
+  "open_cpu_ms": [7.906, 8.4],
+  "open_wait_ms": [9.57, 1.262],
+  "open_doubt_ms": {},
+  "restart_ms": [12141.207, 5550.598],
+  "restart_cpu_ms": [10869.067, 5538.593],
+  "restart_wait_ms": [1247.134, 0.873],
+  "restart_doubt_ms": {},
+  "exhausted_ms": 0.037,
+  "exhausted_cpu_ms": 0.016,
+  "exhausted_wait_ms": 0.0,
+  "exhausted_doubt_ms": 0.0,
+  "state": {
+   "next": "exhausted",
+   "signing_calls": 1,
+   "certificate_bytes": [9356]
+  },
+  "verifier": {
+   "exit": 0,
+   "peak_kib": 17872,
+   "user_s": 0.432,
+   "system_s": 0.006,
+   "preempted": 4,
+   "wall_ms": 446.623
+  },
+  "verify_ms": [15.595, 14.387, 14.251, 14.192, 14.282, 14.388, 14.314, 14.41, 14.346, 14.298, 14.305, 14.376, 14.445, 14.424, 14.872, 14.429, 14.643, 14.376, 14.625, 14.406, 14.342, 14.548, 14.492, 14.582, 14.331, 14.554, 14.484, 14.611, 14.502, 14.737],
+  "verify_cpu_ms": [15.457, 14.33, 14.195, 14.13, 14.23, 14.33, 14.245, 14.323, 14.261, 14.217, 14.225, 14.285, 14.353, 14.328, 14.543, 14.334, 14.415, 14.296, 14.312, 14.259, 14.258, 14.287, 14.266, 14.396, 14.282, 14.386, 14.372, 14.371, 14.448, 14.513],
+  "verify_wait_ms": [0.004, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.008, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.08, 0.0, 0.006, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "verify_doubt_ms": {
+   "20": 0.002
+  },
+  "model_accepted": 1,
+  "isolated_verify_ns": [14000478, 13363617, 13272619, 13306084, 13359817, 13416822, 13323173, 13297588, 13402469, 13248011, 13387800, 13334664, 13244536, 13386400, 13331942, 13348365, 13336197, 13359470, 13358171, 13309716]
+ },
+ "seconds": 25.3
+}

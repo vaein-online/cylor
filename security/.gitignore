@@ -1,0 +1,6 @@
+.build/
+lean/.lake/
+model/__pycache__/
+client/__pycache__/
+lean/crypto/.lake/
+lean/postgres/.lake/

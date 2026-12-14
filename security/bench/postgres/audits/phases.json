@@ -1,0 +1,157 @@
+{
+ "case": "phases",
+ "parameters": {
+  "profile": 1,
+  "records": 17,
+  "document_bytes": 1048576,
+  "pg_cpu": 1,
+  "drive": null,
+  "baseline": "f946e2e6a3038192609a93f7cef16521caccf9ac",
+  "probe": true
+ },
+ "environment": {
+  "date": "2026-12-13T21:31:50+00:00",
+  "cpu": "Intel(R) Core(TM) Ultra 7 265K",
+  "cpus": 20,
+  "performance_cpus": "0-7",
+  "efficiency_cpus": "8-19",
+  "pinned_cpu": 0,
+  "governor": "powersave",
+  "memory_kib": 63769508,
+  "os": "Ubuntu 26.04.1 LTS",
+  "kernel": "7.0.0-48-generic",
+  "machine": "x86_64",
+  "lean": "Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)",
+  "lake": "Lake version 5.0.0-1165156 (Lean version 4.15.0)",
+  "cc": "cc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "openssl": "OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)",
+  "python": "3.14.4",
+  "build": "lake build, release: leanc -O3 -DNDEBUG, digest.c and local_store.c with -std=c11",
+  "workers": "one client, one service, one persistent database session",
+  "driver_cpus": "2,3",
+  "commit": "9f5e218338c4c5e0ea9e148baa02f5914d1d2200",
+  "uncommitted": false,
+  "binary_sha256": {
+   "baseline": "d99a4e1350fb099273791e35db59f92a87cf7d45d9fe675328166a8ce0a2d1cd",
+   "packed": "cc86d45e0ca12c142e6856ee8d072a749f0ef02c8945b7260059908b2964964f",
+   "cylorRef": "d032539ce571f0822d51bce71c3bc1caaadad4e4b1cef130d8f197a162da11ee"
+  },
+  "store": {
+   "kind": "cylorService",
+   "mount": "store ext4",
+   "drive": "NVMe CT1000P310SSD8",
+   "postgres": {
+    "autovacuum": "on",
+    "block_size": "8192",
+    "checkpoint_timeout": "5min",
+    "data_checksums": "off",
+    "fsync": "on",
+    "full_page_writes": "on",
+    "max_wal_size": "1GB",
+    "server_version": "17.12 (Ubuntu 17.12-1.pgdg26.04+1)",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on",
+    "wal_compression": "off",
+    "wal_level": "replica",
+    "wal_sync_method": "fdatasync"
+   },
+   "pg_cpu": 1
+  },
+  "payload": {
+   "application_bytes": 13,
+   "document_bytes": 1048576
+  },
+  "doubt_limit": 0.01,
+  "timing": "untimed, reset service VmHWM per stage, cumulative backend VmHWM in KiB",
+  "load_average": "17.69 9.08 7.75 9/3244 460941",
+  "baseline": "f946e2e6a3038192609a93f7cef16521caccf9ac",
+  "load_average_end": "16.08 9.51 7.93 21/3281 462232"
+ },
+ "create_ms": [5351.482],
+ "create_cpu_ms": [5237.303],
+ "create_wait_ms": [23.344],
+ "create_doubt_ms": {},
+ "facts": {
+  "verified": 17,
+  "document_bytes": 1048576,
+  "packed_bytes": 17983433,
+  "charge": 17986153,
+  "transcript_sha256": "ec63d698309502efae862f808696e41134f94d9f6f637fee02ccf2c1c39d3e9c",
+  "commitment": "246dae27c9946bf308d9e14871260f02f3ac93f4da566033e9734162335dab258b9ae23981330d197f499e2a70dd02313f479b98409646e8efc56545ebaab1a6"
+ },
+ "baseline": {
+  "receives": [{"stages": {"start": {"rss_kib": 19584, "peak_kib": 19584}, "request": {"rss_kib": 23712, "peak_kib": 23712}, "decoded": {"rss_kib": 79336, "peak_kib": 95520}, "packed": {"rss_kib": 79336, "peak_kib": 79336}, "admitted": {"rss_kib": 79400, "peak_kib": 79400}, "verified": {"rss_kib": 79408, "peak_kib": 79408}, "update": {"rss_kib": 79408, "peak_kib": 79408}, "encoded": {"rss_kib": 75340, "peak_kib": 119232}, "insert": {"rss_kib": 81560, "peak_kib": 81560}, "readback": {"rss_kib": 81568, "peak_kib": 81568}, "commit": {"rss_kib": 81568, "peak_kib": 81568}}, "after": {"service": {"rss_kib": 81568, "peak_kib": 81568, "threads": 1}, "backend": {"rss_kib": 28072, "peak_kib": 35820}}}, {"stages": {"start": {"rss_kib": 81568, "peak_kib": 81568}, "request": {"rss_kib": 83596, "peak_kib": 83596}, "decoded": {"rss_kib": 102012, "peak_kib": 102012}, "packed": {"rss_kib": 102012, "peak_kib": 102012}, "admitted": {"rss_kib": 102012, "peak_kib": 102012}, "verified": {"rss_kib": 102012, "peak_kib": 102012}, "update": {"rss_kib": 102012, "peak_kib": 102012}, "encoded": {"rss_kib": 109180, "peak_kib": 125536}, "insert": {"rss_kib": 109180, "peak_kib": 109180}, "readback": {"rss_kib": 109180, "peak_kib": 109180}, "commit": {"rss_kib": 109180, "peak_kib": 109180}}, "after": {"service": {"rss_kib": 109180, "peak_kib": 109180, "threads": 1}, "backend": {"rss_kib": 28180, "peak_kib": 36976}}}, {"stages": {"start": {"rss_kib": 109180, "peak_kib": 109180}, "request": {"rss_kib": 109180, "peak_kib": 109180}, "decoded": {"rss_kib": 109180, "peak_kib": 109180}, "packed": {"rss_kib": 109180, "peak_kib": 109180}, "admitted": {"rss_kib": 109180, "peak_kib": 109180}, "verified": {"rss_kib": 109180, "peak_kib": 109180}, "update": {"rss_kib": 109180, "peak_kib": 109180}, "encoded": {"rss_kib": 82536, "peak_kib": 126452}, "insert": {"rss_kib": 83624, "peak_kib": 83624}, "readback": {"rss_kib": 83624, "peak_kib": 83624}, "commit": {"rss_kib": 83624, "peak_kib": 83624}}, "after": {"service": {"rss_kib": 83624, "peak_kib": 83624, "threads": 1}, "backend": {"rss_kib": 28204, "peak_kib": 37016}}}, {"stages": {"start": {"rss_kib": 83624, "peak_kib": 83624}, "request": {"rss_kib": 83624, "peak_kib": 83624}, "decoded": {"rss_kib": 104080, "peak_kib": 104080}, "packed": {"rss_kib": 104080, "peak_kib": 104080}, "admitted": {"rss_kib": 104080, "peak_kib": 104080}, "verified": {"rss_kib": 104080, "peak_kib": 104080}, "update": {"rss_kib": 104080, "peak_kib": 104080}, "encoded": {"rss_kib": 83580, "peak_kib": 127476}, "insert": {"rss_kib": 84688, "peak_kib": 84688}, "readback": {"rss_kib": 84688, "peak_kib": 84688}, "commit": {"rss_kib": 84688, "peak_kib": 84688}}, "after": {"service": {"rss_kib": 84688, "peak_kib": 84688, "threads": 1}, "backend": {"rss_kib": 28296, "peak_kib": 37016}}}, {"stages": {"start": {"rss_kib": 84688, "peak_kib": 84688}, "request": {"rss_kib": 84688, "peak_kib": 84688}, "decoded": {"rss_kib": 105112, "peak_kib": 105112}, "packed": {"rss_kib": 105112, "peak_kib": 105112}, "admitted": {"rss_kib": 105112, "peak_kib": 105112}, "verified": {"rss_kib": 105112, "peak_kib": 105112}, "update": {"rss_kib": 105112, "peak_kib": 105112}, "encoded": {"rss_kib": 84616, "peak_kib": 128508}, "insert": {"rss_kib": 85720, "peak_kib": 85720}, "readback": {"rss_kib": 85720, "peak_kib": 85720}, "commit": {"rss_kib": 85720, "peak_kib": 85720}}, "after": {"service": {"rss_kib": 85720, "peak_kib": 85720, "threads": 1}, "backend": {"rss_kib": 28456, "peak_kib": 37196}}}, {"stages": {"start": {"rss_kib": 85720, "peak_kib": 85720}, "request": {"rss_kib": 85720, "peak_kib": 85720}, "decoded": {"rss_kib": 106144, "peak_kib": 106144}, "packed": {"rss_kib": 106144, "peak_kib": 106144}, "admitted": {"rss_kib": 106144, "peak_kib": 106144}, "verified": {"rss_kib": 106144, "peak_kib": 106144}, "update": {"rss_kib": 106144, "peak_kib": 106144}, "encoded": {"rss_kib": 85648, "peak_kib": 129544}, "insert": {"rss_kib": 86752, "peak_kib": 86752}, "readback": {"rss_kib": 86752, "peak_kib": 86752}, "commit": {"rss_kib": 86752, "peak_kib": 86752}}, "after": {"service": {"rss_kib": 86752, "peak_kib": 86752, "threads": 1}, "backend": {"rss_kib": 28496, "peak_kib": 37364}}}, {"stages": {"start": {"rss_kib": 86752, "peak_kib": 86752}, "request": {"rss_kib": 86752, "peak_kib": 86752}, "decoded": {"rss_kib": 107180, "peak_kib": 107180}, "packed": {"rss_kib": 107180, "peak_kib": 107180}, "admitted": {"rss_kib": 107180, "peak_kib": 107180}, "verified": {"rss_kib": 107180, "peak_kib": 107180}, "update": {"rss_kib": 107180, "peak_kib": 107180}, "encoded": {"rss_kib": 86688, "peak_kib": 130576}, "insert": {"rss_kib": 87792, "peak_kib": 87792}, "readback": {"rss_kib": 87792, "peak_kib": 87792}, "commit": {"rss_kib": 87792, "peak_kib": 87792}}, "after": {"service": {"rss_kib": 87792, "peak_kib": 87792, "threads": 1}, "backend": {"rss_kib": 28532, "peak_kib": 37364}}}, {"stages": {"start": {"rss_kib": 87792, "peak_kib": 87792}, "request": {"rss_kib": 87792, "peak_kib": 87792}, "decoded": {"rss_kib": 108220, "peak_kib": 108220}, "packed": {"rss_kib": 108220, "peak_kib": 108220}, "admitted": {"rss_kib": 108220, "peak_kib": 108220}, "verified": {"rss_kib": 108220, "peak_kib": 108220}, "update": {"rss_kib": 108220, "peak_kib": 108220}, "encoded": {"rss_kib": 87724, "peak_kib": 131616}, "insert": {"rss_kib": 88828, "peak_kib": 88828}, "readback": {"rss_kib": 88828, "peak_kib": 88828}, "commit": {"rss_kib": 88828, "peak_kib": 88828}}, "after": {"service": {"rss_kib": 88828, "peak_kib": 88828, "threads": 1}, "backend": {"rss_kib": 28580, "peak_kib": 37384}}}, {"stages": {"start": {"rss_kib": 88828, "peak_kib": 88828}, "request": {"rss_kib": 88828, "peak_kib": 88828}, "decoded": {"rss_kib": 109252, "peak_kib": 109252}, "packed": {"rss_kib": 109252, "peak_kib": 109252}, "admitted": {"rss_kib": 109252, "peak_kib": 109252}, "verified": {"rss_kib": 109252, "peak_kib": 109252}, "update": {"rss_kib": 109252, "peak_kib": 109252}, "encoded": {"rss_kib": 88756, "peak_kib": 132652}, "insert": {"rss_kib": 89860, "peak_kib": 89860}, "readback": {"rss_kib": 89860, "peak_kib": 89860}, "commit": {"rss_kib": 89860, "peak_kib": 89860}}, "after": {"service": {"rss_kib": 89860, "peak_kib": 89860, "threads": 1}, "backend": {"rss_kib": 28628, "peak_kib": 37384}}}, {"stages": {"start": {"rss_kib": 89860, "peak_kib": 89860}, "request": {"rss_kib": 89860, "peak_kib": 89860}, "decoded": {"rss_kib": 110284, "peak_kib": 110284}, "packed": {"rss_kib": 110284, "peak_kib": 110284}, "admitted": {"rss_kib": 110284, "peak_kib": 110284}, "verified": {"rss_kib": 110284, "peak_kib": 110284}, "update": {"rss_kib": 110284, "peak_kib": 110284}, "encoded": {"rss_kib": 89796, "peak_kib": 133684}, "insert": {"rss_kib": 90900, "peak_kib": 90900}, "readback": {"rss_kib": 90900, "peak_kib": 90900}, "commit": {"rss_kib": 90900, "peak_kib": 90900}}, "after": {"service": {"rss_kib": 90900, "peak_kib": 90900, "threads": 1}, "backend": {"rss_kib": 28676, "peak_kib": 37384}}}, {"stages": {"start": {"rss_kib": 90900, "peak_kib": 90900}, "request": {"rss_kib": 90900, "peak_kib": 90900}, "decoded": {"rss_kib": 111328, "peak_kib": 111328}, "packed": {"rss_kib": 111328, "peak_kib": 111328}, "admitted": {"rss_kib": 111328, "peak_kib": 111328}, "verified": {"rss_kib": 111328, "peak_kib": 111328}, "update": {"rss_kib": 111328, "peak_kib": 111328}, "encoded": {"rss_kib": 90828, "peak_kib": 134724}, "insert": {"rss_kib": 91936, "peak_kib": 91936}, "readback": {"rss_kib": 91936, "peak_kib": 91936}, "commit": {"rss_kib": 91936, "peak_kib": 91936}}, "after": {"service": {"rss_kib": 91936, "peak_kib": 91936, "threads": 1}, "backend": {"rss_kib": 28748, "peak_kib": 37544}}}, {"stages": {"start": {"rss_kib": 91936, "peak_kib": 91936}, "request": {"rss_kib": 91936, "peak_kib": 91936}, "decoded": {"rss_kib": 112360, "peak_kib": 112360}, "packed": {"rss_kib": 112360, "peak_kib": 112360}, "admitted": {"rss_kib": 112360, "peak_kib": 112360}, "verified": {"rss_kib": 112360, "peak_kib": 112360}, "update": {"rss_kib": 112360, "peak_kib": 112360}, "encoded": {"rss_kib": 91872, "peak_kib": 135756}, "insert": {"rss_kib": 92976, "peak_kib": 92976}, "readback": {"rss_kib": 92976, "peak_kib": 92976}, "commit": {"rss_kib": 92976, "peak_kib": 92976}}, "after": {"service": {"rss_kib": 92976, "peak_kib": 92976, "threads": 1}, "backend": {"rss_kib": 28772, "peak_kib": 37544}}}, {"stages": {"start": {"rss_kib": 92976, "peak_kib": 92976}, "request": {"rss_kib": 92976, "peak_kib": 92976}, "decoded": {"rss_kib": 113400, "peak_kib": 113400}, "packed": {"rss_kib": 113400, "peak_kib": 113400}, "admitted": {"rss_kib": 113400, "peak_kib": 113400}, "verified": {"rss_kib": 113400, "peak_kib": 113400}, "update": {"rss_kib": 113400, "peak_kib": 113400}, "encoded": {"rss_kib": 92904, "peak_kib": 136800}, "insert": {"rss_kib": 94008, "peak_kib": 94008}, "readback": {"rss_kib": 94008, "peak_kib": 94008}, "commit": {"rss_kib": 94008, "peak_kib": 94008}}, "after": {"service": {"rss_kib": 94008, "peak_kib": 94008, "threads": 1}, "backend": {"rss_kib": 28860, "peak_kib": 37544}}}, {"stages": {"start": {"rss_kib": 94008, "peak_kib": 94008}, "request": {"rss_kib": 94008, "peak_kib": 94008}, "decoded": {"rss_kib": 114436, "peak_kib": 114436}, "packed": {"rss_kib": 114436, "peak_kib": 114436}, "admitted": {"rss_kib": 114436, "peak_kib": 114436}, "verified": {"rss_kib": 114436, "peak_kib": 114436}, "update": {"rss_kib": 114436, "peak_kib": 114436}, "encoded": {"rss_kib": 93936, "peak_kib": 137832}, "insert": {"rss_kib": 95040, "peak_kib": 95040}, "readback": {"rss_kib": 95040, "peak_kib": 95040}, "commit": {"rss_kib": 95040, "peak_kib": 95040}}, "after": {"service": {"rss_kib": 95040, "peak_kib": 95040, "threads": 1}, "backend": {"rss_kib": 28884, "peak_kib": 37704}}}, {"stages": {"start": {"rss_kib": 95040, "peak_kib": 95040}, "request": {"rss_kib": 95040, "peak_kib": 95040}, "decoded": {"rss_kib": 115468, "peak_kib": 115468}, "packed": {"rss_kib": 115468, "peak_kib": 115468}, "admitted": {"rss_kib": 115468, "peak_kib": 115468}, "verified": {"rss_kib": 115468, "peak_kib": 115468}, "update": {"rss_kib": 115468, "peak_kib": 115468}, "encoded": {"rss_kib": 94980, "peak_kib": 138864}, "insert": {"rss_kib": 96084, "peak_kib": 96084}, "readback": {"rss_kib": 96084, "peak_kib": 96084}, "commit": {"rss_kib": 96084, "peak_kib": 96084}}, "after": {"service": {"rss_kib": 96084, "peak_kib": 96084, "threads": 1}, "backend": {"rss_kib": 28972, "peak_kib": 37704}}}, {"stages": {"start": {"rss_kib": 96084, "peak_kib": 96084}, "request": {"rss_kib": 96084, "peak_kib": 96084}, "decoded": {"rss_kib": 116508, "peak_kib": 116508}, "packed": {"rss_kib": 116508, "peak_kib": 116508}, "admitted": {"rss_kib": 116508, "peak_kib": 116508}, "verified": {"rss_kib": 116508, "peak_kib": 116508}, "update": {"rss_kib": 116508, "peak_kib": 116508}, "encoded": {"rss_kib": 96012, "peak_kib": 139908}, "insert": {"rss_kib": 97116, "peak_kib": 97116}, "readback": {"rss_kib": 97116, "peak_kib": 97116}, "commit": {"rss_kib": 97116, "peak_kib": 97116}}, "after": {"service": {"rss_kib": 97116, "peak_kib": 97116, "threads": 1}, "backend": {"rss_kib": 28996, "peak_kib": 37704}}}, {"stages": {"start": {"rss_kib": 97116, "peak_kib": 97116}, "request": {"rss_kib": 97116, "peak_kib": 97116}, "decoded": {"rss_kib": 117540, "peak_kib": 117540}, "packed": {"rss_kib": 117540, "peak_kib": 117540}, "admitted": {"rss_kib": 117540, "peak_kib": 117540}, "verified": {"rss_kib": 117540, "peak_kib": 117540}, "update": {"rss_kib": 117540, "peak_kib": 117540}, "encoded": {"rss_kib": 97052, "peak_kib": 140940}, "insert": {"rss_kib": 98156, "peak_kib": 98156}, "readback": {"rss_kib": 98156, "peak_kib": 98156}, "commit": {"rss_kib": 98156, "peak_kib": 98156}}, "after": {"service": {"rss_kib": 98156, "peak_kib": 98156, "threads": 1}, "backend": {"rss_kib": 29020, "peak_kib": 37704}}}],
+  "serve_ms": [5245.926],
+  "serve_cpu_ms": [5197.566],
+  "serve_wait_ms": [32.449],
+  "serve_doubt_ms": {
+   "0": 0.145
+  },
+  "recover_ms": [40.858],
+  "recover_cpu_ms": [1.22],
+  "recover_wait_ms": [0.095],
+  "recover_doubt_ms": {
+   "0": 0.095
+  },
+  "start": {
+   "service": {
+    "rss_kib": 19572,
+    "peak_kib": 19572,
+    "threads": 1
+   },
+   "backend": {
+    "rss_kib": 24408,
+    "peak_kib": 24408
+   }
+  },
+  "audited": {
+   "service": {
+    "rss_kib": 98156,
+    "peak_kib": 98156,
+    "threads": 1
+   },
+   "backend": {
+    "rss_kib": 29020,
+    "peak_kib": 37704
+   }
+  }
+ },
+ "packed": {
+  "receives": [{"stages": {"start": {"rss_kib": 19652, "peak_kib": 19652}, "request": {"rss_kib": 23780, "peak_kib": 23780}, "packed": {"rss_kib": 25804, "peak_kib": 25804}, "admitted": {"rss_kib": 25876, "peak_kib": 25876}, "verified": {"rss_kib": 51476, "peak_kib": 58644}, "update": {"rss_kib": 51476, "peak_kib": 51476}, "encoded": {"rss_kib": 54164, "peak_kib": 54164}, "insert": {"rss_kib": 62404, "peak_kib": 62404}, "readback": {"rss_kib": 62416, "peak_kib": 62416}, "commit": {"rss_kib": 62416, "peak_kib": 62416}}, "after": {"service": {"rss_kib": 62416, "peak_kib": 62416, "threads": 1}, "backend": {"rss_kib": 27996, "peak_kib": 36824}}}, {"stages": {"start": {"rss_kib": 62416, "peak_kib": 62416}, "request": {"rss_kib": 62420, "peak_kib": 62420}, "packed": {"rss_kib": 62420, "peak_kib": 62420}, "admitted": {"rss_kib": 62420, "peak_kib": 62420}, "verified": {"rss_kib": 66516, "peak_kib": 66516}, "update": {"rss_kib": 66516, "peak_kib": 66516}, "encoded": {"rss_kib": 66516, "peak_kib": 66516}, "insert": {"rss_kib": 66912, "peak_kib": 66912}, "readback": {"rss_kib": 66912, "peak_kib": 66912}, "commit": {"rss_kib": 66912, "peak_kib": 66912}}, "after": {"service": {"rss_kib": 66912, "peak_kib": 66912, "threads": 1}, "backend": {"rss_kib": 28052, "peak_kib": 38876}}}, {"stages": {"start": {"rss_kib": 66912, "peak_kib": 66912}, "request": {"rss_kib": 66912, "peak_kib": 66912}, "packed": {"rss_kib": 66912, "peak_kib": 66912}, "admitted": {"rss_kib": 66912, "peak_kib": 66912}, "verified": {"rss_kib": 66912, "peak_kib": 66912}, "update": {"rss_kib": 66912, "peak_kib": 66912}, "encoded": {"rss_kib": 66912, "peak_kib": 66912}, "insert": {"rss_kib": 66912, "peak_kib": 66912}, "readback": {"rss_kib": 66912, "peak_kib": 66912}, "commit": {"rss_kib": 66912, "peak_kib": 66912}}, "after": {"service": {"rss_kib": 66912, "peak_kib": 66912, "threads": 1}, "backend": {"rss_kib": 32216, "peak_kib": 38892}}}, {"stages": {"start": {"rss_kib": 66912, "peak_kib": 66912}, "request": {"rss_kib": 66912, "peak_kib": 66912}, "packed": {"rss_kib": 66912, "peak_kib": 66912}, "admitted": {"rss_kib": 66912, "peak_kib": 66912}, "verified": {"rss_kib": 66976, "peak_kib": 66976}, "update": {"rss_kib": 66976, "peak_kib": 66976}, "encoded": {"rss_kib": 67712, "peak_kib": 67712}, "insert": {"rss_kib": 67712, "peak_kib": 67712}, "readback": {"rss_kib": 67712, "peak_kib": 67712}, "commit": {"rss_kib": 67712, "peak_kib": 67712}}, "after": {"service": {"rss_kib": 67712, "peak_kib": 67712, "threads": 1}, "backend": {"rss_kib": 32264, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 67712, "peak_kib": 67712}, "request": {"rss_kib": 67712, "peak_kib": 67712}, "packed": {"rss_kib": 67712, "peak_kib": 67712}, "admitted": {"rss_kib": 67712, "peak_kib": 67712}, "verified": {"rss_kib": 68744, "peak_kib": 68744}, "update": {"rss_kib": 68744, "peak_kib": 68744}, "encoded": {"rss_kib": 68752, "peak_kib": 68752}, "insert": {"rss_kib": 68752, "peak_kib": 68752}, "readback": {"rss_kib": 68752, "peak_kib": 68752}, "commit": {"rss_kib": 68752, "peak_kib": 68752}}, "after": {"service": {"rss_kib": 68752, "peak_kib": 68752, "threads": 1}, "backend": {"rss_kib": 28224, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 68752, "peak_kib": 68752}, "request": {"rss_kib": 68752, "peak_kib": 68752}, "packed": {"rss_kib": 68752, "peak_kib": 68752}, "admitted": {"rss_kib": 68752, "peak_kib": 68752}, "verified": {"rss_kib": 69784, "peak_kib": 69784}, "update": {"rss_kib": 69784, "peak_kib": 69784}, "encoded": {"rss_kib": 69792, "peak_kib": 69792}, "insert": {"rss_kib": 69792, "peak_kib": 69792}, "readback": {"rss_kib": 69792, "peak_kib": 69792}, "commit": {"rss_kib": 69792, "peak_kib": 69792}}, "after": {"service": {"rss_kib": 69792, "peak_kib": 69792, "threads": 1}, "backend": {"rss_kib": 28248, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 69792, "peak_kib": 69792}, "request": {"rss_kib": 69792, "peak_kib": 69792}, "packed": {"rss_kib": 69792, "peak_kib": 69792}, "admitted": {"rss_kib": 69792, "peak_kib": 69792}, "verified": {"rss_kib": 70816, "peak_kib": 70816}, "update": {"rss_kib": 70816, "peak_kib": 70816}, "encoded": {"rss_kib": 70828, "peak_kib": 70828}, "insert": {"rss_kib": 70828, "peak_kib": 70828}, "readback": {"rss_kib": 70828, "peak_kib": 70828}, "commit": {"rss_kib": 70828, "peak_kib": 70828}}, "after": {"service": {"rss_kib": 70828, "peak_kib": 70828, "threads": 1}, "backend": {"rss_kib": 28336, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 70828, "peak_kib": 70828}, "request": {"rss_kib": 70828, "peak_kib": 70828}, "packed": {"rss_kib": 70828, "peak_kib": 70828}, "admitted": {"rss_kib": 70828, "peak_kib": 70828}, "verified": {"rss_kib": 71852, "peak_kib": 71852}, "update": {"rss_kib": 71852, "peak_kib": 71852}, "encoded": {"rss_kib": 71860, "peak_kib": 71860}, "insert": {"rss_kib": 71860, "peak_kib": 71860}, "readback": {"rss_kib": 71860, "peak_kib": 71860}, "commit": {"rss_kib": 71860, "peak_kib": 71860}}, "after": {"service": {"rss_kib": 71860, "peak_kib": 71860, "threads": 1}, "backend": {"rss_kib": 28424, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 71860, "peak_kib": 71860}, "request": {"rss_kib": 71860, "peak_kib": 71860}, "packed": {"rss_kib": 71860, "peak_kib": 71860}, "admitted": {"rss_kib": 71860, "peak_kib": 71860}, "verified": {"rss_kib": 72892, "peak_kib": 72892}, "update": {"rss_kib": 72892, "peak_kib": 72892}, "encoded": {"rss_kib": 72900, "peak_kib": 72900}, "insert": {"rss_kib": 72900, "peak_kib": 72900}, "readback": {"rss_kib": 72900, "peak_kib": 72900}, "commit": {"rss_kib": 72900, "peak_kib": 72900}}, "after": {"service": {"rss_kib": 72900, "peak_kib": 72900, "threads": 1}, "backend": {"rss_kib": 28512, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 72900, "peak_kib": 72900}, "request": {"rss_kib": 72900, "peak_kib": 72900}, "packed": {"rss_kib": 72900, "peak_kib": 72900}, "admitted": {"rss_kib": 72900, "peak_kib": 72900}, "verified": {"rss_kib": 73924, "peak_kib": 73924}, "update": {"rss_kib": 73924, "peak_kib": 73924}, "encoded": {"rss_kib": 73932, "peak_kib": 73932}, "insert": {"rss_kib": 73932, "peak_kib": 73932}, "readback": {"rss_kib": 73932, "peak_kib": 73932}, "commit": {"rss_kib": 73932, "peak_kib": 73932}}, "after": {"service": {"rss_kib": 73932, "peak_kib": 73932, "threads": 1}, "backend": {"rss_kib": 28536, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 73932, "peak_kib": 73932}, "request": {"rss_kib": 73932, "peak_kib": 73932}, "packed": {"rss_kib": 73932, "peak_kib": 73932}, "admitted": {"rss_kib": 73932, "peak_kib": 73932}, "verified": {"rss_kib": 74964, "peak_kib": 74964}, "update": {"rss_kib": 74964, "peak_kib": 74964}, "encoded": {"rss_kib": 74976, "peak_kib": 74976}, "insert": {"rss_kib": 74976, "peak_kib": 74976}, "readback": {"rss_kib": 74976, "peak_kib": 74976}, "commit": {"rss_kib": 74976, "peak_kib": 74976}}, "after": {"service": {"rss_kib": 74976, "peak_kib": 74976, "threads": 1}, "backend": {"rss_kib": 28564, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 74976, "peak_kib": 74976}, "request": {"rss_kib": 74976, "peak_kib": 74976}, "packed": {"rss_kib": 74976, "peak_kib": 74976}, "admitted": {"rss_kib": 74976, "peak_kib": 74976}, "verified": {"rss_kib": 76000, "peak_kib": 76000}, "update": {"rss_kib": 76000, "peak_kib": 76000}, "encoded": {"rss_kib": 76008, "peak_kib": 76008}, "insert": {"rss_kib": 76008, "peak_kib": 76008}, "readback": {"rss_kib": 76008, "peak_kib": 76008}, "commit": {"rss_kib": 76008, "peak_kib": 76008}}, "after": {"service": {"rss_kib": 76008, "peak_kib": 76008, "threads": 1}, "backend": {"rss_kib": 28596, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 76008, "peak_kib": 76008}, "request": {"rss_kib": 76008, "peak_kib": 76008}, "packed": {"rss_kib": 76008, "peak_kib": 76008}, "admitted": {"rss_kib": 76008, "peak_kib": 76008}, "verified": {"rss_kib": 77040, "peak_kib": 77040}, "update": {"rss_kib": 77040, "peak_kib": 77040}, "encoded": {"rss_kib": 77040, "peak_kib": 77040}, "insert": {"rss_kib": 77040, "peak_kib": 77040}, "readback": {"rss_kib": 77040, "peak_kib": 77040}, "commit": {"rss_kib": 77040, "peak_kib": 77040}}, "after": {"service": {"rss_kib": 77040, "peak_kib": 77040, "threads": 1}, "backend": {"rss_kib": 28644, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 77040, "peak_kib": 77040}, "request": {"rss_kib": 77040, "peak_kib": 77040}, "packed": {"rss_kib": 77040, "peak_kib": 77040}, "admitted": {"rss_kib": 77040, "peak_kib": 77040}, "verified": {"rss_kib": 78064, "peak_kib": 78064}, "update": {"rss_kib": 78064, "peak_kib": 78064}, "encoded": {"rss_kib": 78064, "peak_kib": 78064}, "insert": {"rss_kib": 78064, "peak_kib": 78064}, "readback": {"rss_kib": 78064, "peak_kib": 78064}, "commit": {"rss_kib": 78064, "peak_kib": 78064}}, "after": {"service": {"rss_kib": 78064, "peak_kib": 78064, "threads": 1}, "backend": {"rss_kib": 28756, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 78064, "peak_kib": 78064}, "request": {"rss_kib": 78064, "peak_kib": 78064}, "packed": {"rss_kib": 78064, "peak_kib": 78064}, "admitted": {"rss_kib": 78064, "peak_kib": 78064}, "verified": {"rss_kib": 79088, "peak_kib": 79088}, "update": {"rss_kib": 79088, "peak_kib": 79088}, "encoded": {"rss_kib": 79088, "peak_kib": 79088}, "insert": {"rss_kib": 79088, "peak_kib": 79088}, "readback": {"rss_kib": 79088, "peak_kib": 79088}, "commit": {"rss_kib": 79088, "peak_kib": 79088}}, "after": {"service": {"rss_kib": 79088, "peak_kib": 79088, "threads": 1}, "backend": {"rss_kib": 28852, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 79088, "peak_kib": 79088}, "request": {"rss_kib": 79088, "peak_kib": 79088}, "packed": {"rss_kib": 79088, "peak_kib": 79088}, "admitted": {"rss_kib": 79088, "peak_kib": 79088}, "verified": {"rss_kib": 80120, "peak_kib": 80120}, "update": {"rss_kib": 80120, "peak_kib": 80120}, "encoded": {"rss_kib": 80120, "peak_kib": 80120}, "insert": {"rss_kib": 80120, "peak_kib": 80120}, "readback": {"rss_kib": 80120, "peak_kib": 80120}, "commit": {"rss_kib": 80120, "peak_kib": 80120}}, "after": {"service": {"rss_kib": 80120, "peak_kib": 80120, "threads": 1}, "backend": {"rss_kib": 29004, "peak_kib": 39168}}}, {"stages": {"start": {"rss_kib": 80120, "peak_kib": 80120}, "request": {"rss_kib": 80120, "peak_kib": 80120}, "packed": {"rss_kib": 80120, "peak_kib": 80120}, "admitted": {"rss_kib": 80120, "peak_kib": 80120}, "verified": {"rss_kib": 81144, "peak_kib": 81144}, "update": {"rss_kib": 81144, "peak_kib": 81144}, "encoded": {"rss_kib": 81144, "peak_kib": 81144}, "insert": {"rss_kib": 81144, "peak_kib": 81144}, "readback": {"rss_kib": 81144, "peak_kib": 81144}, "commit": {"rss_kib": 81144, "peak_kib": 81144}}, "after": {"service": {"rss_kib": 81144, "peak_kib": 81144, "threads": 1}, "backend": {"rss_kib": 29152, "peak_kib": 39168}}}],
+  "serve_ms": [5199.979],
+  "serve_cpu_ms": [5170.468],
+  "serve_wait_ms": [24.978],
+  "serve_doubt_ms": {
+   "0": 0.824
+  },
+  "recover_ms": [33.866],
+  "recover_cpu_ms": [0.443],
+  "recover_wait_ms": [18.163],
+  "recover_doubt_ms": {
+   "0": 1.883
+  },
+  "start": {
+   "service": {
+    "rss_kib": 19640,
+    "peak_kib": 19640,
+    "threads": 1
+   },
+   "backend": {
+    "rss_kib": 24408,
+    "peak_kib": 24408
+   }
+  },
+  "audited": {
+   "service": {
+    "rss_kib": 81144,
+    "peak_kib": 81144,
+    "threads": 1
+   },
+   "backend": {
+    "rss_kib": 29152,
+    "peak_kib": 39168
+   }
+  }
+ },
+ "seconds": 31.3
+}
