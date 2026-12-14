@@ -1,9 +1,8 @@
 # Cylor client for Rust
 
-This synchronous Linux crate implements the shared types, configuration,
-input checks and wire encoding for the [v1 application interface](../../CLIENT.md).
-The eight operations below are planned. This version performs no signing,
-verification or service I/O.
+This synchronous Linux crate implements the three offline operations of the
+[v1 application interface](../../CLIENT.md). The five service operations
+listed below are planned.
 
 **Research only.** Use synthetic documents and disposable keys. Keep each
 root's signing authority on the existing service. The client assumes the
@@ -21,8 +20,9 @@ cylor-client = { path = "../cylor/security/client/rust" }
 
 A Git dependency can select the same package by repository URL and full
 `rev`. Build the native tools from that revision. Neither protocol negotiates
-a version. The library uses `bnum` for fixed-width integers and `hex` for
-byte conversion. The application needs no Python runtime or database driver.
+a version. The library uses `bnum` for fixed-width integers, `hex` for
+byte conversion and `rustix` for nonblocking pipes and polling. The
+application needs no Python runtime or database driver.
 
 ```rust
 use cylor_client::{Result, Verifier};
@@ -46,9 +46,41 @@ verifier and the supervisor's connection details for the same root.
 Pass the two distinct 32-byte credentials in memory. Keep tokens and encoded
 requests out of arguments, logs and serialized objects.
 
+## Verify offline
+
+Build [the reference](../../REFERENCE.md#build-and-run) with
+`(cd security/lean/crypto && lake build cylorRef)`. Pass the path to
+`security/lean/crypto/.lake/build/bin/cylorRef` to `Verifier::new`.
+Each call starts that executable once with `offline` and the pinned public
+key. It needs no service, credentials, database or network. One deadline
+covers writing the request, reading through EOF and waiting for exit.
+
+```rust
+use cylor_client::{Bridge, Endpoint, Record, Result, Verifier};
+
+fn check(v: &Verifier, note: &[u8], signature: &[u8], first: Record<'_>,
+         last: Record<'_>, bridge: Bridge<'_>) -> Result<(Vec<u32>, Endpoint)> {
+    let address = v.verify(note, signature)?;
+    let endpoint = v.inspect(last)?;
+    v.compare(first, last, bridge)?;
+    Ok((address, endpoint))
+}
+```
+
+`verify` uses the plain context. `inspect` and `compare` use the history
+application. There is no fallback. A successful comparison checks both
+endpoints for consistency and **grants no audit coverage**. Supply the
+intervening skip entries in increasing index order when bridging a gap.
+
+Offline errors always have `may_have_changed == false`. Reject `Invalid`
+and `Impossible` records. Preserve both records and the bridge on
+`Conflict`. For `Inconclusive`, check each endpoint and the bridge.
+`VerifierFailure` means the process failed, timed out or gave an unusable
+reply. It establishes no verdict.
+
 ## Operation signatures
 
-These are the v1 method contracts for the upcoming transports. All methods
+These are the v1 method contracts. All methods
 borrow `&self`. Compatible v1 additions preserve the calls, returned fields,
 limits and failure meanings. Breaking behavior requires a new client
 interface version. The Cargo package version tracks implementation releases.
@@ -101,8 +133,21 @@ independently.
 
 ## Reproduce the checks
 
-Run in `security/client/rust` with Python 3.10+ for the profile comparison.
-The tests use synthetic layout fixtures and require no service or Lean build.
+From the checkout root, install the [reference prerequisites](../../REFERENCE.md#build-and-run)
+and cache the Cargo dependencies once. Then run the offline check.
+
+```sh
+cargo fetch --locked --manifest-path security/client/rust/Cargo.toml
+make -C security rust-offline
+```
+
+The target builds only `cylorRef` from Lean. It tests process failures and
+input limits and compares Rust with Python v1 on both published vectors.
+Expect address `0/0/0` and seven history endpoints including both
+commitments and the signing ordinal.
+
+For the ordinary suite, run in `security/client/rust` with Python 3.10+
+for the profile comparison. The two native tests above are opt-in.
 
 ```sh
 cargo test --locked

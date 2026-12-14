@@ -3,6 +3,7 @@
 
 mod error;
 mod layout;
+mod offline;
 pub mod wire;
 
 pub use error::{Code, Error, Result};

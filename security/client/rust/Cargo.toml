@@ -9,3 +9,7 @@ publish = false
 [dependencies]
 bnum = "0.14.4"
 hex = "0.4.3"
+rustix = { version = "1.1", features = ["event"] }
+
+[dev-dependencies]
+tempfile = "3"

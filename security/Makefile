@@ -21,6 +21,7 @@ help:
 	@echo "  backend    - run the protected backend contract against the Lean simulation"
 	@echo "  client     - run the Python v1 example, PostgreSQL 17 delivery tests and published vectors"
 	@echo "  client-peer - compare a separate test program with Python v1 on a disposable service"
+	@echo "  rust-offline - compare Rust and Python v1 on both published vectors with Lean"
 	@echo "  postgres   - run the same contract on the signing service and a disposable PostgreSQL 17"
 	@echo "               cluster, then the service as a process (PostgreSQL 17 server programs,"
 	@echo "               libpq headers, pkg-config; kept out of 'check')"
@@ -93,7 +94,11 @@ demo:
 backend:
 	cd lean && lake build BackendTests && lake env lean -DwarningAsError=true --run CheckBackend.lean
 
-.PHONY: client client-peer client-build
+.PHONY: client client-peer client-build rust-offline
+rust-offline:
+	cd lean/crypto && lake build cylorRef
+	cd client/rust && cargo test --locked --offline --test offline --test vectors -- --include-ignored --nocapture
+
 client-build:
 	cd lean/crypto && lake build cylorRef
 	cd lean/postgres && lake build cylorService
