@@ -1,7 +1,7 @@
 # Single-tree XMSS in Lean
 
 [Merkle.lean](lean/Cylor/Merkle.lean) and [Xmss.lean](lean/Cylor/Xmss.lean)
-implement one block of [Cylor v3 §§3–5](../cylor-xmss-spec.md#3-canonical-encodings-and-primitives).
+implement one block of [Cylor v3 §§3–5](../docs/cylor-xmss-spec.md#3-canonical-encodings-and-primitives).
 XMSS uses just one foreign cryptographic operation, SHA-512. The Python model
 and C reference run separately as checks.
 
@@ -94,7 +94,7 @@ make -C security xmss-reference REF_HARNESS=baselines/reference_check-v3.c
 - `.build/triples` contains the 33 Python triples from `check.py --dump`.
   Lean and C accepted all 33 and rejected each mutation. For the first
   three inputs, Lean rebuilt block zero at paths `()`, `(0)` and `(0,0)`
-  from the [§9 seed](../cylor-xmss-spec.md#9-reproducibility-checks).
+  from the [§9 seed](../docs/cylor-xmss-spec.md#9-reproducibility-checks).
   All three keys and signatures matched byte for byte. Python supplied
   the framed inputs, including the child descriptors.
 - `.build/xmss-triples` starts with Lean's key and signatures for leaves

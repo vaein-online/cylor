@@ -44,7 +44,7 @@ match ← reader.receive ⟨document, package⟩ { bridge := skipped } with
 The [host](lean/crypto/CylorHistory.lean) drives the
 [publisher program](lean/Cylor/Publishing.lean) and the
 [reader program](lean/Cylor/Reading.lean). Bytes are those of
-[history revision 2](../cylor-xmss-history.md#construction-and-wire-format).
+[history revision 2](../docs/cylor-xmss-history.md#construction-and-wire-format).
 
 ## What you write
 
@@ -242,7 +242,7 @@ scenarios. `make crypto`, which CI runs, has the three short ones.
 | Scenario | Runs in | Root | What is compared with Python |
 |---|---|---|---|
 | `fresh` | `crypto`, `packages` | A random seed, profile `0x00` | Every package and plain signature, byte for byte, across two applications. Retry, conflict and refusal without a signer call. Refused contexts in both history namespaces. Each lost write of a row or a reservation, a failed read, a failed verification, a replaced owner, and the restart after it. Three requests made while a row is being filed, all answered `closed`. Two threads reading 100,000 times each, after which the publisher still answers. Readers: full audit, a bridge, adoption, an unconfirmed save that was lost and one that landed, a second reader on a used shelf, restart under another scope. |
-| `intervals` | `packages` | The [public vector](../cylor-xmss-history.md#reproduce-the-results), signed by Python | All 28 intervals: a reader that holds records 0 to n − 1 receives record k, without a bridge, under a full audit and with the bridge. |
+| `intervals` | `packages` | The [public vector](../docs/cylor-xmss-history.md#reproduce-the-results), signed by Python | All 28 intervals: a reader that holds records 0 to n − 1 receives record k, without a bridge, under a full audit and with the bridge. |
 | `public` | `crypto`, `packages` | The same | Alice, Ben and a new reader at the same head with different coverage. One thread offering a record while another reads the checkpoint, 100,000 times each, after which the reader still answers. Conflict tuples replayed in Lean and Python. Inconclusive comparisons. Malformed bridges and packages. |
 | `deep` | `crypto`, `packages` | Made-up trees, as in the [verifier's tests](VERIFY.md) | A record at position 8,191 of profile `0x04` and a bridge over 4,000 records, each on a 256 KiB stack. `make packages` adds position 65,535 of profile `0x07` and a bridge over 60,000 records. |
 | `vector` | `packages` | The public vector's seed, signed by Lean | The seven packages, eight commitments and seven skip entries, and the three published hashes. Far positions are reached by burning. One plain signature takes position `(0, 1, 1)`. |
@@ -314,7 +314,7 @@ call contains the legacy context, and one contains the revision 2 context.
 [`Accepted.reader`](lean/Cylor/Accepted.lean) passes only verified
 endpoints to the reader, so `Reader.inspect` over it answers `invalid` for
 a valid signature on an impossible index. The
-[specification](../cylor-xmss-history.md#reader-rules) and Python answer
+[specification](../docs/cylor-xmss-history.md#reader-rules) and Python answer
 `impossible`. Both reject, and no checkpoint differs. `packageReader`
 keeps the endpoint and lets `Reader.inspect` apply the rule, so the native
 reader answers `impossible`. `Accepted.reader` and its theorems are

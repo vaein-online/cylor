@@ -4,7 +4,7 @@
 
 A reader can check that the next signed document continues the last one they accepted. If documents are missing, the reader can verify their positions and digests against a later signed commitment. **Only a reader who has checked every document signature from genesis can report a complete signed prefix.**
 
-The [history model](security/model/history.py), [publisher and reader](security/model/history_store.py), [tests](security/model/test_history.py) and [Lean proofs](security/lean/Cylor/History.lean) implement or check the changes from the [design review](cylor-xmss-history-review.md). The [v3 public key and signature algorithm](cylor-xmss-spec.md) are unchanged.
+The [history model](../security/model/history.py), [publisher and reader](../security/model/history_store.py), [tests](../security/model/test_history.py) and [Lean proofs](../security/lean/Cylor/History.lean) implement or check the changes from the [design review](cylor-xmss-history-review.md). The [v3 public key and signature algorithm](cylor-xmss-spec.md) are unchanged.
 
 ## What a reader learns
 
@@ -82,7 +82,7 @@ The signed context binds the revision, application, index and preceding commitme
 
 ## Reader rules
 
-The [reader](security/model/history_store.py) pins the key, application, revision and archive policy when creating its store. Start with `Head(0, C[0], -1)`. A head contains the next logical index, current commitment and last physical ordinal. Evaluate an address as a base-`b` number using the trusted width. The separate checkpoint metadata records any adopted start and skipped half-open ranges `[start, end)`.
+The [reader](../security/model/history_store.py) pins the key, application, revision and archive policy when creating its store. Start with `Head(0, C[0], -1)`. A head contains the next logical index, current commitment and last physical ordinal. Evaluate an address as a base-`b` number using the trusted width. The separate checkpoint metadata records any adopted start and skipped half-open ranges `[start, end)`.
 
 1. Require the exact package size. Parse the index and commitment, reconstruct `X[k]`, then verify the signature under the trusted v3 key on the supplied document. A bad framing, signature, context or genesis at index 0 gives `invalid`. A signed `k > ordinal(a[k])` gives `impossible`. There are too few positions for that many preceding records.
 2. If the reader has already passed `k`, compare with the retained record at that index. The most recent signed record is always retained. Equal logical heads give `stale`. Different heads give `conflict`. An earlier index without retained evidence gives `old`, with consistency unknown.
@@ -124,7 +124,7 @@ Readers at different heights can also compare retained signed records at a commo
 
 ## Publication and restart
 
-The [reference publisher](security/model/history_store.py) enforces one committed logical record per `(root, app, k)`. Only the next index can be created. Retrying a committed record with the same document returns the stored package even after physical exhaustion. A different document at the committed index is rejected unless the two framed documents [have the same digest](security/PUBLISHER.md#what-lean-proves).
+The [reference publisher](../security/model/history_store.py) enforces one committed logical record per `(root, app, k)`. Only the next index can be created. Retrying a committed record with the same document returns the stored package even after physical exhaustion. A different document at the committed index is rejected unless the two framed documents [have the same digest](../security/PUBLISHER.md#what-lean-proves).
 
 | Interruption | Durable result |
 |---|---|
@@ -142,20 +142,20 @@ The largest valid index is `2^384 − 1`. Keep terminal state separately from th
 
 For profile `0x22`, the key stays at 397 bytes. Each detached package adds 48 index bytes and 64 commitment bytes to the 28,137-byte signature, giving **28,249 bytes**. A bridge costs 76 bytes per missing record. A full set of `2^33` skip entries alone costs 608 GiB. The reference publisher also archives every package for retries. Its storage grows with use. A large independent archive could support [Merkle consistency proofs](https://www.rfc-editor.org/rfc/rfc9162.html#section-2.1.4) at the cost of a different proof format.
 
-The [Lean history theorems](security/lean/Cylor/History.lean) cover two precise properties for correctly framed inputs.
+The [Lean history theorems](../security/lean/Cylor/History.lean) cover two precise properties for correctly framed inputs.
 
 - `history_binding` compares two equal-length runs with the same domain and starting index. Equal final commitments imply equal starting commitments and equal sequences of address and digest claims, or a collision between two step frames actually evaluated by those runs.
 - `document_binding` shows that distinct documents with the same digest in a fixed context yield distinct framed inputs with an equal hash.
 
-The [Lean history verifier](security/HISTORY.md#decisions-and-bytes) checks the package’s signature on the supplied document under its exact revision 2 context. The [combined proof](security/ACCEPTED.md) ties a verified record to an invocation in the pinned signer’s log or locates an XMSS forgery in that record.
+The [Lean history verifier](../security/HISTORY.md#decisions-and-bytes) checks the package’s signature on the supplied document under its exact revision 2 context. The [combined proof](../security/ACCEPTED.md) ties a verified record to an invocation in the pinned signer’s log or locates an XMSS forgery in that record.
 
 For the executable publisher, the claims incorporated into the reader’s history below each accepted record match the ledger unless an accepted record contains a forgery or two evaluated step frames collide. Even skipped claims then name signing entries. If Ben receives entry 5 before entry 4, the signature for 6 still verifies, but the reader returns `gap` and incorporates neither claim. With entries 4 and 5 in order, Ben accepts 6 but still holds no signatures for 4 or 5. His signature for 6 alone cannot establish that the publisher committed that row.
 
-The [reference review](security/ASSURANCE.md) distinguishes those theorems from tests of the Python model, SQLite and the PostgreSQL service. SHA3-512 collision resistance remains an assumption. No delivery guarantee or concrete quantum level follows. [NIST SP 800-208 §5, footnote 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=25) excludes the RFC 8391 SHA-512 parameter sets used here. The [review’s prior-work assessment](cylor-xmss-history-review.md#proof-scope-and-originality) still applies.
+The [reference review](../security/ASSURANCE.md) distinguishes those theorems from tests of the Python model, SQLite and the PostgreSQL service. SHA3-512 collision resistance remains an assumption. No delivery guarantee or concrete quantum level follows. [NIST SP 800-208 §5, footnote 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=25) excludes the RFC 8391 SHA-512 parameter sets used here. The [review’s prior-work assessment](cylor-xmss-history-review.md#proof-scope-and-originality) still applies.
 
 ## Reproduce the results
 
-From the repository root, run the [12 history checks](security/model/test_history.py) or the full suite.
+From the repository root, run the [12 history checks](../security/model/test_history.py) or the full suite.
 
 ```sh
 make -C security history

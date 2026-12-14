@@ -18,7 +18,7 @@ instantiates the single-key game in the same ideal model as the KDF.
 
 1. Fix a finite list of roots, their profiles, application namespaces and
    the budgets below. For each root generate an independent uniform **64-byte
-   master**. Run [v3 §4](../cylor-xmss-spec.md#4-key-generation-and-disclosures).
+   master**. Run [v3 §4](../docs/cylor-xmss-spec.md#4-key-generation-and-disclosures).
    Give out the keys and pin each complete byte string
    `cfg || instance || desc([])` to its root. Keep an explicit root handle
    even if two keys or identifiers coincide. The reader checks against

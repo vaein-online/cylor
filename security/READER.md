@@ -1,7 +1,7 @@
 # Reader coverage after restart
 
 A checkpoint with count 7 and commitment `C[7]` can describe any of these
-readers of the [public example](../cylor-xmss-history.md#what-a-reader-learns).
+readers of the [public example](../docs/cylor-xmss-history.md#what-a-reader-learns).
 
 | Accepted signatures | Adopted at | Skipped ranges | Verified prefix | Complete |
 |---|---|---|---:|---|

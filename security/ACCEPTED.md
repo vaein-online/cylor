@@ -1,6 +1,6 @@
 # What an accepted history proves
 
-Three readers of the [public example](../cylor-xmss-history.md#what-a-reader-learns)
+Three readers of the [public example](../docs/cylor-xmss-history.md#what-a-reader-learns)
 hold the same head, count 7 and commitment `C[7]`. The checked theorems give
 each of them a different statement.
 

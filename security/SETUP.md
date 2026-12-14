@@ -1,6 +1,6 @@
 # Rebuilding Cylor v3 public material
 
-[Setup.lean](lean/Cylor/Setup.lean) implements [v3 §4](../cylor-xmss-spec.md#4-key-generation-and-disclosures).
+[Setup.lean](lean/Cylor/Setup.lean) implements [v3 §4](../docs/cylor-xmss-spec.md#4-key-generation-and-disclosures).
 For one checked `Wire.Profile` and a 64-byte master seed, call
 `V3.Instance.derive` with the hash provider. Keep the resulting instance
 secret. It contains the HKDF extraction result and the public identifier
@@ -24,7 +24,7 @@ None of these calls reserves a position, signs, activates a child or
 recreates a certificate. Only the [state authority](BACKEND.md) can
 authorize signing. On restart, recover the current allocation boundary
 and reuse the exact committed certificate bytes. Follow the
-[§6 recovery rules](../cylor-xmss-spec.md#6-state-rollover-and-failures)
+[§6 recovery rules](../docs/cylor-xmss-spec.md#6-state-rollover-and-failures)
 if either is missing.
 
 ## Proofs and working set
@@ -113,7 +113,7 @@ python3 -B security/model/test_setup.py -v
 ```
 
 The [native driver](lean/crypto/CheckCrypto.lean) and [Python model](model/cylor.py)
-each start from the [public §9 seed](../cylor-xmss-spec.md#9-reproducibility-checks)
+each start from the [public §9 seed](../docs/cylor-xmss-spec.md#9-reproducibility-checks)
 `00 01 … 3f`. Both generate all Merkle roots. The tests compare the three
 complete public keys and identifiers, pin the published `0x22` identifier,
 and compare the descriptors at `(0)`, `(0,0)` and the new child `(0,1)`.

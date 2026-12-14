@@ -1,7 +1,7 @@
 # What the Cylor reference establishes
 
-**Research only. Use disposable seeds.** The [v3 verifier](../cylor-xmss-spec.md#8-security-properties-and-limits)
-authenticates a document under a key you already trust. A [revision 2 reader](../cylor-xmss-history.md#reader-rules)
+**Research only. Use disposable seeds.** The [v3 verifier](../docs/cylor-xmss-spec.md#8-security-properties-and-limits)
+authenticates a document under a key you already trust. A [revision 2 reader](../docs/cylor-xmss-history.md#reader-rules)
 can also report which signatures it checked. Neither result can tell a
 recovering signer which positions are safe to use.
 

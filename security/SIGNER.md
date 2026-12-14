@@ -59,7 +59,7 @@ happened and the machine names the one effect to do next.
 | `returned record` at a child | `persist install` | `commit` the child with this record |
 | `wrote acknowledged` | `persist burn` | continue one level down |
 
-The order is that of [§6](../cylor-xmss-spec.md#6-state-rollover-and-failures).
+The order is that of [§6](../docs/cylor-xmss-spec.md#6-state-rollover-and-failures).
 Before a position is reserved, the host prepares the trees and checkpoints
 of the signing slot, the child descriptor if the call certifies one,
 and the framed bytes. A failure there spends nothing. The reservation is durable before
@@ -243,7 +243,7 @@ The [bench](lean/crypto/CheckSigning.lean) keeps a store in memory across
 sessions, disturbs writes on request and wraps the provider. Every
 signature is compared byte for byte with the independent [Python signer](model/cylor.py)
 at the same address and verified there. The seed is the public
-[§9 seed](../cylor-xmss-spec.md#9-reproducibility-checks) `00 01 … 3f`.
+[§9 seed](../docs/cylor-xmss-spec.md#9-reproducibility-checks) `00 01 … 3f`.
 
 | Profile | Scenario | Observed |
 |---|---|---|

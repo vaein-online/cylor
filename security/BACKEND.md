@@ -138,7 +138,7 @@ Provision any replacement with a new independent key.
 
 ## Reader transactions
 
-The trusted verifier applies the [revision 2 reader rules](../cylor-xmss-history.md#reader-rules)
+The trusted verifier applies the [revision 2 reader rules](../docs/cylor-xmss-history.md#reader-rules)
 to a loaded version. Clients cannot propose a head or assert a verdict.
 `load` checks every pin. Under the gate, `save` compares that same key and
 expected version. A pin mismatch gives `refused`. A stale writer gets

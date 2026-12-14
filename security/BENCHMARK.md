@@ -767,7 +767,7 @@ of that.
 - **Checks on every case.** Each kept signature is verified by a separate
   `cylorRef offline` process, and a sample by the [Python model](model/cylor.py),
   which must return the same address. `sign-0x22` first reproduces the
-  [published vector](../cylor-xmss-spec.md) byte for byte. Histories are
+  [published vector](../docs/cylor-xmss-spec.md) byte for byte. Histories are
   inspected and compared by the [Python history model](model/history.py).
   The integrated signer is checked separately by `make -C security check`
   and the [whole-slot comparison](SIGNER.md#compare-complete-slots-with-the-previous-signer).

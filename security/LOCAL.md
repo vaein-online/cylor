@@ -34,7 +34,7 @@ plain documents under profile `0x00` and publishes at position 511.
 After restart new work is exhausted. Record 0 still answers a retry.
 
 Reader writes are interrupted before and after checkpoint and evidence
-commits. In the [public history](../cylor-xmss-history.md#what-a-reader-learns)
+commits. In the [public history](../docs/cylor-xmss-history.md#what-a-reader-learns)
 both readers reach count 7. The compact reader checked record 0 and
 skipped [1, 3) and [4, 5). The archive reader adopted record 1 and
 skipped [2, 3) and [4, 5). Their verified prefixes remain 1 and 0.

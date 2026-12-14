@@ -192,7 +192,7 @@ side-channel, secret-erasure or cryptographic certification guarantees.
   HMAC vectors, a separate OpenSSL HKDF fixture and Python HMAC expansion
   through block 255. It also compares both blocks of profile `0x22`,
   nonempty slot paths, tails, links and endpoints. The
-  fast [§9 root identifier](../cylor-xmss-spec.md#9-reproducibility-checks)
+  fast [§9 root identifier](../docs/cylor-xmss-spec.md#9-reproducibility-checks)
   check uses two fixed Merkle roots. The [setup comparison](SETUP.md)
   regenerates both trees in Lean and Python and compares the complete
   public key, identifier and descendants. Python supplies full v3 signing
@@ -248,7 +248,7 @@ side-channel, secret-erasure or cryptographic certification guarantees.
 
 [Wots.lean](lean/Cylor/Wots.lean) implements the 64-byte, base-16
 [WOTS+ operations](https://www.rfc-editor.org/rfc/rfc8391.html#section-3.1).
-For leaf `q` and chain `j`, [v3 §4](../cylor-xmss-spec.md#4-key-generation-and-disclosures)
+For leaf `q` and chain `j`, [v3 §4](../docs/cylor-xmss-spec.md#4-key-generation-and-disclosures)
 fixes the start as SHA-512 of the 64-byte domain 4, `SK_SEED`, `PUB_SEED`
 and the address `(0,0,0,0,q,j,0,0)`. At step `k`, the last two U32 words
 become `(k,0)` for the key and `(k,1)` for the mask. Both use the
@@ -270,7 +270,7 @@ signature elements and endpoints, the exact 8,384-byte encoding, checksum
 carries, changed inputs and provider failures. For leaf `0xABCDE`, they
 compare every SHA-512 input and output in key generation, including the
 131 starts and 1,965 keyed and masked steps. To reproduce the three
-[§9](../cylor-xmss-spec.md#9-reproducibility-checks) fixtures, generate
+[§9](../docs/cylor-xmss-spec.md#9-reproducibility-checks) fixtures, generate
 the Python signature as in [published()](model/test_records.py). The
 9,092-byte XMSS records start at offsets 397, 9,885 and 19,045. For each
 record `s`, use `h_msg(s[4:68], root, 0, input)` with that block's root and
@@ -286,7 +286,7 @@ for the exact C harness, public fixtures and full-tree coverage.
 
 ## Disclosures within one slot
 
-For [v3 §4](../cylor-xmss-spec.md#4-key-generation-and-disclosures), fix the
+For [v3 §4](../docs/cylor-xmss-spec.md#4-key-generation-and-disclosures), fix the
 profile, instance identifier `N` and slot path `P`. Each link computes
 `SHA3-512(F("link", cfg, N, path(P), x))`. The [basic walk](lean/Cylor/Disclosure.lean)
 starts from a single value. The [signer](SIGNER.md#disclosure-checkpoints)
@@ -416,8 +416,8 @@ The 97 synthetic cases exercise profiles `00`, `22`, `16`, `18` and `FF`
 in hexadecimal, including the last U384 index, malformed fields, mismatched
 leaves, wrong identifiers and a profile substitution with identical lengths.
 The six additional `--published` cases use Python to generate the public
-[v3](../cylor-xmss-spec.md#9-reproducibility-checks) and
-[history](../cylor-xmss-history.md#reproduce-the-results) examples.
+[v3](../docs/cylor-xmss-spec.md#9-reproducibility-checks) and
+[history](../docs/cylor-xmss-history.md#reproduce-the-results) examples.
 At `0x22` the key, signature, package and skip entry have 397, 28,137,
 28,249 and 76 bytes respectively. `v3-damaged-auth.bin` also decodes
 exactly, while the Python verifier rejects its altered authentication path.
@@ -770,8 +770,8 @@ These observations about generic algorithms give no quantitative guarantee.
 
 | Spec text | Finding |
 |---|---|
-| [§8 authenticity](../cylor-xmss-spec.md#8-security-properties-and-limits) | The pinned-key argument above needs no collision assumption on `R`. Treating the identifier alone as a key commitment requires hash binding. Prediction of unreleased disclosures is a separate preimage question. |
-| [History assurance](../cylor-xmss-history.md#costs-and-assurance) | The [byte verifier](HISTORY.md#decisions-and-bytes) meets the [combined proof's](ACCEPTED.md) contract. Step and document collisions matter for binding. A bridge verifies no missing signature. |
+| [§8 authenticity](../docs/cylor-xmss-spec.md#8-security-properties-and-limits) | The pinned-key argument above needs no collision assumption on `R`. Treating the identifier alone as a key commitment requires hash binding. Prediction of unreleased disclosures is a separate preimage question. |
+| [History assurance](../docs/cylor-xmss-history.md#costs-and-assurance) | The [byte verifier](HISTORY.md#decisions-and-bytes) meets the [combined proof's](ACCEPTED.md) contract. Step and document collisions matter for binding. A bridge verifies no missing signature. |
 | §6 state rules | The [allocation proof](ALLOCATOR.md) enforces at most one invocation for each parent and bottom position, including identical inputs. |
 | §3: "An application signs its exact serialized document" | Keep it that way on the chain. If a transaction is first reduced to a short digest and the digest is signed, a forger needs only a collision in that outer hash: about 2^85 quantum in theory for 256 bits, 2^171 for 512 bits. A length cap on context plus message removes the 1 MiB row of the attack table. |
 | Use on the chain (archive Q51) | A chain can miss a reservation consumed before publication. Recovery requires the signing authority’s rollback-protected allocation state. The seed and the latest visible position are insufficient. |
@@ -822,4 +822,4 @@ Plumbing:
 | `lean/Cylor/SigningFailure.lean` | [Reserved signing](SIGNER.md#when-a-digest-call-fails), [admission and row construction](PUBLISHER.md#when-a-digest-call-fails) fail or give the exact result of the run without failures. |
 | `lean/Cylor/ActionIndex.lean`, `lean/Cylor/OrderedActions.lean`, `lean/BenchCheckpoints.lean` | Persistent ordered action indexes, bounds, equivalence to the hash rules and the opt-in checkpoint benchmark. |
 | `lean/Cylor/Actions.lean`, `lean/Cylor/ActionEquivalence.lean`, `lean/Cylor/ClassifiedActions.lean`, `lean/crypto/CheckActions.lean`, `model/actions.py`, `model/test_actions.py` | The application rule over the chain transport, its proof and comparison with Python (`make crypto`). |
-| `model/cylor256.py`, `compact.py`, `test_profile256.py`, `bounds256.py` | A candidate 256-bit profile, not adopted, and its byte counts next to version 3 (`make profile256`). See [the assessment](../cylor-xmss-256.md). |
+| `model/cylor256.py`, `compact.py`, `test_profile256.py`, `bounds256.py` | A candidate 256-bit profile, not adopted, and its byte counts next to version 3 (`make profile256`). See [the assessment](../docs/cylor-xmss-256.md). |

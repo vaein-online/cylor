@@ -1,6 +1,6 @@
 """Cylor v3, executable model.
 
-Follows ../../cylor-xmss-spec.md section by section. Written for reading and
+Follows ../../docs/cylor-xmss-spec.md section by section. Written for reading and
 checking, not for production: secrets stay in ordinary memory and the signing
 state is a plain counter with no rollback protection.
 

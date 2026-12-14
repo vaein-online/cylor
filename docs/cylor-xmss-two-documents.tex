@@ -105,7 +105,7 @@ For $M_0$ the signer reserves $(C,0)$ and uses $s_{C,0}$ at child block 0, leaf 
 \end{tikzpicture}
 \end{center}
 \figtext{2}{The root record authenticates the child key and endpoint used to verify the document record.}
-\reffoot{Record formats are in \href{https://github.com/vaein-online/cylor/blob/main/cylor-xmss-spec.md}{Cylor v3, functional specification, \S\S3--5}. The XMSS verifier is specified in \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-4.1.10}{RFC 8391, \S4.1.10}.}
+\reffoot{Record formats are in \href{https://github.com/vaein-online/cylor/blob/main/docs/cylor-xmss-spec.md}{Cylor v3, functional specification, \S\S3--5}. The XMSS verifier is specified in \href{https://www.rfc-editor.org/rfc/rfc8391.html\#section-4.1.10}{RFC 8391, \S4.1.10}.}
 \newpage
 \parttitle{3\quad Two documents, three one-time signing keys}
 Let $M_1$ be the second document, with the same context $c$. The signer retrieves the saved certificate $K$, reserves $(C,1)$, and creates $B_1$ using the equations on page~2. This time $u_1$ uses $s_{C,1}$, in child slot $C$, block 0, leaf 1. Copying $K$ reads existing bytes. It makes zero calls to $\sign_{A,0}$.
@@ -140,5 +140,5 @@ Each pair occurs once. Leaf 0's authentication path can reveal leaf 1's public h
 
 \term{When the root signs again} After 2,048 documents in the first child, the next child needs a certificate signed with $s_{A,1}$. Its own document counter starts at 0.
 
-\reffoot{The two-document trace was checked with the Cylor executable model. After the one-byte profile, each signature carried the same 9,488-byte certificate and its own 9,160-byte document record. Both verified in reverse arrival order. The allocation and recovery contract is specified in \href{https://github.com/vaein-online/cylor/blob/main/cylor-xmss-spec.md}{Cylor v3, \S6}.}
+\reffoot{The two-document trace was checked with the Cylor executable model. After the one-byte profile, each signature carried the same 9,488-byte certificate and its own 9,160-byte document record. Both verified in reverse arrival order. The allocation and recovery contract is specified in \href{https://github.com/vaein-online/cylor/blob/main/docs/cylor-xmss-spec.md}{Cylor v3, \S6}.}
 \end{document}

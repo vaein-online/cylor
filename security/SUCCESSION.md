@@ -149,7 +149,7 @@ Retain [the pilot exports](DEPLOYMENT.md#where-the-copies-live) with
 their original pins, including documents, signatures, packages, skip
 entries, checkpoints, adoptions, gaps and conflicts. Keep a reader's
 verified prefix exactly as recorded. Replay separately for an audit.
-Under B compute [its own genesis](../cylor-xmss-history.md#construction-and-wire-format)
+Under B compute [its own genesis](../docs/cylor-xmss-history.md#construction-and-wire-format)
 from B's root identifier and `pilot`. Start at count zero, last ordinal
 −1, no gaps or adoption. Publish at logical index 0 even if a detached
 summary has already spent physical position 0.

@@ -1,7 +1,7 @@
 # Atomic history publication
 
 The [Lean publisher](lean/Cylor/Publisher.lean) implements
-[history revision 2](../cylor-xmss-history.md#publication-and-restart).
+[history revision 2](../docs/cylor-xmss-history.md#publication-and-restart).
 Fix one `Config` for the entire run. It contains the trusted v3 profile,
 64-byte root identifier and SHA3-512 function. Start at `Publisher.initial`.
 Plain signing and every application share one [allocator](ALLOCATOR.md).

@@ -1,6 +1,6 @@
 # Review of Cylor’s signed document history
 
-> **Follow-up.** This review describes the [original draft](history-proposal.txt). [History revision 2](cylor-xmss-history.md) addresses the findings with separate audit coverage, signed conflict evidence, verified checkpoint comparisons, a byte decoder, restart tests and versioned commitments. The [current tests](security/model/test_history.py) supersede the historical reproduction below. Rollback protection outside the local store remains a deployment requirement.
+> **Follow-up.** This review describes the [original draft](history-proposal.txt). [History revision 2](cylor-xmss-history.md) addresses the findings with separate audit coverage, signed conflict evidence, verified checkpoint comparisons, a byte decoder, restart tests and versioned commitments. The [current tests](../security/model/test_history.py) supersede the historical reproduction below. Rollback protection outside the local store remains a deployment requirement.
 
 **12 December 2026 · Decision — keep the construction and revise the verification rules before relying on it for audits.**
 
@@ -12,7 +12,7 @@ I reviewed the local [history proposal and executable example](history-proposal.
 
 The original reverse chains link positions whether or not a document was signed there. The new forward chain commits to the root, application, logical index, preceding commitment, full physical address and document digest. That distinction solves a real problem. If record 5 used address `(0,1,0)`, record 6 may legitimately use `(0,1,2)`. A reader can still check that 6 follows 5. A separate history or an abandoned reservation can account for the unused address in this history.
 
-Separating the histories by application while retaining a single physical allocator per root is sensible. Excluding the signature bytes from the commitment also makes sense when the object being tracked is the document at an address. Requiring every signing operation to have a unique byte representation would add a dependency that the [v3 proof of non-malleability](security/lean/Cylor/Strong.lean#L137) treats as conditional.
+Separating the histories by application while retaining a single physical allocator per root is sensible. Excluding the signature bytes from the commitment also makes sense when the object being tracked is the document at an address. Requiring every signing operation to have a unique byte representation would add a dependency that the [v3 proof of non-malleability](../security/lean/Cylor/Strong.lean#L137) treats as conditional.
 
 ## Findings in priority order
 
@@ -88,7 +88,7 @@ Exercise three recovery points before deployment. A crash after reservation cons
 
 ## Proof scope and originality
 
-A clean build of the existing Lean project passed. The [honest signer model](security/lean/Cylor/Scheme.lean#L79) assigns a single input to each physical position. The [composition](security/lean/Cylor/Unforgeable.lean#L257) and [address](security/lean/Cylor/Unforgeable.lean#L279) theorems relate accepted v3 records to issued messages or an XMSS forgery. They do not describe application history, publication after a crash, skipped entries or checkpoint adoption.
+A clean build of the existing Lean project passed. The [honest signer model](../security/lean/Cylor/Scheme.lean#L79) assigns a single input to each physical position. The [composition](../security/lean/Cylor/Unforgeable.lean#L257) and [address](../security/lean/Cylor/Unforgeable.lean#L279) theorems relate accepted v3 records to issued messages or an XMSS forgery. They do not describe application history, publication after a crash, skipped entries or checkpoint adoption.
 
 For direct succession, the argument additionally needs a trusted checkpoint and the signer’s publication invariant. Binding two possible histories to different commitments relies on collision resistance. Checking untrusted openings of a fixed history also relies on the binding of the hash steps. The identity of the party supplying the data alone does not establish which hash assumption is sufficient. A quantum proof would need to state who selects the documents, commitments and openings. The prototype establishes no numeric quantum security level. [NIST SP 800-208 §5, footnote 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=25) excludes the RFC 8391 SHA-512 parameter sets used here from that recommendation.
 

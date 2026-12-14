@@ -69,7 +69,7 @@ verification runs.
 
 Supply the **full key bytes** from an independently authenticated source.
 The first four bytes must encode 3 in big-endian order. Byte 4 selects
-the [profile and lengths](../cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example).
+the [profile and lengths](../docs/cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example).
 Choose the expected plain context and history application identifier
 locally. Keep all three pins with the application. Use a separate
 verifier and history for a [successor root](SUCCESSION.md).

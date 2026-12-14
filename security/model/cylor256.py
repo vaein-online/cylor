@@ -1,7 +1,7 @@
 """Candidate 256-bit profile, version 4: executable model. Not adopted.
 
 The tree, framing and state rules of version 3 (cylor.py) with 32-byte digests.
-Described in ../../cylor-xmss-256.md. This module shares no code with cylor.py,
+Described in ../../docs/cylor-xmss-256.md. This module shares no code with cylor.py,
 so nothing here can change a version 3 key, signature or vector.
 
     from cylor256 import Signer, verify

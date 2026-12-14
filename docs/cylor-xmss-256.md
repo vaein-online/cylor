@@ -21,7 +21,7 @@ if __name__ == "__main__":                         # key generation starts worke
 
 ## What it saves
 
-Profile `0x22`, three levels of 2,048 positions, in bytes. A sender leaves out the parent certificates the chain already holds for the same root and path. The cases are those of [the compact transport study](security/COMPACT.md).
+Profile `0x22`, three levels of 2,048 positions, in bytes. A sender leaves out the parent certificates the chain already holds for the same root and path. The cases are those of [the compact transport study](../security/COMPACT.md).
 
 | What travels with a transaction | Version 3 | Candidate | Ratio |
 |---|---|---|---|
@@ -95,7 +95,7 @@ The reference target downloads and compiles third-party C code. The same run now
 
 ## What shorter digests change
 
-Work figures are log2, classical / quantum, for generic search, printed by [`bounds256.py`](security/model/bounds256.py) with the formulas of version 3. They are conditional estimates, as [the bounds discussion](security/BOUNDS.md) explains. Quantum figures that pool many targets need quantum memory as large as the pool and are theoretical.
+Work figures are log2, classical / quantum, for generic search, printed by [`bounds256.py`](../security/model/bounds256.py) with the formulas of version 3. They are conditional estimates, as [the bounds discussion](../security/BOUNDS.md) explains. Quantum figures that pool many targets need quantum memory as large as the pool and are theoretical.
 
 | Generic search | Version 3 | Candidate |
 |---|---|---|
@@ -124,11 +124,11 @@ As relayed, it describes an attack of the [herding](https://eprint.iacr.org/2005
 - FIPS 205 is the precedent. For categories 3 and 5 it replaced SHA-256 by SHA-512 in `H_msg`, `PRF_msg`, `H` and `T_l` "based on weaknesses that were discovered when using SHA-256 to obtain category 5 security". It also added inputs to `H_msg` "to mitigate multi-target long-message second preimage attacks" ([Appendix A](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=61), definitions in [§11.2.2](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.205.pdf#page=56)). One of its three cited sources is [Perlner, Kelsey and Cooper](https://eprint.iacr.org/2022/1061), whose abstract reports about 40 bits lost in SPHINCS+ through the hash over a WOTS+ public key. RFC 8391 compresses that key with a tree of short keyed calls. We found no published statement on whether the result carries over.
 - `XMSS-SHAKE256_{10,16,20}_256`, identifiers `0x10` to `0x12`, have the same n, w, len and h and so the same signature sizes ([SP 800-208 §5.3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=27)). They are an alternative at identical sizes. Not modelled here.
 
-**Reuse of a position.** Reuse is loss of the key in both versions ([README, point 1](security/README.md#conditions-and-open-ends)). What changes is how fast. With two random messages signed at one position, a forgery costs about 2^59 hash trials at 32 bytes against 2^128 at 64 bytes. When the attacker picks the second message among 4,096, it costs about 2^28 against 2^71. Both 32-byte figures are practical today, so the candidate depends on the reservation rule with no margin.
+**Reuse of a position.** Reuse is loss of the key in both versions ([README, point 1](../security/README.md#conditions-and-open-ends)). What changes is how fast. With two random messages signed at one position, a forgery costs about 2^59 hash trials at 32 bytes against 2^128 at 64 bytes. When the attacker picks the second message among 4,096, it costs about 2^28 against 2^71. Both 32-byte figures are practical today, so the candidate depends on the reservation rule with no margin.
 
 ### Root and disclosure binding
 
-**Root identifier.** With the full key pinned, authenticity uses no property of `R`: the [Lean theorem](security/lean/Cylor/Unforgeable.lean) holds for any `R`. What weakens is every use of `R` as a name.
+**Root identifier.** With the full key pinned, authenticity uses no property of `R`: the [Lean theorem](../security/lean/Cylor/Unforgeable.lean) holds for any `R`. What weakens is every use of `R` as a name.
 
 - A collision is the key owner's attack: two keys, one identifier, either shown later. It costs 2^128 classical and about 2^85 quantum in theory ([Zhandry, Theorem 3.1](https://arxiv.org/pdf/1312.1027#page=4)). NIST's category 2 is defined as this search on a 256-bit hash ([IR 8547, Table 1](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf#page=22)). SP 800-208 makes the same point for its shorter digests ([§9.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-208.pdf#page=40)).
 - A second preimage is the outsider's attack: a key of its own under an existing identifier. It costs 2^256 for one root and 2^(256−t) with 2^t roots on the chain, because all roots hash under the same framing. It matters only where a chain stores the 32-byte identifier in place of the 205-byte key.
@@ -139,7 +139,7 @@ As relayed, it describes an attack of the [herding](https://eprint.iacr.org/2005
 
 ### Many keys
 
-The [v3 estimator](security/BOUNDS.md#reconcile-the-old-estimator) assumes one term per XMSS key and uses placeholders for seed derivation and the PRFs. The table shows where this historical sum reaches one, in log₂ quantum queries. Neither column gives a proved bound.
+The [v3 estimator](../security/BOUNDS.md#reconcile-the-old-estimator) assumes one term per XMSS key and uses placeholders for seed derivation and the PRFs. The table shows where this historical sum reaches one, in log₂ quantum queries. Neither column gives a proved bound.
 
 | Keys in the estimate | Version 3 | Candidate |
 |---|---|---|
@@ -158,8 +158,8 @@ The candidate’s estimate is below 128 even for a single key, and it falls with
 
 | Premise | For the candidate |
 |---|---|
-| A forged signature contains an XMSS forgery ([`unforgeable`, `extract`, `address_authentic`](security/lean/Cylor/Unforgeable.lean)) | Transfers. [`Scheme`](security/lean/Cylor/Scheme.lean) takes XMSS, key lookup and the chain check as parameters and names no digest size. Its framing lemmas ([`F_third`, `label_ne`](security/lean/Cylor/Unforgeable.lean), [`fields_inj`](security/lean/Cylor/Encoding.lean)) cancel the marker, so they hold for `cylor-slot-v4`. Re-check them in Lean with the new constant. |
-| One signing call per position, through interruptions ([allocator proofs](security/ALLOCATOR.md)) | Transfers unchanged. The profile byte and the packing are the same. |
+| A forged signature contains an XMSS forgery ([`unforgeable`, `extract`, `address_authentic`](../security/lean/Cylor/Unforgeable.lean)) | Transfers. [`Scheme`](../security/lean/Cylor/Scheme.lean) takes XMSS, key lookup and the chain check as parameters and names no digest size. Its framing lemmas ([`F_third`, `label_ne`](../security/lean/Cylor/Unforgeable.lean), [`fields_inj`](../security/lean/Cylor/Encoding.lean)) cancel the marker, so they hold for `cylor-slot-v4`. Re-check them in Lean with the new constant. |
+| One signing call per position, through interruptions ([allocator proofs](../security/ALLOCATOR.md)) | Transfers unchanged. The profile byte and the packing are the same. |
 | Distinct derivation inputs (`kdfInfo_inj`) | Transfers. The pseudorandomness of HKDF-HMAC-SHA-512 is the same assumption, now with 32-byte outputs. |
 | The verifier needs no property of the root identifier | Transfers. |
 | Sizes, offsets and descriptor layout (`Packing`, `Profile`, `SigningInputs`) | New constants 32, 68 and 67, and key version 4 in place of 3. Mechanical, not done. The Python checks here are tests, not proofs. |
@@ -184,7 +184,7 @@ Not examined: side channels, the cost of verification on a chain, the 192-bit pa
 
 | File | What it is |
 |---|---|
-| [`security/model/cylor256.py`](security/model/cylor256.py) | The candidate, runnable. It shares no code with the version 3 model. |
-| [`security/model/compact.py`](security/model/compact.py) | The byte counts, what is sent, and the dispatch by trusted key. |
-| [`security/model/test_profile256.py`](security/model/test_profile256.py) | The 43 checks. |
-| [`security/model/bounds256.py`](security/model/bounds256.py) | The estimates at both digest sizes. |
+| [`security/model/cylor256.py`](../security/model/cylor256.py) | The candidate, runnable. It shares no code with the version 3 model. |
+| [`security/model/compact.py`](../security/model/compact.py) | The byte counts, what is sent, and the dispatch by trusted key. |
+| [`security/model/test_profile256.py`](../security/model/test_profile256.py) | The 43 checks. |
+| [`security/model/bounds256.py`](../security/model/bounds256.py) | The estimates at both digest sizes. |

@@ -196,12 +196,12 @@ bottom reservation burns one position. A parent reservation lost before
 activation can lose an entire subtree. Increase the margin for bursts or
 repeated losses and [plan a successor](DEFAULTS.md#size-the-root) early.
 
-The [v3 sizes](../cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example)
+The [v3 sizes](../docs/cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example)
 are exact. The estimated plain signer image includes the key and active
 certificates after the first signature in the Linux test store. Saving
 every detached signature costs another `N × signature bytes`.
 
-For [revision 2](../cylor-xmss-history.md#costs-and-assurance) each package
+For [revision 2](../docs/cylor-xmss-history.md#costs-and-assurance) each package
 already contains the signature and adds 112 bytes. A bridge costs `64 + 4d`
 bytes per skipped record. The two archive totals assume all `N` are history
 records, with one package and one skip entry each. For a mixed workload,

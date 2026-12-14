@@ -1,8 +1,8 @@
 # Cylor XMSS
 
 Cylor signs documents under one public key and can link them into a
-history. This repository contains the [signature specification](cylor-xmss-spec.md),
-[illustrated guide](cylor-xmss-guide.html), [two-document example](cylor-xmss-two-documents.pdf),
+history. This repository contains the [signature specification](docs/cylor-xmss-spec.md),
+[illustrated guide](docs/cylor-xmss-guide.html), [two-document example](docs/cylor-xmss-two-documents.pdf),
 Lean proofs, executable models and measurements.
 
 **Research only.** Independent cryptographic review is pending. Start
@@ -12,8 +12,8 @@ the construction. Use synthetic documents and disposable keys.
 ## Run the reference
 
 The [Lean reference](security/REFERENCE.md) signs and verifies
-[v3 documents](cylor-xmss-spec.md) and publishes, reads and compares
-[revision 2 histories](cylor-xmss-history.md). It uses a local Linux
+[v3 documents](docs/cylor-xmss-spec.md) and publishes, reads and compares
+[revision 2 histories](docs/cylor-xmss-history.md). It uses a local Linux
 research store. **Use disposable test seeds only.** Restoring a snapshot
 can reuse signing positions or roll back reader checkpoints.
 

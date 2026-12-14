@@ -10,7 +10,7 @@ Same formulas as bounds.py, evaluated at n = 256 bits instead of 512. All figure
 log2 of work. They are conditional estimates: the generic figures use no weakness of a
 hash beyond its block-by-block structure, and the floors are where the historical heuristic
 sum reaches one. No security level follows from them (see
-../../cylor-xmss-256.md).
+../../docs/cylor-xmss-256.md).
 """
 import sys
 from contextlib import contextmanager

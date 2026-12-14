@@ -1,7 +1,7 @@
 # Run the Cylor reference
 
 [`cylorRef`](lean/crypto/Reference.lean) is the native Lean executable for
-[v3](../cylor-xmss-spec.md) and [history revision 2](../cylor-xmss-history.md).
+[v3](../docs/cylor-xmss-spec.md) and [history revision 2](../docs/cylor-xmss-history.md).
 **Research only. Use a fresh, disposable seed and a new directory for
 each experiment.** A copy of a seed and an old store can sign twice at
 the same position. A restored reader can forget records it checked.
@@ -152,7 +152,7 @@ avoids the operating system's argument length limit. Both modes print
 - `receive DOC PACKAGE BRIDGE FLAGS` advances only on `linked`, `bridged`
   or `adopted`. Use `-` for ordinary reading, `f` to require full coverage,
   `a` to opt into adoption or `af` to request both. Adoption cannot
-  establish full coverage. See the [reader rules](../cylor-xmss-history.md#reader-rules).
+  establish full coverage. See the [reader rules](../docs/cylor-xmss-history.md#reader-rules).
 - `state` reads the durable [checkpoint](READER.md) separately from
   verification. Its fields are `state COUNT COMMITMENT NEXT_ORDINAL PREFIX
   COMPLETE ADOPTED GAPS KEPT`. The first three values give the head.
@@ -177,8 +177,8 @@ to main and pull requests.
 |---|---|
 | `lean` | [Proof audit](README.md#check-the-lean-proofs) on clean and cached builds, eight rejection cases, backend simulation, 6,724 allocator traces, 256 layouts, 103 binary fixtures, 2,567 signer inputs, 1,612 publisher steps and 28 reader intervals. |
 | `crypto` | Digest and derivation tests, real trees, 2,885 offline checks, transport and bridge cases, local restart and the demo above. |
-| `signing` | [Four scenarios](model/test_signing.py) including the [v3 §9 vector](../cylor-xmss-spec.md#9-reproducibility-checks). At `0x22` both implementations produce the published root identifier and identical 28,137-byte signature at `0/0/0`. The test checks its SHA-512 digest. |
-| `packages` | [Five scenarios](model/test_packages.py) including the [public history](../cylor-xmss-history.md#reproduce-the-results). Lean reproduces all seven packages, seven skips and eight commitments, checking the published genesis, package 0 digest and final commitment. |
+| `signing` | [Four scenarios](model/test_signing.py) including the [v3 §9 vector](../docs/cylor-xmss-spec.md#9-reproducibility-checks). At `0x22` both implementations produce the published root identifier and identical 28,137-byte signature at `0/0/0`. The test checks its SHA-512 digest. |
+| `packages` | [Five scenarios](model/test_packages.py) including the [public history](../docs/cylor-xmss-history.md#reproduce-the-results). Lean reproduces all seven packages, seven skips and eight commitments, checking the published genesis, package 0 digest and final commitment. |
 | `recovery` | [19 process kills](LOCAL.md), exact retries after lost replies and exhaustion, retained coverage and conflict evidence against SQLite, and a rollback counterexample. |
 
 To diagnose a difference, rerun `make -C security demo`. The fixture's

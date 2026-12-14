@@ -79,7 +79,7 @@ private paths are needed to compare outcomes.
 2. Reader 1 required full coverage throughout. Reader 2 linked 0 and
    required full coverage for the bridge to 2. It got `incomplete` and
    the identical checkpoint at count 1. With that requirement relaxed,
-   it got `bridged`. This matches [reader rules 4 and 5](../cylor-xmss-history.md#reader-rules).
+   it got `bridged`. This matches [reader rules 4 and 5](../docs/cylor-xmss-history.md#reader-rules).
    The commitment covers the skipped claim. It supplies no signature
    check for 1.
 3. The DBA took a physical backup with streamed WAL. Between requests

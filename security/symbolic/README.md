@@ -47,7 +47,7 @@ reconstructions against record 5, which the reader never receives.
   and the general link relation with [Disclosure.gap](../lean/Cylor/Disclosure.lean).
 - **Bridge.** Two independent random values wrap the same public body.
   The test checks that each skip entry consists of the address and the
-  [revision 2 document digest](../../cylor-xmss-history.md#construction-and-wire-format).
+  [revision 2 document digest](../../docs/cylor-xmss-history.md#construction-and-wire-format).
   The reader records the skipped range `[4, 6)` even though its head
   matches the publisher's. The body is known from the start. The model
   makes no claim that randomization encrypts it.

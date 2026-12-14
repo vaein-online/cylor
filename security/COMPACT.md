@@ -11,7 +11,7 @@ python3 security/model/compact_example.py
   9160 bytes sent: valid at (0, 0, 1), rebuilt the detached signature
 ```
 
-Python signs two documents under the [§9 root](../cylor-xmss-spec.md#9-reproducibility-checks).
+Python signs two documents under the [§9 root](../docs/cylor-xmss-spec.md#9-reproducibility-checks).
 The native Lean transport plays the chain. Line one is the first message
 record alone: the chain holds no certificate yet and refuses. Line two is
 the whole detached signature. The chain accepts it and keeps its two
@@ -154,7 +154,7 @@ Only the first accepted use takes effect. For frequent restores or a
 checkpoint after each insertion, use the [ordered versions of both
 rules](#checkpoints-after-every-action).
 
-The signer uses the existing [§3 frame](../cylor-xmss-spec.md) twice.
+The signer uses the existing [§3 frame](../docs/cylor-xmss-spec.md) twice.
 All four fields are byte strings. The labels are ASCII.
 
 ```text
@@ -617,7 +617,7 @@ side by side and how the result is carried up from the provider.
 | `step_cut` | If the offline verifier accepts a signature and the chain holds its first `k` certificates, the payload without `k` or fewer of them is accepted at the same address and rebuilds the same bytes. |
 | `step_next` | The next state depends on the accepted signature, not on how it was cut. |
 | `sent_inj`, `omitted_iff` | Two different `k` below the depth give different payload lengths. |
-| `sent_sizes`, `sent_example`, `state_example` | The lengths in the sizes of [§7](../cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example). For `0x22`: 28,137, 18,648 and 9,160 bytes sent, 19,373 bytes held. |
+| `sent_sizes`, `sent_example`, `state_example` | The lengths in the sizes of [§7](../docs/cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example). For `0x22`: 28,137, 18,648 and 9,160 bytes sent, 19,373 bytes held. |
 | `step_adopts`, `step_forward`, `replay_forward` | A later slot is adopted. The held path never moves back, in one step or in many. |
 | `replay_init` | After any replay from an empty state, the chain holds no certificate, or exactly the certificates of a signature accepted in that replay, and its path is that signature's address without the last digit. No accepted signature has a later slot. |
 | `replay_index`, `replay_attributed` | The verdict at an index is what `step` answers on the transaction at that index, from the state after the transactions before it. A signature returned there is accepted by the offline verifier for the context and message of that transaction. |
@@ -646,7 +646,7 @@ side by side and how the result is carried up from the provider.
   neither the payload nor the signature identifies an action. The
   [application rule](#applying-a-signed-action-at-most-once) consumes
   the signed identifier together with the effect
-  ([§8](../cylor-xmss-spec.md#8-security-properties-and-limits)).
+  ([§8](../docs/cylor-xmss-spec.md#8-security-properties-and-limits)).
   `step` does not filter by position: that would refuse late signatures
   the signer did make.
 - **A damaged store is not repaired.** If a stored certificate is
@@ -738,7 +738,7 @@ The second run is part of `make -C security check`. CI runs the first.
   legal one, an empty payload, another profile byte. Keys of another
   length, version, profile or instance value. Lean computes no digest for
   a payload of no known length.
-- **Another version.** A key of the [256-bit candidate](../cylor-xmss-256.md)
+- **Another version.** A key of the [256-bit candidate](../docs/cylor-xmss-256.md)
   and a signature that the candidate's verifier accepts. Both sides
   refuse them: the transport is version 3.
 - **One failing digest call.** The driver fails one chosen call of a

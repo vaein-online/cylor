@@ -10,7 +10,7 @@ valid 0 0 0;10458;4
 invalid;10548;3
 ```
 
-Python signs the [§9 vector](../cylor-xmss-spec.md#9-reproducibility-checks).
+Python signs the [§9 vector](../docs/cylor-xmss-spec.md#9-reproducibility-checks).
 The native Lean verifier reads the 397 key bytes, the context, the message
 and the 28,137 signature bytes. Line one says: valid, at address `(0,0,0)`,
 after 10,458 SHA-512 calls and 4 SHA3-512 calls. Line two is the same
@@ -42,7 +42,7 @@ def report (key context message signature : Bytes) : IO Unit := do
 ## What it checks, in order
 
 [Verify.lean](lean/Cylor/Verify.lean) follows
-[v3 §5](../cylor-xmss-spec.md#verify). The first three rows need no digest.
+[v3 §5](../docs/cylor-xmss-spec.md#verify). The first three rows need no digest.
 
 | §5 step | Check | Code |
 |---|---|---|

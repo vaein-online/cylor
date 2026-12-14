@@ -15,7 +15,7 @@
 # and python3.
 set -eu
 
-DOCS="cylor-xmss-spec.md cylor-xmss-history.md cylor-xmss-history-review.md cylor-xmss-256.md security/README.md security/ASSURANCE.md security/BOUNDS.md security/DEFAULTS.md"
+DOCS="docs/cylor-xmss-spec.md docs/cylor-xmss-history.md docs/cylor-xmss-history-review.md docs/cylor-xmss-256.md security/README.md security/ASSURANCE.md security/BOUNDS.md security/DEFAULTS.md"
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 out=${1:-$root/_site}
@@ -29,9 +29,9 @@ mkdir -p "$out"
 # Links to published Markdown documents point to their rendered pages.
 to_html='s#href="([^":]*)\.md(["#])#href="\1.html\2#g'
 
-# The website moves from site/ to the root, so its ../ links lose a level.
-sed -E -e "$to_html" -e 's#href="\.\./#href="#g' "$root/site/index.html" > "$out/index.html"
-sed -E -e "$to_html" "$root/cylor-xmss-guide.html" > "$out/cylor-xmss-guide.html"
+# The home page and the design documents keep their URLs at the site root.
+sed -E -e "$to_html" -e 's#href="\.\./(docs/)?#href="#g' "$root/site/index.html" > "$out/index.html"
+sed -E -e "$to_html" "$root/docs/cylor-xmss-guide.html" > "$out/cylor-xmss-guide.html"
 # The figures about the proofs come from the files they describe, so the
 # published page keeps up with them. Fail if one cannot be found.
 python3 - "$root" "$out/index.html" <<'EOF'
@@ -61,7 +61,7 @@ for name, value in facts.items():
         sys.exit(f"site/index.html shows no {name} figure")
 page.write_text(html)
 EOF
-cp "$root/cylor-xmss-two-documents.pdf" "$root/site/doc.css" "$root/site/icon.svg" \
+cp "$root/docs/cylor-xmss-two-documents.pdf" "$root/site/doc.css" "$root/site/icon.svg" \
    "$root/site/social.png" "$root/site/404.html" "$out/"
 
 if [ -n "${SITE_URL:-}" ]; then
@@ -73,17 +73,18 @@ if [ -n "${SITE_URL:-}" ]; then
 fi
 
 for md in $DOCS; do
-  dir=$(dirname "$md")
+  page=${md#docs/}
+  dir=$(dirname "$page")
   up=$(printf '%s' "$dir" | sed -E 's#[^/.]+#..#g; s#^\.$##; s#([^/])$#\1/#')
   mkdir -p "$out/$dir"
   printf '<link rel="icon" type="image/svg+xml" href="%sicon.svg">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Code+Pro&family=Source+Sans+3:ital,wght@0,400..700;1,400&display=swap">\n' "$up" > "$out/.head"
   printf '<nav class="top"><a href="%sindex.html">Cylor</a><a href="%s/%s">Source</a></nav>\n' "$up" "$src" "$md" > "$out/.nav"
   pandoc "$root/$md" -f gfm -t html5 -s \
     --lua-filter "$root/site/links.lua" \
-    -M dir="$dir" -M src="$src" -M published="$DOCS" \
+    -M sourcedir="$(dirname "$md")" -M src="$src" -M published="$DOCS" \
     -M pagetitle="$(sed -n '1s/^# //p' "$root/$md")" -M lang=en \
     --css "${up}doc.css" --include-in-header "$out/.head" --include-before-body "$out/.nav" \
-    -o "$out/${md%.md}.html"
+    -o "$out/${page%.md}.html"
 done
 rm -f "$out/.head" "$out/.nav"
 

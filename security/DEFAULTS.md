@@ -144,10 +144,10 @@ measurements. Concurrent clients remain unmeasured.
 
 ## Reproduce the tables
 
-[Version 3 §7](../cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example)
+[Version 3 §7](../docs/cylor-xmss-spec.md#7-capacity-cost-and-the-2048-example)
 fixes the wire sizes. Here `g = b / 1,024` trees, descriptor `D = 64 + 132g`,
 public key `69 + D` and detached signature `1 + 9,160d + (d−1)D`, all
-in bytes. [Revision 2](../cylor-xmss-history.md#costs-and-assurance)
+in bytes. [Revision 2](../docs/cylor-xmss-history.md#costs-and-assurance)
 adds 112 bytes per package and `64 + 4d` per skipped bridge entry.
 [Compact transport](COMPACT.md#what-it-costs) requires held certificates.
 Neither changes the detached sizes above.

@@ -1,7 +1,7 @@
 # One reservation per signing position
 
 The [Lean authority](lean/Cylor/Authority.lean) implements the allocation rules in
-[Cylor v3 §6](../cylor-xmss-spec.md#6-state-rollover-and-failures). One instance
+[Cylor v3 §6](../docs/cylor-xmss-spec.md#6-state-rollover-and-failures). One instance
 owns one trusted root and shape. All plain documents and applications use the
 same instance. A call counts as soon as XMSS starts, even if no bytes reach a
 caller. Replaying a saved certificate makes no call.
