@@ -9,6 +9,8 @@ use std::thread;
 use std::time::Duration;
 use tempfile::tempdir;
 
+mod reader;
+
 fn client(dir: &Path) -> Service {
     let mut key = [0; 265];
     key[3] = 3;
@@ -312,7 +314,7 @@ fn a_complete_line_still_needs_eof() {
             drain_request(&stream);
             stream.write_all(b"none\n").unwrap();
             // Keep our end open until the client times out and closes.
-            assert_eq!(stream.read(&mut [0]).unwrap(), 0);
+            assert_eq!(stream.read_to_end(&mut Vec::new()).unwrap(), 0);
         },
         |mut service| {
             service.verifier.timeout = Duration::from_millis(150);

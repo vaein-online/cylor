@@ -254,10 +254,11 @@ class Comparison(ClientCase):
         self.check("checkpoint", dict(ok=fields), reader=peer)
         return expected
 
-    def receive(self, pair, record, verdict, bridge=None, *, full=False, withhold=False, requests=1):
+    def receive(self, pair, record, verdict, bridge=None, *, adopt=False, full=False,
+                withhold=False, requests=1):
         peer, reference = pair
         try:
-            actual = self.service.receive(reference, record, bridge, require_full=full)
+            actual = self.service.receive(reference, record, bridge, adopt=adopt, require_full=full)
             expected = dict(ok=actual)
         except api.Error as error:
             actual = error.code
@@ -267,7 +268,7 @@ class Comparison(ClientCase):
             expected = dict(code="uncertain", may_have_changed=True)
         reply = self.check("receive", expected, reader=peer, withhold=withhold,
                            document=record.document.hex(), package=record.package.hex(),
-                           bridge=None if bridge is None else bridge.hex(), adopt=False,
+                           bridge=None if bridge is None else bridge.hex(), adopt=adopt,
                            require_full=full, requests=requests)
         if withhold:
             self.assertEqual(reply, verdict.encode() + b"\n")
@@ -282,15 +283,19 @@ class Comparison(ClientCase):
             self.check_row(k, row)
             records.append(record)
             rows.append(row)
-        first, _, last = records
+        first, middle, last = records
         bridge = rows[1].skip
         compact = self.reader(1, "compact"), self.reader(2, "compact")
         archive = self.reader(3, "archive"), self.reader(4, "archive")
+        late = self.reader(5, "archive"), self.reader(6, "archive")
 
+        self.assertEqual(self.checkpoint(compact).version, 0)
         self.receive(compact, api.Record(b"changed", first.package), "invalid", requests=0)
         self.receive(compact, first, "linked", full=True, withhold=True)
         before = self.checkpoint(compact)
-        self.assertEqual((before.version, before.count), (1, 1))
+        self.assertEqual((before.version, before.count, before.verified_prefix, before.conflicts),
+                         (1, 1, 1, 0))
+        self.assertEqual(before.commitment, self.service.verifier.inspect(first).after)
         self.receive(compact, last, "gap")
         self.receive(compact, last, "bad_bridge", b"")
         self.receive(compact, last, "incomplete", bridge, full=True)
@@ -300,7 +305,37 @@ class Comparison(ClientCase):
         for record in records:
             self.receive(archive, record, "linked", full=True)
         full = self.checkpoint(archive)
-        self.assertEqual((partial.count, partial.commitment), (3, full.commitment))
+        self.assertEqual((partial.count, partial.commitment, partial.next_ordinal),
+                         (3, full.commitment, full.next_ordinal))
         self.assertEqual((partial.verified_prefix, partial.gaps, partial.retained), (1, ((1, 2),), 1))
         self.assertEqual((full.count, full.verified_prefix, full.gaps, full.retained), (3, 3, (), 3))
+        self.receive(compact, middle, "old")
+        self.receive(archive, middle, "stale")
+        self.assertEqual(self.checkpoint(compact), partial)
+        self.assertEqual(self.checkpoint(archive), full)
+
+        fresh = self.checkpoint(late)
+        self.receive(late, middle, "authentic")
+        self.receive(late, middle, "incomplete", adopt=True, full=True)
+        self.receive(late, middle, "adoption_error", b"", adopt=True)
+        self.assertEqual(self.checkpoint(late), fresh)
+        self.receive(late, middle, "adopted", adopt=True)
+        adopted = self.checkpoint(late)
+        self.assertEqual((adopted.adopted, adopted.count, adopted.verified_prefix), (1, 2, 0))
+        self.receive(late, last, "adoption_error", adopt=True)
+        self.receive(late, last, "incomplete", full=True)
+        self.assertEqual(self.checkpoint(late), adopted)
+        self.receive(late, last, "linked", b"")
+        self.assertEqual(self.checkpoint(late), replace(full, version=2, verified_prefix=0,
+                                                       adopted=1, retained=2))
         self.assertEqual(self.branch(), "3")
+
+        # Use the backend suite's disposable fork fixture. The alternative
+        # at index 2 uses a fresh signing position. Both readers retain 2.
+        self.rewind_publication(self.model, self.model.inspect(last))
+        other = api.Record(b"alternative", self.service.publish(2, b"alternative"))
+        for pair, saved in ((compact, partial), (archive, full)):
+            self.receive(pair, other, "conflict")
+            self.assertEqual(self.checkpoint(pair), replace(saved, version=saved.version + 1,
+                                                            conflicts=1))
+        self.assertEqual(self.branch(), "4")

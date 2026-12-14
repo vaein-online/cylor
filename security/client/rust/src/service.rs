@@ -11,11 +11,12 @@ use rustix::net::{
 use std::path::Path;
 use std::time::Instant;
 
+mod reader;
+
 const UNAVAILABLE: Error = Error::new(Code::Unavailable);
 
 // Keep the verb, delivery risk and legal negative replies together.
 #[derive(Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(not(test), allow(dead_code, reason = "reader operations are pending"))]
 pub(crate) enum Operation {
     Read,
     Plain,

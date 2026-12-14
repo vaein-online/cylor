@@ -70,6 +70,12 @@ make -C security client-peer PEER_TEST=test_client_peer.Comparison.test_readers
   readers. The harness checks a lost receive by checkpoint, then tries
   the gap with no bridge, an empty bridge and the middle skip. The compact
   and archive heads agree at count 3 with verified prefixes 1 and 3.
+  A third pair explicitly adopts index 1 and reaches the same head with
+  prefix 0. The harness uses the backend test fixture to sign an alternative
+  at index 2 on the disposable root using a fresh position. Both the compact
+  and fully audited archive readers record the conflict without moving the
+  head or changing coverage. Run `make -C security rust-readers` for the
+  [Rust comparison](client/rust/README.md#reproduce-the-checks).
 
 ### Test program interface
 

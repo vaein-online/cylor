@@ -1,9 +1,7 @@
 # Cylor client for Rust
 
-This synchronous Linux crate implements `Service::plain`, `Service::publish`,
-`Service::read` and the three offline operations of the
-[v1 application interface](../../CLIENT.md). The two reader operations
-listed below are planned.
+This synchronous Linux crate implements all eight operations of the
+[v1 application interface](../../CLIENT.md).
 
 **Research only.** Use synthetic documents and disposable keys. Keep each
 root's signing authority on the existing service. The client assumes the
@@ -137,6 +135,44 @@ after sending started or the reply was unusable. Neither establishes
 absence. Service replies such as `Code::Refused` and `Code::Stopped`
 remain distinct.
 
+## Track reader coverage
+
+`receive` inspects the document and package locally. A failed inspection
+sends nothing. The service then checks the record against the provisioned
+[reader](../../READER.md). For a full audit from genesis, require full
+coverage on every delivery.
+
+```rust
+use cylor_client::{Reader, ReceiveOptions, Received, Record, Result, Service};
+
+fn audit_next(service: &Service, reader: &Reader, record: Record<'_>) -> Result<Received> {
+    let options = ReceiveOptions { adopt: false, require_full: true };
+    service.receive(reader, record, None, options)
+}
+```
+
+Only `Linked`, `Bridged` and `Adopted` advance the head. The default
+options allow a bridge. For example, after accepting index 0, receiving
+index 2 with `Some(&row1.skip)` leaves the gap `1..2` and a verified
+prefix of 1 at count 3. With `require_full` that delivery returns
+`Code::Incomplete`. To start a fresh reader at a positive index, set
+`adopt` and pass `None` for the bridge. Even an empty bridge prevents
+adoption. The verified prefix then stays zero.
+
+`checkpoint` reports the service's coverage. Below `count`, exclude the
+indexes before `adopted` and those in `gaps` to find the checked signatures.
+Compact readers retain only the latest accepted record. Archives retain
+every accepted record. A later delivery cannot fill a gap. For a new
+full audit, replay from genesis in a separate reader.
+
+**Reconcile before replaying.** Save the previous checkpoint. If a receive
+error has `may_have_changed`, read the checkpoint again once the service
+is available. Compare the version, head, coverage and conflicts. A lost
+reply can hide an advance. A `Code::Conflict` stores evidence and increases
+the version and conflict count even when the head and `complete()` stay
+unchanged. A `Code::CheckpointLimit` returns no coverage. If memory permits,
+raise the checkpoint budget and read again.
+
 ## Operation signatures
 
 These are the v1 method contracts. All methods
@@ -205,16 +241,17 @@ input limits and compares Rust with Python v1 on both published vectors.
 Expect address `0/0/0` and seven history endpoints including both
 commitments and the signing ordinal.
 
-For signing, install the [PostgreSQL 17 prerequisites](../../CLIENT.md#run-the-example)
-and run the following command as an unprivileged Linux user after the
+For signing and reader tests, install the [PostgreSQL 17 prerequisites](../../CLIENT.md#run-the-example)
+and run these commands as an unprivileged Linux user after the
 Cargo fetch above.
 
 ```sh
 make -C security rust-signing
+make -C security rust-readers
 ```
 
 The [comparison harness](../../CLIENT.md#compare-a-separate-client) builds
-both Lean programs and runs a Rust test peer. The peer uses `serde_json`
+both Lean programs and runs a [Rust test peer](examples/client_peer.rs). The peer uses `serde_json`
 only for test input and output. The library has no JSON dependency.
 On separate disposable roots the tests check these observations.
 
@@ -234,11 +271,17 @@ On separate disposable roots the tests check these observations.
   next position at 0, but a halt can follow a reservation. After all 512
   positions were spent, new writes gave `Exhausted`. The identical repeat
   still recovered the package signed at ordinal 511.
+- Paired readers matched on all checkpoint fields after a withheld
+  receive reply. A bridge, a full replay and explicit adoption gave the
+  same head at count 3 with verified prefixes 1, 3 and 0. A signed conflict
+  increased the version and conflict count while preserving coverage.
 
 For the ordinary suite, run in `security/client/rust` with Python 3.10+
 for the profile and read comparisons. A scripted Unix peer checks Rust and
 Python requests byte for byte and gives both clients the same synthetic
-replies. The native comparisons above are opt-in.
+replies. Controlled peers also exercise contradictory receive verdicts,
+the checkpoint invariants and the exact byte budget. The native comparisons
+above are opt-in.
 
 ```sh
 cargo test --locked

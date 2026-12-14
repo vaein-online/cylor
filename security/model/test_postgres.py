@@ -235,6 +235,23 @@ class PostgresCase(unittest.TestCase):
     def branch(self):
         return self.root_sql("next_position", "branch", " AND level = 0")
 
+    def rewind_publication(self, history, entry):
+        """Undo the last publication (index > 0) on this disposable root.
+        Leave the allocator, root version and readers alone."""
+        app_id = int(self.root_sql("app_id", "application", f" AND app = '\\x{history.app.hex()}'"))
+        self.cluster.sql(f"""
+            BEGIN;
+            ALTER TABLE cylor.publication DISABLE TRIGGER publication_rows;
+            ALTER TABLE cylor.application DISABLE TRIGGER application_guard;
+            DELETE FROM cylor.publication
+              WHERE app_id = {app_id} AND k = '\\x{index(entry.k).hex()}';
+            UPDATE cylor.application SET count = {entry.k}, head = '\\x{entry.before.hex()}'
+              WHERE app_id = {app_id};
+            ALTER TABLE cylor.application ENABLE TRIGGER application_guard;
+            ALTER TABLE cylor.publication ENABLE TRIGGER publication_rows;
+            COMMIT;
+        """)
+
     def refused_create(self, directory, conninfo):
         result = subprocess.run(
             [BIN / "cylorService", "create", directory, self.run_dir, conninfo, "0", "1"],
@@ -292,23 +309,6 @@ class PostgresBackend(PostgresCase):
                     position[key, ordinal] = released
                     counts[kind] += 1
         return counts["plain"], counts["record"]
-
-    def rewind_publication(self, history, entry):
-        """Undo the last publication (index > 0) on this disposable root.
-        Leave the allocator, root version and readers alone."""
-        app_id = int(self.root_sql("app_id", "application", f" AND app = '\\x{history.app.hex()}'"))
-        self.cluster.sql(f"""
-            BEGIN;
-            ALTER TABLE cylor.publication DISABLE TRIGGER publication_rows;
-            ALTER TABLE cylor.application DISABLE TRIGGER application_guard;
-            DELETE FROM cylor.publication
-              WHERE app_id = {app_id} AND k = '\\x{index(entry.k).hex()}';
-            UPDATE cylor.application SET count = {entry.k}, head = '\\x{entry.before.hex()}'
-              WHERE app_id = {app_id};
-            ALTER TABLE cylor.application ENABLE TRIGGER application_guard;
-            ALTER TABLE cylor.publication ENABLE TRIGGER publication_rows;
-            COMMIT;
-        """)
 
     def check_evidence(self, history, reader, version, first, second):
         """Reconstruct both endpoints from the one SQL row and replay the pair."""
