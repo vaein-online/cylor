@@ -5,6 +5,10 @@ and **history revision 2**. This is a research interface. Use disposable
 roots and synthetic documents. The [assurance conclusions](ASSURANCE.md)
 still apply.
 
+The [standalone Rust example](client/rust-example/README.md) runs these
+eight operations and demonstrates recovery with replies withheld.
+Run both clients together with `make -C security rust-client`.
+
 ## Run the example
 
 From a clean checkout as an unprivileged Linux user, run

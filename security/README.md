@@ -80,6 +80,13 @@ Ran 12 tests ... OK               history: coverage, comparisons and local recov
 (tables)                          the numbers quoted in this file
 ```
 
+## Compare the application clients
+
+Run `make -C security rust-client` for the [standalone Rust example](client/rust-example/README.md)
+and the [Python v1 cases](CLIENT.md). The PostgreSQL 17 job checks both
+clients against Lean, including recovery after a lost reply. This adds
+Rust and a disposable signing service to the prerequisites for that job.
+
 ## Check what a reader can reconstruct
 
 Run `make -C security symbolic` for the [Verifpal models](symbolic/README.md)

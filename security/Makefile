@@ -21,6 +21,7 @@ help:
 	@echo "  backend    - run the protected backend contract against the Lean simulation"
 	@echo "  client     - run the Python v1 example, PostgreSQL 17 delivery tests and published vectors"
 	@echo "  client-peer - compare a separate test program with Python v1 on a disposable service"
+	@echo "  rust-client - run the standalone Rust example and v1 parity suite on PostgreSQL 17"
 	@echo "  rust-offline - compare Rust and Python v1 on both published vectors with Lean"
 	@echo "  rust-signing - test Rust signing and publication against the disposable service"
 	@echo "  rust-readers - compare Rust and Python v1 readers on a disposable PostgreSQL 17 service"
@@ -96,7 +97,7 @@ demo:
 backend:
 	cd lean && lake build BackendTests && lake env lean -DwarningAsError=true --run CheckBackend.lean
 
-.PHONY: client client-peer client-build rust-offline rust-signing rust-readers
+.PHONY: client client-peer client-build rust-client rust-check rust-offline rust-signing rust-readers
 rust-offline:
 	cd lean/crypto && lake build cylorRef
 	cd client/rust && cargo test --locked --offline --test offline --test vectors -- --include-ignored --nocapture
@@ -112,14 +113,30 @@ PEER_TEST ?= test_client_peer
 client-peer: client-build
 	cd model && PYTHONPATH=../client python3 -B -u -m unittest -v $(PEER_TEST)
 
+# Fetch both lock files on a clean checkout. The isolated Git test vendors
+# the example's registry dependencies and fetches only a local snapshot.
+rust-client: rust-check
+rust-check: client-build
+	cd client/rust && cargo fetch --locked && cargo fmt --check && \
+	  cargo clippy --locked --offline --all-targets -- -D warnings && \
+	  RUSTDOCFLAGS="-D warnings" cargo doc --locked --offline --no-deps && \
+	  cargo test --locked --offline -- --include-ignored --nocapture && \
+	  cargo test --locked --offline --release
+	cd client/rust-example && cargo fetch --locked && cargo fmt --check && \
+	  cargo clippy --locked --offline --all-targets -- -D warnings && \
+	  RUSTDOCFLAGS="-D warnings" cargo doc --locked --offline --no-deps
+
 # Select the host explicitly so a configured Cargo target cannot change the peer path.
 rust-signing: peer_case = test_signing
 rust-readers: peer_case = test_readers
-rust-signing rust-readers: rust_host = $(shell rustc -vV | sed -n 's/^host: //p')
+rust-client: peer_tests = test_client test_client_peer test_client_example
+rust-signing rust-readers: peer_tests = -k $(peer_case) test_client_peer.Comparison
+rust-client rust-signing rust-readers: rust_host = $(shell rustc -vV | sed -n 's/^host: //p')
 rust-signing rust-readers: client-build
+rust-client rust-signing rust-readers:
 	cd client/rust && cargo build --locked --offline --example client_peer --target-dir target --target $(rust_host)
 	cd model && PYTHONPATH=../client CYLOR_TEST_PEER="$(CURDIR)/client/rust/target/$(rust_host)/debug/examples/client_peer" \
-	  python3 -B -u -m unittest -v -k $(peer_case) test_client_peer.Comparison
+	  python3 -B -u -m unittest -v $(peer_tests)
 
 postgres:
 	cd lean/postgres && lake build

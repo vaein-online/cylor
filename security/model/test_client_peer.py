@@ -163,6 +163,9 @@ class Comparison(ClientCase):
         self.assertEqual(self.service.read(0), row)
         self.assertEqual(self.branch(), "2")
 
+        self.assertEqual(self.control("retire"), "retired")
+        self.check("plain", dict(code="retired", may_have_changed=False), document=note.hex())
+
     def check_row(self, index, row, **args):
         self.check("read", dict(ok=dict(package=row.package.hex(), skip=row.skip.hex())),
                    index=index, **args)
@@ -273,6 +276,30 @@ class Comparison(ClientCase):
         if withhold:
             self.assertEqual(reply, verdict.encode() + b"\n")
 
+    def test_readers_limits(self):
+        # Exercise all three maxima together over the real socket. Even a
+        # well-sized bridge is wrong for a direct link from genesis.
+        pin, doc, bridge = bytes(4096), bytes(1048576), bytes(786432)
+        v = replace(self.service.verifier, context=pin, app=pin)
+        self.service = replace(self.service, verifier=v)
+        record = api.Record(doc, self.service.publish(0, doc))
+
+        def reader(number):
+            reply = self.control("reader", number, pin, "compact")
+            self.assertTrue(reply.startswith("reader "))
+            return api.Reader(number, bytes.fromhex(reply[7:]), "compact")
+
+        pair = reader(1), reader(2)
+        before = self.checkpoint(pair)
+        self.receive(pair, record, "bad_bridge", bridge)
+        self.assertEqual(self.checkpoint(pair), before)
+        missing = replace(self.service, verifier=replace(v, executable=self.base / "missing"))
+        self.check("receive", dict(code="verifier-failure", may_have_changed=False),
+                   service=missing, requests=0, reader=pair[0], document=doc.hex(),
+                   package=record.package.hex(), bridge=None, adopt=False, require_full=False)
+        self.assertEqual(self.checkpoint(pair), before)
+        self.assertEqual(self.branch(), "1")
+
     def test_readers(self):
         # Only Python publishes. Both programs see the very same packages and skips.
         records, rows = [], []
@@ -289,6 +316,11 @@ class Comparison(ClientCase):
         archive = self.reader(3, "archive"), self.reader(4, "archive")
         late = self.reader(5, "archive"), self.reader(6, "archive")
 
+        refused = dict(code="refused", may_have_changed=False)
+        self.check("checkpoint", refused, reader=replace(compact[0], token=bytes(32)))
+        self.check("checkpoint", refused, reader=replace(compact[0], mode="archive"))
+        other_app = replace(self.service, verifier=replace(self.service.verifier, app=b""))
+        self.check("checkpoint", refused, reader=compact[0], service=other_app)
         self.assertEqual(self.checkpoint(compact).version, 0)
         self.receive(compact, api.Record(b"changed", first.package), "invalid", requests=0)
         self.receive(compact, first, "linked", full=True, withhold=True)
@@ -296,6 +328,7 @@ class Comparison(ClientCase):
         self.assertEqual((before.version, before.count, before.verified_prefix, before.conflicts),
                          (1, 1, 1, 0))
         self.assertEqual(before.commitment, self.service.verifier.inspect(first).after)
+        self.receive(compact, first, "stale")
         self.receive(compact, last, "gap")
         self.receive(compact, last, "bad_bridge", b"")
         self.receive(compact, last, "incomplete", bridge, full=True)
@@ -339,3 +372,5 @@ class Comparison(ClientCase):
             self.assertEqual(self.checkpoint(pair), replace(saved, version=saved.version + 1,
                                                             conflicts=1))
         self.assertEqual(self.branch(), "4")
+        self.assertEqual(self.control("stop"), "stopped")
+        self.check("read", dict(code="stopped", may_have_changed=False), index=0)

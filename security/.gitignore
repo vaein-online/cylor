@@ -5,3 +5,4 @@ client/__pycache__/
 lean/crypto/.lake/
 lean/postgres/.lake/
 client/rust/target/
+client/rust-example/target/

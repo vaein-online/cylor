@@ -7,6 +7,10 @@ This synchronous Linux crate implements all eight operations of the
 root's signing authority on the existing service. The client assumes the
 application has independently authenticated the full v3 public key.
 
+Run `make -C security rust-client` from the checkout root for the
+[standalone Cargo project](../rust-example/README.md), including its
+path and pinned Git builds, the Python examples and lost reply checks.
+
 ## Use the crate
 
 Use Rust 1.93 or newer. For adjacent checkouts, add this to the consuming

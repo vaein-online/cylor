@@ -50,9 +50,9 @@ jobs:
           RUSTUP_TOOLCHAIN: 1.98.0
 
   postgres:
-    name: Check the signing service on PostgreSQL 17
+    name: Check the signing service and v1 clients on PostgreSQL 17
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -87,3 +87,7 @@ jobs:
             security/lean/postgres/.lake/build
           key: postgres-ubuntu-24.04-${{ hashFiles('security/lean/**') }}
       - run: make -C security postgres
+      - run: rustup toolchain install 1.93.0 --profile minimal --component rustfmt,clippy --no-self-update
+      - run: make -C security rust-client
+        env:
+          RUSTUP_TOOLCHAIN: 1.93.0

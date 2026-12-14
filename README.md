@@ -84,6 +84,7 @@ the same history commitment, but only the first reports `complete True`.
 | Check the proofs and compare Lean with Python | [Conformance checks](security/REFERENCE.md#conformance-from-a-clean-checkout) · `make -C security conformance` |
 | Examine the security assumptions | [Proofs and bounds](security/README.md) · [What a reader can reconstruct](security/symbolic/README.md) · `make -C security symbolic` (Rust 1.98+) |
 | Estimate capacity and cost | [Sizing calculator](security/SIZING.md) · [Reference benchmarks](security/BENCHMARK.md) · [Service benchmarks](security/POSTGRES-BENCHMARK.md) |
+| Use Rust from a separate project | [Rust v1 example and recovery](security/client/rust-example/README.md) · `make -C security rust-client` |
 | Try the signing service | [Python v1 client](security/CLIENT.md) · [PostgreSQL 17 service](security/POSTGRES.md) · `make -C security client` |
 | Study crash recovery | [Storage contract](security/BACKEND.md) · [Local store](security/LOCAL.md) · [Recovery experiments](security/RECOVERY.md) |
 
