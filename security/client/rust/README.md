@@ -1,8 +1,8 @@
 # Cylor client for Rust
 
-This synchronous Linux crate implements the three offline operations of the
-[v1 application interface](../../CLIENT.md). The five service operations
-listed below are planned.
+This synchronous Linux crate implements `Service::read` and the three
+offline operations of the [v1 application interface](../../CLIENT.md).
+The other four service operations listed below are planned.
 
 **Research only.** Use synthetic documents and disposable keys. Keep each
 root's signing authority on the existing service. The client assumes the
@@ -21,8 +21,8 @@ cylor-client = { path = "../cylor/security/client/rust" }
 A Git dependency can select the same package by repository URL and full
 `rev`. Build the native tools from that revision. Neither protocol negotiates
 a version. The library uses `bnum` for fixed-width integers, `hex` for
-byte conversion and `rustix` for nonblocking pipes and polling. The
-application needs no Python runtime or database driver.
+byte conversion and `rustix` for nonblocking pipes, Unix sockets and
+polling. The application needs no Python runtime or database driver.
 
 ```rust
 use cylor_client::{Result, Verifier};
@@ -77,6 +77,36 @@ and `Impossible` records. Preserve both records and the bridge on
 `Conflict`. For `Inconclusive`, check each endpoint and the bridge.
 `VerifierFailure` means the process failed, timed out or gave an unusable
 reply. It establishes no verdict.
+
+## Read a stored record
+
+The supervisor must protect [`run_dir/clients`](../../POSTGRES.md#what-you-write)
+and associate it and the credentials with the pinned key. The socket carries
+no key. Each call sends one authenticated request for the pinned application,
+reads one reply through EOF and closes the connection without retrying.
+
+```rust
+use cylor_client::{Endpoint, Index, Record, Result, Service};
+
+fn lookup(service: &Service, index: Index, document: &[u8]) -> Result<Option<Endpoint>> {
+    let Some(row) = service.read(index)? else { return Ok(None) };
+    let record = Record { document, package: &row.package };
+    service.verifier().inspect(record).map(Some)
+}
+```
+
+For `Service::read`, `Ok(None)` means no row at that index. A signing position
+may still have been spent. `Ok(Some(row))` preserves the package and skip
+bytes. The client checks the pinned layout, publication index, signing
+ordinal and matching skip address. **Authenticate the package separately**
+by inspecting it offline with the original document and the same pins.
+The row contains no document and a read never invokes the verifier.
+
+All read errors have `may_have_changed == false`. `Code::Unavailable` means
+the request was never sent. `Code::Uncertain` means the exchange failed
+after sending started or the reply was unusable. Neither establishes
+absence. Service replies such as `Code::Refused` and `Code::Stopped`
+remain distinct.
 
 ## Operation signatures
 
@@ -147,7 +177,9 @@ Expect address `0/0/0` and seven history endpoints including both
 commitments and the signing ordinal.
 
 For the ordinary suite, run in `security/client/rust` with Python 3.10+
-for the profile comparison. The two native tests above are opt-in.
+for the profile and read comparisons. A scripted Unix peer checks Rust and
+Python requests byte for byte and gives both clients the same synthetic
+replies. The two native tests above are opt-in.
 
 ```sh
 cargo test --locked

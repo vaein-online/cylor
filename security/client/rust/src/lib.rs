@@ -4,6 +4,7 @@
 mod error;
 mod layout;
 mod offline;
+mod service;
 pub mod wire;
 
 pub use error::{Code, Error, Result};
