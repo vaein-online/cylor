@@ -38,6 +38,65 @@ The reader checked signatures 0 and 2. The skip entry for 1 connected
 the endpoints while leaving the half-open gap [1, 2). A second reader
 checks all three signatures and reaches the same commitment.
 
+## Compare a separate client
+
+With the same Linux prerequisites, run both comparisons from the checkout.
+
+```sh
+make -C security client-peer
+```
+
+The [harness](model/test_client_peer.py) runs a separate
+[Python v1 program](model/client_peer.py) by default. To test another
+implementation, set `CYLOR_TEST_PEER` to the absolute path of its compiled
+test program. Each case uses a fresh root and can run on its own.
+
+```sh
+make -C security client-peer PEER_TEST=test_client_peer.Comparison.test_signing
+make -C security client-peer PEER_TEST=test_client_peer.Comparison.test_readers
+```
+
+- **Signing** withholds a detached signature and a publication after the
+  service replies. Each spends one position. Python reads the committed
+  row. The peer reads it too, explicitly repeats the same publication
+  and tries different bytes at that index. Both attempts leave the next
+  position at 2. Never repeat the detached signature request.
+- **Reader comparison** uses Python to publish the empty and binary documents once.
+  Both clients read the same packages and skips but advance separate
+  readers. The harness checks a lost receive by checkpoint, then tries
+  the gap with no bridge, an empty bridge and the middle skip. The compact
+  and archive heads agree at count 3 with verified prefixes 1 and 3.
+
+### Test program interface
+
+Run only trusted test programs. They run as the same Linux user as the
+harness. The harness owns PostgreSQL, setup and control. For each call
+it starts the program without arguments in a fresh private directory.
+It sends a single JSON object on stdin and reads a single JSON object
+from stdout through EOF. Keep credentials in memory and never log the
+input. The harness suppresses program stderr and omits raw output from
+failure reports.
+
+The input includes `op`, `executable` (absolute path to `cylorRef`),
+`key`, `context`, `app`, `run_dir`, `principal`, `generation` and `token`.
+Use the socket at `run_dir/clients`. The harness forwards one request
+to the service, drains the real reply and optionally gives the program
+EOF instead. A second connection fails the test before forwarding.
+The program gets no advance notice of a lost reply.
+
+Encode bytes as lowercase hex strings, including `""` for empty bytes.
+Use JSON numbers for the small integers in these tests. A `reader` object
+contains `number`, `mode` and `token`. Return `{"ok": value}` on success
+or the two fields `code` and `may_have_changed` on a v1 error.
+
+| `op` | Additional input fields | Success value |
+|---|---|---|
+| `plain` | `document` | Signature |
+| `publish` | `index`, `document` | Package |
+| `read` | `index` | Object with `package` and `skip`, or `null` |
+| `receive` | `reader`, `document`, `package`, `bridge` (`null` when absent), boolean `adopt` and `require_full` | Verdict string |
+| `checkpoint` | `reader` | All nine [checkpoint fields](#calls) plus boolean `complete`. Use arrays of pairs for gaps and `null` for absent adoption. |
+
 ## Select the interface and the root
 
 Put `security/client` on the Python import path or copy the single module.

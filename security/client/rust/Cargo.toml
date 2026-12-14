@@ -1,0 +1,11 @@
+[package]
+name = "cylor-client"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.93"
+description = "Synchronous Linux client types for Cylor v3 and revision 2 histories"
+publish = false
+
+[dependencies]
+bnum = "0.14.4"
+hex = "0.4.3"

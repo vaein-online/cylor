@@ -72,8 +72,8 @@ class Vectors(Outcomes, unittest.TestCase):
         self.error("inconclusive", replace(v, app=b"").compare, rows[0], rows[1])
 
 
-class Application(Outcomes, PostgresCase):
-    """Only this harness provisions credentials and stops the disposable service."""
+class ClientCase(Outcomes, PostgresCase):
+    """Provision the same service and pins for in-process and external clients."""
 
     def start(self):
         key_line, root_line, first = self.spawn("cylorService", "create", 0, 1)
@@ -91,6 +91,8 @@ class Application(Outcomes, PostgresCase):
         self.assertTrue(reply.startswith("reader "))
         return api.Reader(number, bytes.fromhex(reply[7:]), mode)
 
+
+class Application(ClientCase):
     def test_example(self):
         service = self.start()
         reader = self.reader(1, "compact")

@@ -20,6 +20,7 @@ help:
 	@echo "  lean       - audit Lean proofs, traces and byte encodings (Lean 4 and Python 3)"
 	@echo "  backend    - run the protected backend contract against the Lean simulation"
 	@echo "  client     - run the Python v1 example, PostgreSQL 17 delivery tests and published vectors"
+	@echo "  client-peer - compare a separate test program with Python v1 on a disposable service"
 	@echo "  postgres   - run the same contract on the signing service and a disposable PostgreSQL 17"
 	@echo "               cluster, then the service as a process (PostgreSQL 17 server programs,"
 	@echo "               libpq headers, pkg-config; kept out of 'check')"
@@ -92,11 +93,17 @@ demo:
 backend:
 	cd lean && lake build BackendTests && lake env lean -DwarningAsError=true --run CheckBackend.lean
 
-.PHONY: client
-client:
+.PHONY: client client-peer client-build
+client-build:
 	cd lean/crypto && lake build cylorRef
 	cd lean/postgres && lake build cylorService
+
+client: client-build
 	cd model && PYTHONPATH=../client python3 -B -u -m unittest -v test_client
+
+PEER_TEST ?= test_client_peer
+client-peer: client-build
+	cd model && PYTHONPATH=../client python3 -B -u -m unittest -v $(PEER_TEST)
 
 postgres:
 	cd lean/postgres && lake build

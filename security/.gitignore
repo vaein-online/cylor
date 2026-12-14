@@ -4,3 +4,4 @@ model/__pycache__/
 client/__pycache__/
 lean/crypto/.lake/
 lean/postgres/.lake/
+client/rust/target/
