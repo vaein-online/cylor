@@ -73,7 +73,49 @@ nav ul a:hover,nav ul a:focus-visible{background-size:44% 1px,52% 1px}
 
 /* mechanism */
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,80px);margin-top:28px}
-#tree{display:block;width:100%;height:340px;margin-top:40px;overflow:visible}
+/* the small tree */
+.mdl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"f l" "f s";gap:0 clamp(28px,5vw,80px);margin-top:40px;align-items:start}
+.mdl>.mfig{grid-area:f}.mdl>.lead{grid-area:l}.mdl>.mside{grid-area:s}
+#mtree{display:block;width:100%;overflow:visible}
+#mtree text{font:600 14px var(--text);fill:var(--ink)}
+#mtree text.n{font-weight:400;fill:var(--mute)}
+#mtree .cd,#mtree .tk{stroke:var(--ink);stroke-width:1.2}
+#mtree .fu,#mtree .ft{stroke:var(--line);stroke-width:1}
+#mtree .fu{stroke-dasharray:3 3}
+#mtree .dr{stroke:var(--mute);stroke-width:3;opacity:.45}
+#mtree .sp{stroke:var(--mass);stroke-width:5}
+#mtree .kn{fill:var(--acc)}
+#mtree .th{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3;fill:none}
+#mtree .pl,#pair .pl{fill:var(--ink);fill-opacity:.045;stroke:var(--ink);stroke-opacity:.38;stroke-width:1}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--mute);margin:14px 0 0}
+.mkey svg{width:30px;height:12px;vertical-align:-1px;margin-right:7px;overflow:visible}
+.mdl>.lead{font-size:clamp(18px,1.6vw,20px);margin:0}
+.mset{display:grid;grid-template-columns:auto auto;gap:10px 16px;align-items:center;justify-content:start;margin:22px 0 4px}
+.mset>span{font-weight:600}
+.seg{display:flex}
+.seg button{min-width:48px;padding:0;margin-left:-1px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mfigs{margin:24px 0 0;display:grid;gap:0}
+.mfigs div{border-top:1px solid var(--line);padding:10px 0}
+.mfigs dt{font-size:15px;color:var(--mute)}
+.mfigs dd{margin:2px 0 0;font:400 clamp(24px,2.6vw,32px)/1.15 var(--disp)}
+.mctl{margin-top:28px}
+#mNote{margin-top:16px;max-width:60ch}
+/* the same count at full size */
+.pair{margin:64px calc((100% - 100vw)/2) 0 0}
+#pair{display:block;width:100%;overflow:visible}
+#pair text{font:14px var(--text);fill:var(--ink)}
+#pair .big{font:400 26px var(--disp)}
+#pair .f{fill:var(--mass)}
+#pair .fl{stroke:var(--on);stroke-opacity:.16;stroke-width:1;fill:none}
+#pair .ft{fill:var(--on);paint-order:stroke;stroke:var(--mass);stroke-width:6px;stroke-linejoin:round}
+#pair .fs{stroke:var(--on);stroke-width:1.2;fill:none}
+#pair .cord{stroke:var(--line);stroke-width:1}
+#pair .tk{stroke:var(--mute);stroke-width:1}
+#pair .spent{stroke:var(--mass);stroke-width:5}
+#pair .knot{fill:var(--acc)}
+.pair figcaption{font-size:15px;color:var(--mute);margin-top:14px;max-width:70ch}
+#tree{display:block;width:100%;height:340px;overflow:visible}
 #tree text{font:14px var(--text);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
 #tree .cord{stroke:var(--line);stroke-width:1}
 #tree .spent{stroke:var(--mass);stroke-width:5}
@@ -82,10 +124,37 @@ nav ul a:hover,nav ul a:focus-visible{background-size:44% 1px,52% 1px}
 #tree .knot{fill:var(--acc)}
 #tree .stem{stroke:var(--acc);stroke-width:1.2}
 #tree .doc{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
+#tree .pl.chg{fill:var(--acc);fill-opacity:.07;stroke:var(--acc);stroke-opacity:.9;stroke-width:1.5}
+#tree .doc.chg{stroke:var(--acc);stroke-width:2}
+#tree .rollt{fill:var(--acc);font-weight:600}
+#tree .fresh{animation:tfresh .7s .35s both cubic-bezier(.2,.7,.2,1)}
+#tree .gone{animation:tgone .45s both ease-in}
+#tree .rollt.late{animation:tfresh .5s .9s both}
+@keyframes tfresh{from{opacity:0;transform:translateY(-14px)}}
+@keyframes tgone{to{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){#tree .fresh,#tree .rollt.late{animation:none}#tree .gone{display:none}}
+.knob{position:absolute;height:44px;border-radius:22px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.knob:focus{outline:none}
+.knob:focus-visible::after{content:"";position:absolute;left:0;right:0;top:14px;height:16px;border:2px solid var(--acc);border-radius:8px}
+.thint{margin-top:10px;font-size:15px;color:var(--mute)}
+.tread[hidden]{display:none}
+.tread{margin:0;display:grid;grid-template-columns:repeat(3,auto);gap:0 28px}
+.tread div{border-top:1px solid var(--line);padding:8px 0 0;display:flex;flex-direction:column;justify-content:space-between}
+.tread dt{font-size:14px;line-height:1.3;color:var(--mute);max-width:20ch}
+.tread dd{margin:4px 0 0;font:400 24px/1.15 var(--disp);font-variant-numeric:tabular-nums}
+.tread dd b{color:var(--acc);font-weight:400}
+.tread dd small{display:block;font:14px/1.4 var(--text);color:var(--mute);margin-top:2px}
+.ctl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end;margin-top:28px;border-top:1px solid var(--line);padding-top:24px}
 .addr{font:400 clamp(30px,4vw,44px)/1 var(--disp)}
 .addr small{display:block;font:15px/1.4 var(--text);color:var(--mute);margin-top:10px}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
+/* each level's steps sit beside or above its own cord */
+.tw{position:relative}
+.lvc{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
+.lvb{display:flex;gap:8px;flex:none}
+.tw.placed .lvc{position:absolute;left:0;right:0;min-height:44px;margin:0;pointer-events:none}
+.tw.placed .lvc>*{pointer-events:auto}
+.lvc>span:first-child{font-size:15px;line-height:1.2;color:var(--mute);text-align:right;padding-right:4px;min-width:0;overflow-wrap:anywhere}
+.lvc button{flex:none}
 .pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .pre button{flex:none;font-size:15px;border-color:var(--line)}
 #treeNote{margin-top:18px;max-width:78ch}
@@ -166,6 +235,13 @@ select{font:16px var(--text);color:var(--ink);background:var(--bg);border:1px so
 .lr.me .g i{background:var(--acc)}
 .lr.me .t b{color:var(--acc)}
 .ex{margin-top:20px;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,80px);margin-top:64px;border-top:1px solid var(--line);padding-top:32px}
+.cmp table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+.cmp th,.cmp td{text-align:left;vertical-align:baseline;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.cmp thead th{font-weight:600;border-bottom-color:var(--ink)}
+.cmp tbody th{font-weight:400;color:var(--mute)}
+.cmp td{font:400 19px/1.25 var(--disp)}
+.cmpn{font-size:15px;color:var(--mute);margin-top:22px;max-width:78ch}
 
 /* limits */
 .dark{--ink:var(--on);--bg:var(--mass);--acc:var(--acc2);--mute:light-dark(#a3b1ab,#2e3a37);--line:light-dark(#34423e,#7a8983);background:var(--mass);color:var(--ink)}
@@ -235,7 +311,8 @@ footer{padding-bottom:40px}
 .colo{font-size:14px;color:var(--mute);margin-top:18px;max-width:none}
 
 @media(max-width:900px){
-.intro,.two,.inst,.cols,.lims,.lin,.holds{grid-template-columns:minmax(0,1fr)}
+.intro,.two,.inst,.cols,.lims,.lin,.holds,.mdl,.cmp{grid-template-columns:minmax(0,1fr)}
+.mdl{grid-template-areas:"l" "f" "s";row-gap:32px}
 .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lims div{margin-bottom:26px}
 }
@@ -247,8 +324,12 @@ nav .src{position:absolute;top:8px;right:max(5vw,16px)}
 nav ul{width:100%;flex-wrap:wrap;justify-content:space-between;column-gap:8px}
 nav ul a{font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding-block:0}
 nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proofs sits just above Documents */
-.ctl{grid-template-columns:minmax(0,1fr)}
-#tree{height:300px}
+.tread{flex:1 1 100%;grid-template-columns:minmax(0,1fr);gap:0}
+.tread dt{max-width:none}
+.tread div{padding:8px 0}
+.tread dd{font-size:20px}
+.mset{grid-template-columns:minmax(0,1fr);row-gap:6px}
+.mset .seg+span{margin-top:10px}
 #hero{height:clamp(250px,36vh,80vw)}
 #tree text{font-size:13px}
 .figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
@@ -316,14 +397,56 @@ nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proo
 <section class="band" id="mechanism" style="padding-top:0">
  <div class="wrap">
   <h2>One key, and a tree that is only ever built along one branch</h2>
-  <div class="cols">
-   <p>A <em>slot</em> is a node of the key tree. It holds standard XMSS keys, whose leaves are one-time keys, and its own chain of disclosures. In an upper slot, each position certifies at most one child slot. In a bottom slot, each position signs at most one message.</p>
-   <p>The signer builds only the slots on the active branch. What it stores grows with the <em>sum</em> of the levels; the number of signatures grows with their <em>product</em>. When a bottom slot is full, its parent certifies the next one; the levels above move only when that parent is full too.</p>
+  <div class="mdl">
+   <div class="mfig">
+    <div class="tw"><svg id="mtree" role="img" aria-label="A small key tree"></svg><div id="mSteps" role="group" aria-label="Move one position on a level of the small tree"></div></div>
+    <p class="mkey" aria-hidden="true">
+     <span><svg viewBox="0 0 30 12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--ink)" stroke-width="1.2"/><line x1="0" x2="15" y1="6" y2="6" stroke="var(--mass)" stroke-width="5"/><circle cx="15" cy="6" r="4.5" fill="var(--acc)"/></svg>built, with the position in use</span>
+     <span><svg viewBox="0 0 30 12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--line)" stroke-dasharray="3 3"/></svg>not built yet</span>
+     <span><svg viewBox="0 0 30 12"><line x1="0" x2="30" y1="6" y2="6" stroke="var(--mute)" stroke-width="3" opacity=".45"/></svg>used up and dropped</span>
+    </p>
+    <div class="ctl mctl">
+     <div class="addr"><span id="mAddr">(0, 0, 0)</span><small id="mOrd">Signature 1 of 64</small></div>
+    </div>
+    <p id="mNote" aria-live="polite"></p>
+   </div>
+   <p class="lead">Give each slot four one-time keys. A key in the bottom slot signs one message. A key in a slot above certifies a whole slot of four below it. Three levels sign 4 × 4 × 4 = 64 messages, yet only one slot per level has to exist at a time.</p>
+   <div class="mside">
+    <div class="mset">
+     <span id="mBl">Keys per slot</span><div class="seg" id="mB" role="group" aria-labelledby="mBl"></div>
+     <span id="mDl">Levels</span><div class="seg" id="mD" role="group" aria-labelledby="mDl"></div>
+    </div>
+    <dl class="mfigs">
+     <div><dt>One-time keys built now, one slot per level</dt><dd id="mSum">4 + 4 + 4 = 12</dd></div>
+     <div><dt>Signatures under the key</dt><dd id="mProd">4 × 4 × 4 = 64</dd></div>
+     <div><dt>Keys built since the key was made, dropped slots included</dt><dd id="mLife">12</dd></div>
+    </dl>
+   </div>
   </div>
-  <svg id="tree" role="img" aria-label="Three horizontal cords, one per level of the key tree. On each, the spent positions are a heavy line and the active position is a red knot; from each knot a faint plane hangs down to the whole of the slot it certifies."></svg>
+  <div class="cols" style="margin-top:56px">
+   <p>A <em>slot</em> is a node of the key tree. It holds standard XMSS keys, whose leaves are one-time keys, and its own chain of disclosures. In an upper slot, each position certifies at most one child slot. In a bottom slot, each position signs at most one message.</p>
+   <p>A slot is built whole: its descriptor holds the end of its chain, reached by hashing through every position, and the root of each of its XMSS trees, a hash over every one-time key in that tree. The key does not commit to its children in advance; a parent position certifies a child only when the child is needed. So the signer builds only the slots on the active branch. What it builds at once grows with the <em>sum</em> of the levels; the number of signatures grows with their <em>product</em>.</p>
+  </div>
+  <figure class="pair">
+   <svg id="pair" role="img" aria-label="At the specification’s size, three cords of 2,048 positions each, 6,144 one-time keys, beside a dark field of 8,589,934,592 addresses drawn at the same spacing. The field would be about 45 cord lengths on each side; only its corner is shown."></svg>
+   <figcaption>The specification’s example: three levels of 2,048 positions. At the cords’ spacing the addresses fill a square √2,048 ≈ 45 cord lengths on a side. Below, the same three cords at address (4, 17, 9).</figcaption>
+  </figure>
+  <div class="tw" style="margin-top:56px">
+   <svg id="tree" role="img" aria-label="Three horizontal cords, one per level of the key tree. On each, the spent positions are a heavy line and the active position is a red knot; from each knot a faint plane hangs down to the whole of the slot it certifies."></svg>
+   <div role="group" aria-label="Move one position on a level">
+    <div class="lvc" id="lv0"><span>Parent slot</span><span class="lvb"><button id="prevP" type="button" aria-label="Previous parent slot">Previous</button><button id="nextP" type="button" aria-label="Next parent slot">Next</button></span></div>
+    <div class="lvc" id="lv1"><span>Slot</span><span class="lvb"><button id="prevS" type="button" aria-label="Previous slot">Previous</button><button id="nextS" type="button" aria-label="Next slot">Next</button></span></div>
+    <div class="lvc" id="lv2"><span>Signature</span><span class="lvb"><button id="prev" type="button" aria-label="Previous signature">Previous</button><button id="next" type="button" aria-label="Next signature">Next</button></span></div>
+   </div>
+  </div>
+  <p class="thint" id="tHint" hidden>Drag a red knot, or tap along its cord, to move on that level. The arrow keys move one position, Page Up and Page Down 256.</p>
   <div class="ctl">
    <div class="addr"><span id="addr">(4, 17, 9)</span><small id="ordl">Ordinal</small></div>
-   <div class="btns"><button id="prev" type="button">Previous signature</button><button id="next" type="button">Next signature</button></div>
+   <dl class="tread" id="tRead" hidden>
+    <div><dt>Left in this bottom slot</dt><dd id="tLeft"></dd></div>
+    <div><dt>Chain hashes to verify, besides three XMSS checks</dt><dd id="tHash"></dd></div>
+    <div><dt>Keys built since the key was made</dt><dd id="tKeys"></dd></div>
+   </dl>
   </div>
   <div class="pre" id="pre" role="group" aria-label="Jump to an address"></div>
   <p id="treeNote" aria-live="polite"></p>
@@ -419,6 +542,33 @@ nav .pf{display:none} /* a sixth item would wrap the phone nav to two rows; Proo
     <div class="ex" id="ex"></div>
    </div>
   </div>
+  <div class="cmp">
+   <div>
+    <h3>At 2<sup>20</sup> signatures: one level or two</h3>
+    <table>
+     <thead><tr><th scope="col"><span class="mute">Measured</span></th><th scope="col">1 × 1,048,576</th><th scope="col">2 × 1,024</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Making the key</th><td>5,667 s</td><td>5.54 s</td></tr>
+      <tr><th scope="row">Every signature</th><td>9,801 bytes</td><td>18,517 bytes</td></tr>
+      <tr><th scope="row">Signer memory</th><td>310 MiB</td><td>17.8 MiB</td></tr>
+      <tr><th scope="row">Pause for a new bottom slot</th><td>none</td><td>5.46 s every 1,024</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div>
+    <h3>At 2<sup>36</sup> signatures: three levels or four</h3>
+    <table>
+     <thead><tr><th scope="col"><span class="mute">Measured</span></th><th scope="col">3 × 4,096</th><th scope="col">4 × 512</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Making the key</th><td>22.1 s</td><td>5.50 s</td></tr>
+      <tr><th scope="row">Every signature</th><td>28,665 bytes</td><td>37,229 bytes</td></tr>
+      <tr><th scope="row">One-time keys on the active branch</th><td>12,288</td><td>4,096</td></tr>
+      <tr><th scope="row">Pause for a new bottom slot</th><td>22.0 s every 4,096</td><td>5.51 s every 512</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+  <p class="cmpn">Processor time and resident memory of the reference signer on one core, from the benchmark behind <a href="../security/DEFAULTS.md#when-to-change-width-or-depth">the profile recommendations</a>. A flat key builds every one-time key before its first signature; an extra level spreads that work over the key’s life, makes each slot quicker to build and adds one record to every signature. A 512-position slot still builds a full 1,024-key XMSS tree, since Cylor uses only XMSS heights 10, 16 and 20.</p>
  </div>
 </section>
 
@@ -595,51 +745,280 @@ if(document.fonts&&document.fonts.load)document.fonts.load('400 100px Marcellus'
 
 /* ---------- the tree, drawn as hanging cords ---------- */
 const B=2048,TOT=B**3;
-let ord=4*B*B+17*B+9;
+let ord=4*B*B+17*B+9,from=null;
+/* Each pair moves one level's position and keeps the positions below it. */
+const STEP={prevP:-B*B,nextP:B*B,prevS:-B,nextS:B,prev:-1,next:1};
 const dig=o=>[Math.floor(o/(B*B)),Math.floor(o/B)%B,o%B];
-const tree=$('tree');
-function drawTree(){
-  const w=tree.clientWidth,h=tree.clientHeight;if(!w)return;
-  const a=dig(ord),x0=4,x1=w-4,ys=[42,Math.round(h*.5)+4,h-58];
-  const X=p=>x0+(x1-x0)*(p+.5)/B;
+const tree=$('tree'),tNote=$('treeNote');
+/* TG: where the cords sit. act: the level last moved. roll: a new slot being opened by Next. */
+let TG=null,act=null,roll=null;
+const LVL=['root','middle','bottom'],SLN=['Parent slot','Slot','Signature'];
+/* Each cord is a slider: drag its knot, tap along it, or use the arrow keys. */
+const knobs=[0,1,2].map(k=>{
+  const el=document.createElement('div');el.className='knob';el.id='kn'+k;el.tabIndex=0;el.setAttribute('role','slider');
+  el.setAttribute('aria-label',`${SLN[k]}: position in the ${LVL[k]} slot`);el.setAttribute('aria-valuemin','0');el.setAttribute('aria-valuemax',String(B-1));
+  tree.parentElement.append(el);return el;
+});
+function layoutTree(){
+  const w=tree.clientWidth;if(!w)return;
+  let need=0;
+  for(let k=0;k<3;k++){
+    const r=$('lv'+k),sp=r.firstElementChild;sp.style.whiteSpace='nowrap';
+    let n=sp.scrollWidth+8*(r.children.length-1);for(const c of [...r.children].slice(1))n+=c.getBoundingClientRect().width;
+    sp.style.whiteSpace='';need=Math.max(need,n);
+  }
+  const cap=document.createElementNS('http://www.w3.org/2000/svg','text');
+  cap.textContent='Slot (2047, 2047) · position 2,047 certifies the slot below';tree.append(cap);
+  const capW=cap.getComputedTextLength(),capH=cap.getBBox().height;cap.remove();
+  let rh=44;for(let k=0;k<3;k++)rh=Math.max(rh,$('lv'+k).offsetHeight);
+  /* Beside the cords a row is centred on its cord; above them it ends 8px over the cord's caption. */
+  const side=w-need-28>=Math.max(440,capW+16),clr=Math.ceil(rh+capH+24),x0=4,x1=w-4-(side?need+24:0);
+  const ys=side?[42,174,282]:[clr+6];
+  if(!side)ys.push(ys[0]+Math.max(132,clr+48),ys[0]+Math.max(132,clr+48)+Math.max(112,clr+48));
+  tree.style.height=(side?358:ys[2]+80)+'px';
+  for(let k=0;k<3;k++){
+    const r=$('lv'+k);r.style.top=Math.round(side?ys[k]-r.offsetHeight/2:ys[k]-clr)+'px';
+    Object.assign(knobs[k].style,{left:(x0-10)+'px',width:(x1-x0+20)+'px',top:(ys[k]-22)+'px'});
+  }
+  tree.parentElement.classList.add('placed');
+  TG={w,x0,x1,ys};paintTree();
+}
+function paintTree(){
+  if(!TG)return;
+  const {w,x0,x1,ys}=TG,a=dig(ord),X=p=>x0+(x1-x0)*(p+.5)/B;
+  /* Records from level ch down differ from the address the move started at. */
+  const f=from!==null&&from!==ord?dig(from):null,ch=f?f.findIndex((v,i)=>v!==a[i]):3;
+  const fresh=roll?3-roll.n:3,anim=roll&&performance.now()-roll.t<1200;
   const names=['Root slot',`Slot (${a[0]})`,`Slot (${a[0]}, ${a[1]})`];
   const roles=w<520?['certifies the next slot','certifies the next slot','signs the message']:['certifies the slot below','certifies the slot below','signs the message'];
-  let s='';
-  for(let k=0;k<3;k++){
-    const y=ys[k],x=X(a[k]).toFixed(1);
-    if(k<2)s+=`<path class="pl" d="M${x} ${y}L${x0} ${ys[k+1]}L${x1} ${ys[k+1]}Z"/>`;
-  }
-  for(let k=0;k<3;k++){
-    const y=ys[k],x=X(a[k]).toFixed(1);
-    s+=`<line class="cord" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;
+  const cord=(k,p)=>{
+    const y=ys[k],x=X(p).toFixed(1);let s=`<line class="cord" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;
     for(let t=0;t<=B;t+=256){const xt=(x0+(x1-x0)*t/B).toFixed(1),e=t%1024?3:8;s+=`<line class="tk" x1="${xt}" x2="${xt}" y1="${y-e}" y2="${y+e}"/>`}
-    s+=`<line class="spent" x1="${x0}" x2="${x}" y1="${y}" y2="${y}"/><circle class="knot" cx="${x}" cy="${y}" r="5.5"/>`;
-    s+=`<text x="${x0}" y="${y-16}">${names[k]} · position ${fmt(a[k])} ${roles[k]}</text>`;
+    return s+`<line class="spent" x1="${x0}" x2="${x}" y1="${y}" y2="${y}"/><circle class="knot" cx="${x}" cy="${y}" r="6.5"/>`;
+  };
+  const doc=(p,c)=>{const xm=X(p).toFixed(1),yb=ys[2];return `<line class="stem" x1="${xm}" x2="${xm}" y1="${yb+6}" y2="${yb+30}"/><rect class="doc${c}" x="${(+xm-8).toFixed(1)}" y="${yb+30}" width="16" height="20"/>`};
+  let s='';
+  /* The used-up slots drop away while the new ones arrive, built whole. */
+  if(anim){s+='<g class="gone">';for(let k=fresh;k<3;k++)s+=cord(k,B-1);s+=doc(B-1,'')+'</g>'}
+  for(let k=0;k<3;k++){
+    let g='';
+    if(k>0)g+=`<path class="pl${ch<=k-1?' chg':''}" d="M${X(a[k-1]).toFixed(1)} ${ys[k-1]}L${x0} ${ys[k]}L${x1} ${ys[k]}Z"/>`;
+    g+=cord(k,a[k])+`<text x="${x0}" y="${ys[k]-16}">${names[k]} · position ${fmt(a[k])} ${roles[k]}</text>`;
+    if(k===2)g+=doc(a[2],ch<=2?' chg':'');
+    s+=anim&&k>=fresh?`<g class="fresh">${g}</g>`:g;
   }
-  const xm=X(a[2]).toFixed(1),yb=ys[2];
-  s+=`<line class="stem" x1="${xm}" x2="${xm}" y1="${yb+6}" y2="${yb+30}"/><rect class="doc" x="${(+xm-8).toFixed(1)}" y="${yb+30}" width="16" height="20"/>`;
+  if(roll)s+=`<text class="rollt${anim?' late':''}" x="${(X(a[2])+18).toFixed(1)}" y="${ys[2]+44}">${fmt(roll.n*B)} new one-time keys built, 6,144 active</text>`;
   tree.innerHTML=s;
+  /* The caption goes onto a second line when it would run past the figure. */
+  const rt=tree.querySelector('.rollt');
+  if(rt&&rt.getComputedTextLength()>w-+rt.getAttribute('x')-4){
+    const x=rt.getAttribute('x'),[p1,p2]=rt.textContent.split(', ');
+    rt.innerHTML=`<tspan x="${x}">${p1},</tspan><tspan x="${x}" dy="1.25em">${p2}</tspan>`;
+  }
 }
 function upd(){
   const a=dig(ord),L=a.map(x=>x+1);
   $('addr').textContent=`(${a.join(', ')})`;
   $('ordl').textContent=`Signature ${fmt(ord+1)} of ${fmt(TOT)}`;
-  let n=`To check this address a verifier hashes the three disclosures ${L.map(fmt).join(', ')} times down to their endpoints, ${fmt(L[0]+L[1]+L[2])} hashes in all, and checks three XMSS signatures.`;
+  let n='';
+  if(from!==null&&from!==ord){
+    const f=dig(from),at=`(${f.join(', ')})`;
+    n=f[0]!==a[0]?`Every record differs from ${at}, so all three are outlined: root position ${fmt(a[0])} certifies slot (${a[0]}), whose position ${fmt(a[1])} certifies slot (${a[0]}, ${a[1]}). `
+     :f[1]!==a[1]?`The root record is the same as at ${at}. The other two differ and are outlined: position ${fmt(a[1])} of slot (${a[0]}) certifies slot (${a[0]}, ${a[1]}). `
+     :`The root and slot (${a[0]}) records are the same as at ${at}; only the record that signs the message differs, outlined. `;
+  }
+  n+=`To check this address a verifier hashes the three disclosures ${L.map(fmt).join(', ')} times down to their endpoints, ${fmt(L[0]+L[1]+L[2])} hashes in all, and checks three XMSS signatures.`;
   if(ord===TOT-1)n+=' This is the last position. After it the key is exhausted.';
-  else if(ord>0&&a[2]===0)n+=a[1]===0?' The root advances one position to certify a new middle slot, which opens its first bottom slot.':' The middle slot advances one position to certify a new bottom slot. The root record stays the same.';
-  $('treeNote').textContent=n;
-  $('prev').disabled=ord===0;$('next').disabled=ord===TOT-1;
-  drawTree();
+  else if(ord>0&&a[2]===0){
+    const pre=from===null||from===ord-1?'':`After (${dig(ord-1).join(', ')}), the signature before it in signing order, `;
+    const t=a[1]===0?'the root advances one position to certify a new middle slot, which opens its first bottom slot. Both new slots are built whole. The benchmark measured this pause at 33 seconds of processor time for a signer started during the middle slot before it, so the root slot\'s cache was rebuilt as well; a signer running without a break was not measured.':'the middle slot advances one position to certify a new bottom slot. The root record stays the same. The new slot is built whole, all 2,048 keys: about 11 seconds of processor time in the benchmark.';
+    n+=' '+(pre?pre+t:t[0].toUpperCase()+t.slice(1));
+  }
+  tNote.textContent=n;
+  /* What the reader can watch change: room left in the bottom slot, the verifier's hashing, the signer's total work. */
+  const left=B-1-a[2],keys=B*(a[0]*B+a[0]+a[1]+3);
+  $('tLeft').textContent=`${fmt(left)} signature${left===1?'':'s'}`;
+  $('tHash').innerHTML=L.map((v,i)=>i===act?`<b>${fmt(v)}</b>`:fmt(v)).join(' + ')+` = ${fmt(L[0]+L[1]+L[2])}`;
+  $('tKeys').innerHTML=`${fmt(keys)}<small>${new Intl.NumberFormat('en',{maximumFractionDigits:4}).format(keys/(ord+1))} per signature so far</small>`;
+  const sn=['the root slot',`slot (${a[0]})`,`slot (${a[0]}, ${a[1]})`];
+  knobs.forEach((el,k)=>{el.setAttribute('aria-valuenow',String(a[k]));el.setAttribute('aria-valuetext',`position ${fmt(a[k])} of ${sn[k]}`)});
+  for(const [id,s] of Object.entries(STEP))$(id).disabled=ord+s<0||ord+s>=TOT;
+  paintTree();
 }
-$('prev').addEventListener('click',()=>{if(ord>0){ord--;upd()}});
-$('next').addEventListener('click',()=>{if(ord<TOT-1){ord++;upd()}});
+const STEPL={prevP:0,nextP:0,prevS:1,nextS:1,prev:2,next:2};
+for(const [id,s] of Object.entries(STEP))$(id).addEventListener('click',()=>{
+  const o=ord+s;if(o<0||o>=TOT)return;
+  from=ord;ord=o;act=STEPL[id];
+  /* Only a forward step in signing order opens slots; other moves just show the address. */
+  roll=o===from+1&&o%B===0?{n:o%(B*B)===0?2:1,t:performance.now()}:null;
+  if(RM.matches&&roll)roll.t=-1e9;
+  upd();
+});
 const PRE=[['First, (0, 0, 0)',0],['End of a bottom slot, (0, 0, 2047)',2047],['End of a middle slot, (0, 2047, 2047)',B*B-1],['The edges above, (4, 17, 9)',4*B*B+17*B+9],['Last, (2047, 2047, 2047)',TOT-1]];
 $('pre').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
-$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ord=PRE[+b.dataset.i][1];upd()}});
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(b){from=null;roll=null;act=null;ord=PRE[+b.dataset.i][1];upd()}});
+/* Moving one knot changes only its own position; the other two hold, as with the buttons. */
+const setLv=(k,p)=>{const a=dig(ord);p=Math.max(0,Math.min(B-1,p));act=k;roll=null;if(a[k]===p)return upd();a[k]=p;ord=a[0]*B*B+a[1]*B+a[2];upd()};
+const posAt=x=>Math.floor((x-tree.getBoundingClientRect().left-TG.x0)/(TG.x1-TG.x0)*B);
+let drag=null;
+knobs.forEach((el,k)=>{
+  el.addEventListener('pointerdown',e=>{
+    if(e.button||!TG||drag)return;
+    const kx=tree.getBoundingClientRect().left+TG.x0+(TG.x1-TG.x0)*(dig(ord)[k]+.5)/B,off=Math.abs(e.clientX-kx)<=12?kx-e.clientX:0;
+    drag={id:e.pointerId,ord,from,act,roll,off};from=ord;try{el.setPointerCapture(e.pointerId)}catch(_){}el.focus({preventScroll:true});
+    tNote.setAttribute('aria-live','off');if(!off)setLv(k,posAt(e.clientX));
+  });
+  el.addEventListener('pointermove',e=>{if(drag&&drag.id===e.pointerId)setLv(k,posAt(e.clientX+drag.off))});
+  const end=e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    /* A scroll, or a press that moved nothing, leaves everything as it was. */
+    if(e.type==='pointercancel'||ord===drag.ord)({ord,from,act,roll}=drag);
+    drag=null;tNote.setAttribute('aria-live','polite');upd();
+  };
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  el.addEventListener('keydown',e=>{
+    const p=dig(ord)[k],m={ArrowLeft:p-1,ArrowDown:p-1,ArrowRight:p+1,ArrowUp:p+1,PageDown:p-256,PageUp:p+256,Home:0,End:B-1}[e.key];
+    if(m===undefined)return;e.preventDefault();
+    /* At the end of the cord a key press changes nothing, not even what is compared. */
+    if(Math.max(0,Math.min(B-1,m))!==p){from=ord;setLv(k,m)}
+  });
+});
+$('tRead').hidden=false;$('tHint').hidden=false;
 let treeQ=0;
-const treeRO=new ResizeObserver(()=>{cancelAnimationFrame(treeQ);treeQ=requestAnimationFrame(drawTree)});
+const treeRO=new ResizeObserver(()=>{cancelAnimationFrame(treeQ);treeQ=requestAnimationFrame(layoutTree)});
 treeRO.observe(tree);
+for(let k=0;k<3;k++){treeRO.observe($('lv'+k));treeRO.observe($('lv'+k).firstElementChild)}
 upd();
+
+/* ---------- the small tree: what is built adds up, what it signs multiplies ---------- */
+{
+let b=4,d=3,o=0,mfrom=null;
+const mt=$('mtree');
+const STEPN=['Signature','Slot','Parent slot','Grandparent slot','Great-grandparent slot'];
+const LVN={1:['Root'],2:['Root','Bottom'],3:['Root','Middle','Bottom'],4:['Root','Upper','Lower','Bottom'],5:['Root','Upper','Middle','Lower','Bottom']};
+const lvName=k=>LVN[d][k],slotName=k=>LVN[d][k].toLowerCase()+' slot';
+const digs=n=>{const a=[];for(let k=d-1;k>=0;k--){a[k]=n%b;n=Math.floor(n/b)}return a};
+const cur=k=>Math.floor(o/b**(d-k));
+function mdraw(){
+  const FW=mt.clientWidth;if(!FW)return;
+  let rh=44;for(let k=0;k<d;k++)rh=Math.max(rh,$('mRow'+k).offsetHeight);
+  const G=FW<480?62:84,W=FW-G,gap=Math.round(Math.max(104,rh+66,Math.min(140,W*.22))),top=rh+28,a=digs(o),L=[];
+  /* A level whose slots are narrower than 5px is drawn as three lines: used up, the active slot, not built yet. */
+  for(let k=0;k<d;k++){const n=b**k,sp=W/n,cl=Math.min(sp*.8,b*44);L.push({n,sp,cl,y:top+k*gap,e:cl/b<9?4:7,dense:sp<5,ticks:cl/b>=2})}
+  const X=(k,j)=>G+L[k].sp*(j+.5)-L[k].cl/2,T=(k,j,p)=>X(k,j)+(p+.5)*L[k].cl/b;
+  let s='';
+  for(let k=0;k<d-1;k++){
+    const c=L[k+1],ck=cur(k+1),y=L[k].y;
+    {const x=T(k,cur(k),a[k]),x0=X(k+1,ck);s+=`<path class="pl" d="M${x} ${y}L${x0} ${c.y}L${x0+c.cl} ${c.y}Z"/>`}
+    if(c.dense)continue;
+    for(let j=cur(k);j<L[k].n;j++)for(let p=0;p<b;p++){
+      const ci=j*b+p;if(ci<=ck)continue;
+      const x=T(k,j,p),x0=X(k+1,ci);
+      s+=`<path class="th" d="M${x} ${y+L[k].e}L${x0+c.cl/2} ${c.y-c.e-2}"/>`;
+    }
+  }
+  for(let k=0;k<d;k++){
+    const l=L[k],ak=cur(k),pos=a[k];
+    if(l.dense){
+      const y=l.y,xa=X(k,ak),xb=xa+l.cl,xk=T(k,ak,pos);
+      if(ak>0)s+=`<line class="dr" x1="${X(k,0)}" x2="${xa}" y1="${y}" y2="${y}"/>`;
+      if(ak<l.n-1)s+=`<line class="fu" x1="${X(k,ak+1)}" x2="${X(k,l.n-1)+l.cl}" y1="${y}" y2="${y}"/>`;
+      s+=`<line class="cd" x1="${xa}" x2="${xb}" y1="${y}" y2="${y}"/><circle class="kn" cx="${xk}" cy="${y}" r="3.5"/>`;
+    }
+    else for(let j=0;j<l.n;j++){
+      const x0=X(k,j),x1=x0+l.cl,y=l.y;
+      if(j<ak){s+=`<line class="dr" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;continue}
+      const on=j===ak;
+      s+=`<line class="${on?'cd':'fu'}" x1="${x0}" x2="${x1}" y1="${y}" y2="${y}"/>`;
+      if(l.ticks)for(let p=0;p<b;p++){const x=T(k,j,p);s+=`<line class="${on?'tk':'ft'}" x1="${x}" x2="${x}" y1="${y-l.e}" y2="${y+l.e}"/>`}
+      if(on){const xk=T(k,j,pos);s+=`<line class="sp" x1="${x0}" x2="${xk}" y1="${y}" y2="${y}"/><circle class="kn" cx="${xk}" cy="${y}" r="${Math.max(3,Math.min(5.5,l.cl/b*.35+1.5)).toFixed(1)}"/>`}
+    }
+    s+=`<text x="0" y="${l.y-2}">${lvName(k)}</text><text class="n" x="0" y="${l.y+15}">${l.n>1?fmt(l.n)+' slots':'1 slot'}</text>`;
+  }
+  const H=L[d-1].y+24;
+  for(let k=0;k<d;k++){const r=$('mRow'+k);r.style.top=(L[k].y-20-r.offsetHeight)+'px'}
+  mt.parentElement.classList.add('placed');
+  mt.setAttribute('viewBox',`0 0 ${FW} ${H}`);mt.style.height=H+'px';mt.innerHTML=s;
+  mt.setAttribute('aria-label',`A key tree of ${d} level${d>1?'s':''} with ${b} one-time keys per slot, at address (${a.join(', ')}). One slot per level is built, ${d*b} keys in all; ${fmt(b**d)} signatures in total.`);
+}
+function mupd(){
+  const N=b**d,a=digs(o),t=Array(d).fill(b);
+  $('mSum').textContent=d>1?`${t.join(' + ')} = ${d*b}`:`${b}`;
+  $('mProd').textContent=d>1?`${t.join(' × ')} = ${fmt(N)}`:`${N}`;
+  let life=0;for(let k=0;k<d;k++)life+=b*(cur(k)+1);
+  $('mLife').textContent=fmt(life);
+  $('mAddr').textContent=`(${a.join(', ')})`;
+  $('mOrd').textContent=`Signature ${fmt(o+1)} of ${fmt(N)}`;
+  let z=0;if(o>0){let x=o;while(z<d-1&&x%b===0){z++;x/=b}}
+  const left=b-1-a[d-1];
+  let n;
+  if(o===0)n=d>1?`Making the key built the root slot. The first signature builds the first slot on each level below it, so ${d*b} one-time keys exist; the other slots wait until they are needed.`:`With one level the root slot signs messages itself: ${b} keys, ${b} signatures, all built before the first.`;
+  else if(z>0)n=`${mfrom===null||mfrom===o-1?'T':`After (${digs(o-1).join(', ')}), the signature before it in signing order, t`}he ${z>1?`slots on the bottom ${z} levels were`:'bottom slot before this one was'} full, so position ${a[d-1-z]} of the ${slotName(d-1-z)} certified ${z>1?`a new chain of ${z} slots`:'a new one'}: ${z*b} more keys built and the full ${z>1?'slots':'slot'} dropped. Still ${d*b} keys are built.`;
+  else n='';
+  if(o===N-1)n+=(n?' ':'')+'This is the last signature. After it the key is exhausted.';
+  else if(!n){const pl=`${left} more signature${left>1?'s':''}`;
+    n=o>=N-b?`${pl} before the key is exhausted: this is the last bottom slot.`:left?`${pl} fit in this bottom slot. Then the next position above certifies a new one.`:'This is the last position of the bottom slot. The next signature opens a new one.'}
+  $('mNote').textContent=n;
+  for(const bt of $('mSteps').querySelectorAll('button')){const s=+bt.dataset.s;bt.disabled=o+s<0||o+s>=N}
+  mdraw();
+}
+function msteps(){
+  /* Row k sits on the level whose knot it moves: the root's knot picks the parent slot, the bottom's the signature. */
+  $('mSteps').innerHTML=Array.from({length:d},(_,k)=>{const r=d-1-k,nm=STEPN[r];
+    return `<div class="lvc" id="mRow${k}"><span>${nm}</span><span class="lvb"><button type="button" id="mPrev${r}" data-s="${-(b**r)}" aria-label="Previous ${nm.toLowerCase()}">Previous</button><button type="button" id="mNext${r}" data-s="${b**r}" aria-label="Next ${nm.toLowerCase()}">Next</button></span></div>`}).join('');
+  for(const r of $('mSteps').children)mRO.observe(r);
+}
+$('mSteps').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const n=o+ +bt.dataset.s;if(n>=0&&n<b**d){mfrom=o;o=n;mupd()}});
+function seg(id,vals,get,set){
+  const el=$(id);
+  el.innerHTML=vals.map(v=>`<button type="button" id="${id}${v}" aria-pressed="${v===get()}">${v}</button>`).join('');
+  el.addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;set(+bt.textContent);
+    for(const x of el.querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===bt));o=0;mfrom=null;msteps();mupd()});
+}
+/* Redraw when the tree's width or a row's height changes, as with enlarged text. */
+let mQ=0;
+const mRO=new ResizeObserver(()=>{cancelAnimationFrame(mQ);mQ=requestAnimationFrame(mdraw)});
+mRO.observe(mt);
+seg('mB',[2,3,4,8],()=>b,v=>b=v);
+seg('mD',[1,2,3,4,5],()=>d,v=>d=v);
+msteps();mupd();
+
+}
+
+/* ---------- the same count at the specification's size ---------- */
+{
+const pair=$('pair');let pw=0;
+function drawPair(){
+  const W=pair.clientWidth;if(W<240||W===pw)return;pw=W;
+  const nar=W<760,L=nar?Math.min(W-48,440):Math.min(320,W*.27),g=L/32;
+  const cy=nar?[96,150,204]:[96,150,204],fx=nar?0:L+64,fy=nar?248:0,fw=W-fx,fh=nar?236:244,H=fy+fh;
+  const at=[4,17,9],nm=['Root slot','Slot (4)','Slot (4, 17)'];
+  let s=`<text class="big" x="0" y="30">6,144 one-time keys</text><text x="0" y="54">2,048 + 2,048 + 2,048, one slot per level</text>`;
+  for(let k=0;k<3;k++){
+    const y=cy[k],xk=(at[k]+.5)/2048*L;
+    s+=`<text x="0" y="${y-14}">${nm[k]}</text><line class="cord" x1="0" x2="${L}" y1="${y}" y2="${y}"/>`;
+    for(let t=0;t<=2048;t+=64){const x=t/2048*L,e=t%1024?(t%512?3:5):8;s+=`<line class="tk" x1="${x}" x2="${x}" y1="${y-e}" y2="${y+e}"/>`}
+    s+=`<line class="spent" x1="0" x2="${xk}" y1="${y}" y2="${y}"/><circle class="knot" cx="${xk}" cy="${y}" r="4.5"/>`;
+  }
+  let gl='';
+  for(let x=fx+g;x<W;x+=g)gl+=`M${x.toFixed(1)} ${fy}V${H}`;
+  for(let y=fy+g;y<H;y+=g)gl+=`M${fx} ${y.toFixed(1)}H${W}`;
+  const tx=fx+24,by=H-70;
+  s+=`<rect class="f" x="${fx}" y="${fy}" width="${fw}" height="${fh}"/><path class="fl" d="${gl}"/>`;
+  s+=`<text class="big ft" x="${tx}" y="${fy+44}">8,589,934,592 addresses</text><text class="ft" x="${tx}" y="${fy+70}">2,048 × 2,048 × 2,048, at the cords’ spacing</text>`;
+  s+=`<path class="fs" d="M${tx} ${by-6}V${by+6}M${tx} ${by}H${tx+L}M${tx+L} ${by-6}V${by+6}"/>`;
+  s+=nar||W-tx-24<560?`<text class="ft" x="${tx}" y="${by+30}">One cord length. The field is about 45</text><text class="ft" x="${tx}" y="${by+50}">of them on each side; this is its corner.</text>`
+        :`<text class="ft" x="${tx}" y="${by+30}">One cord length. The field is about 45 of them on each side; this is its corner.</text>`;
+  pair.setAttribute('viewBox',`0 0 ${W} ${H}`);pair.style.height=H+'px';pair.innerHTML=s;
+  for(const t of pair.querySelectorAll('text')){
+    const x=+t.getAttribute('x'),room=(x>=fx||nar?W:fx)-x-8,len=t.getComputedTextLength();
+    if(len>room){const y=+t.getAttribute('y'),k=(room/len).toFixed(3);t.setAttribute('transform',`translate(${x} ${y}) scale(${k}) translate(${-x} ${-y})`)}
+  }
+}
+if(document.fonts)document.fonts.ready.then(()=>{pw=0;drawPair()});
+const pRO=new ResizeObserver(drawPair);
+pRO.observe(pair);
+}
 
 /* ---------- the chain ---------- */
 let sel=9;
@@ -663,10 +1042,13 @@ drawLinks();
 function prof(d,k){
   const b=2**(9+k),h=b>=2**20?20:b>=2**16?16:10,gq=Math.ceil(b/2**h);
   const L=4+64+131*64+64*h,D=64+132*gq;
-  return{b,byte:((d-1)<<4)|k,cap:BigInt(b)**BigInt(d),pk:5+64+D,sig:1+d*(68+L)+(d-1)*D,full:d*b*64,stride:d*Math.ceil(b/32)*64,steps:gq*2**h*131*15,first:d,last:d*b};
+  const lv=gq*2**h,life=BigInt(lv)*(BigInt(b)**BigInt(d)-1n)/BigInt(b-1);
+  return{b,byte:((d-1)<<4)|k,cap:BigInt(b)**BigInt(d),pk:5+64+D,sig:1+d*(68+L)+(d-1)*D,full:d*b*64,stride:d*Math.ceil(b/32)*64,steps:gq*2**h*131*15,first:d,last:d*b,
+    lv,more:68+L+D,life,per:lv/b*(1-b**-d)/(1-1/b)};
 }
 const size=n=>{const u=['bytes','KiB','MiB','GiB'];let i=0;while(n>=1024&&i<3){n/=1024;i++}return i?`${+n.toFixed(n<10?1:0)} ${u[i]}`:`${fmt(n)} bytes`};
 const big=n=>{if(n<1e6)return fmt(n);const e=Math.floor(Math.log10(n));return `${(n/10**e).toFixed(1)} × 10<sup>${e}</sup>`};
+const bigN=n=>{const s=n.toString();if(s.length<7)return fmt(Number(n));let m=Math.round(Number(s.slice(0,3))/10)/10,e=s.length-1;if(m>=10){m=1;e++}return `${m.toFixed(1)} × 10<sup>${e}</sup>`};
 function lg10(c){const s=c.toString(),n=s.length,h=Number(s.slice(0,15));return Math.log10(h)+(n-Math.min(n,15))}
 const YR=31557600;
 function dur(ly){
@@ -697,6 +1079,9 @@ function calc(){
   const F=[
     ['Public key',size(p.pk),p.pk>=1024?`${fmt(p.pk)} bytes`:''],
     ['Every signature',`${fmt(p.sig)} bytes`,'the same at every address'],
+    ['One more level',d<16?`×${fmt(p.b)}`:'None',d<16?`signatures, for ${fmt(p.lv)} more one-time keys on the branch and ${fmt(p.more)} more bytes a signature`:'16 levels is the most a profile byte holds'],
+    ['One-time keys on the active branch',fmt(d*p.lv),p.lv>p.b?`${d} × 1,024: a 512-position slot builds a full 1,024-key tree`:d>1?`${d} × ${fmt(p.lv)}, one slot per level`:'the whole key is one slot'],
+    ['Keys built over the key’s life',bigN(p.life),d>1?`about ${p.per.toFixed(4)} per signature, a slot at a time`:'all of them before the first signature'],
     ['Disclosures held, all cached',size(p.full),'one active chain per level'],
     ['With checkpoints every 32',size(p.stride),'at most 31 hashes to rebuild a value'],
     ['Work to open one slot',big(p.steps),'WOTS+ chain steps, plus key and tree hashing'],
